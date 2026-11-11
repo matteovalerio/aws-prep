@@ -1,0 +1,87 @@
+import type { DeckCard, Progress, QuestionHistory, SessionMode, SessionOutcome } from "@/types";
+import type { Bank } from "./bank";
+import { sameAnswer } from "./utils";
+
+export const EMPTY_PROGRESS: Progress = Object.freeze({ hist: {}, srs: {}, logs: [], exam: null });
+
+/** Number of recent sessions kept in the log. */
+export const MAX_LOGS = 12;
+
+/** Folds a finished session into the learner's history and session log. */
+export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome, now = Date.now()): Progress {
+  const hist = { ...p.hist };
+  o.set.forEach((q) => {
+    const sel = o.picked[q.id] || [];
+    /* in practice an untouched question is skipped; in a mock exam it is wrong */
+    if (!sel.length && mode !== "exam") return;
+    const ok = sameAnswer(sel, q.a);
+    const prev: QuestionHistory = hist[q.id] || { seen: 0, correct: 0, wrong: false, streak: 0, lapses: 0 };
+    const streak = ok ? (prev.streak || 0) + 1 : 0;
+    const lapses = (prev.lapses || 0) + (ok ? 0 : 1);
+    /* a missed question leaves the queue only after two correct answers in a row */
+    hist[q.id] = { seen: prev.seen + 1, correct: prev.correct + (ok ? 1 : 0), streak, lapses, wrong: lapses > 0 && streak < 2 };
+  });
+  const correct = o.set.filter((q) => sameAnswer(o.picked[q.id] || [], q.a)).length;
+  const log = { t: now, mode, n: o.set.length, pct: Math.round((correct / o.set.length) * 100) };
+  return { ...p, hist, logs: [log, ...p.logs].slice(0, MAX_LOGS) };
+}
+
+/* the deck mixes the curated concept cards with cards generated from
+   every question the learner has ever missed */
+export function buildDeck(bank: Bank, hist: Progress["hist"]): DeckCard[] {
+  const base: DeckCard[] = bank.cert.cards.map((c, i) => ({ key: "c" + i, cat: c.c, front: c.f, back: c.b }));
+  const gen: DeckCard[] = bank.cert.questions.filter((q) => (hist[q.id]?.lapses || 0) > 0).map((q) => ({
+    key: "q" + q.id,
+    cat: `From your mistakes · ${bank.domains[q.d]?.label ?? q.d}`,
+    gen: true,
+    front: q.q,
+    back: q.a.map((i) => "✔ " + q.o[i]).join("\n") + "\n\n" + q.k + "\n\n" + q.e,
+  }));
+  return [...base, ...gen];
+}
+
+export interface DomainStat { seen: number; correct: number }
+export type DomainStats = Record<string, DomainStat>;
+
+export function domainStats(bank: Bank, hist: Progress["hist"]): DomainStats {
+  const s: DomainStats = {};
+  bank.domainKeys.forEach((d) => (s[d] = { seen: 0, correct: 0 }));
+  Object.entries(hist).forEach(([id, h]) => {
+    const q = bank.questionsById.get(id);
+    if (!q || !h.seen || !s[q.d]) return;
+    s[q.d].seen += h.seen;
+    s[q.d].correct += h.correct;
+  });
+  return s;
+}
+
+export interface Totals {
+  seen: number;
+  correct: number;
+  /** Distinct questions answered at least once. */
+  touched: number;
+  /** Weakest domain key, once there is enough data. */
+  weak?: string;
+  /** 0-100: accuracy blended with coverage, weighted by domain. */
+  readiness: number;
+}
+
+export function totals(bank: Bank, stats: DomainStats, hist: Progress["hist"]): Totals {
+  const keys = bank.domainKeys;
+  const seen = keys.reduce((a, d) => a + stats[d].seen, 0);
+  const correct = keys.reduce((a, d) => a + stats[d].correct, 0);
+  const touched = Object.keys(hist).filter((k) => hist[k].seen).length;
+  const weak = keys.filter((d) => stats[d].seen >= 3)
+    .sort((a, b) => stats[a].correct / stats[a].seen - stats[b].correct / stats[b].seen)[0];
+  const readiness = bank.cert.domains.reduce((acc, d) => {
+    const st = stats[d.key];
+    const size = bank.cert.questions.filter((q) => q.d === d.key).length;
+    const cov = size ? Math.min(st.seen / (size * 0.8), 1) : 0;
+    const accuracy = st.seen ? st.correct / st.seen : 0;
+    return acc + (d.weight / 100) * accuracy * (0.55 + 0.45 * cov);
+  }, 0);
+  return { seen, correct, touched, weak, readiness: Math.round(readiness * 100) };
+}
+
+export const masteryQueue = (hist: Progress["hist"]): string[] =>
+  Object.keys(hist).filter((k) => hist[k].wrong);
