@@ -1,0 +1,84 @@
+# Exam readiness console
+
+Web app per prepararsi agli esami di certificazione: domande a scenario pesate
+come l'esame reale, simulazioni a tempo, revisione degli errori, flashcard con
+ripetizione spaziata e un piano di studio calcolato dalla data d'esame.
+
+Oggi contiene **AWS Solutions Architect Associate (SAA-C03)**, 253 domande.
+L'app è generica: ogni certificazione è un pacchetto di dati autonomo, con i
+propri domini, pesi, formato d'esame e banca domande.
+
+Next.js (App Router) · React · TypeScript · Vitest. Nessun backend: i progressi
+restano nel `localStorage` del browser, separati per certificazione.
+
+## Comandi
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm test           # test unitari + validazione di ogni certificazione
+npm run lint
+npm run typecheck
+```
+
+## Struttura
+
+```
+src/
+  app/                      route (App Router)
+    page.tsx                elenco delle certificazioni
+    [cert]/                 console di una certificazione
+      page.tsx              home: piano, prontezza, modalità
+      practice/ exam/       configurazione di pratica e simulazione
+      session/ results/     domande e risultato
+      flashcards/ cram/ sync/
+  certifications/
+    registry.ts             unico punto che elenca le certificazioni
+    saa-c03/                meta, domini, formato d'esame, domande, task, card, concetti
+  components/               UI (nessun dato di certificazione cablato)
+  lib/                      logica pura e testata: sessioni, SRS, piano, progressi, codice di trasferimento
+  state/                    context React: certificazione, progressi, sessione
+  types/                    modello dei dati
+```
+
+Flusso dei dati: `registry` → `CertProvider` (carica il pacchetto on demand e
+costruisce gli indici) → `ProgressProvider` (progressi salvati + valori derivati)
+→ `SessionProvider` (sessione in corso) → pagine.
+
+## Aggiungere una certificazione
+
+1. Crea `src/certifications/<id>/` con:
+   - `meta.ts`: `id` (slug usato in URL e storage: non cambiarlo più), `code`, `name`, `vendor`;
+   - `index.ts`: `export default` di un oggetto `Certification` (vedi `src/types`).
+2. Aggiungi una riga in `src/certifications/registry.ts`:
+   ```ts
+   { meta: az900, load: () => import("./az-900") },
+   ```
+3. `npm test`: ogni certificazione registrata viene validata in automatico.
+
+Cosa definisce un pacchetto:
+
+| Campo | Significato |
+| --- | --- |
+| `domains` | Settori dell'esame, in qualsiasi numero: `key`, etichette, `weight` (la somma deve fare 100), `tint` |
+| `passMark` | Soglia di riferimento per la pratica, in % |
+| `exam` | `questions`, `minutes`, `mockLengths`, più i testi su punteggio e formato |
+| `questions` | `id`, `d` (dominio), `lvl` 1-3, `q`, `o` (opzioni), `a` (indici corretti), `e` (spiegazione), `k` (regola), `multi` se a risposta multipla |
+| `taskLabels` / `tasks` | Task statement ufficiali e mappa domanda → task |
+| `cards` | Flashcard curate |
+| `concepts` | Concetti trasversali con parole chiave; `conceptSnapshot` è opzionale |
+
+Grafico a settori, simulazioni pesate, tempo per domanda, piano di studio e
+testi dell'interfaccia derivano tutti da questi campi. La banca domande di ogni
+certificazione è un chunk separato, scaricato solo quando la si apre.
+
+## Progressi e sincronizzazione
+
+I progressi sono salvati in `localStorage` (`certprep:<id>:progress`). La pagina
+**Sync & backup** esporta un codice da incollare su un altro browser; l'unione
+è idempotente. I codici esportati dalla console originale a file singolo sono
+ancora accettati per SAA-C03.
+
+Per passare a un backend basta sostituire `src/lib/storage.ts`, che espone
+l'unica interfaccia (`ProgressStore`) usata dal resto dell'app.
