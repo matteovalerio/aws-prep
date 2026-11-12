@@ -29,15 +29,33 @@ function memory(): SyncStore {
   };
 }
 
-let store: SyncStore | null | undefined;
+/* Vercel lets you choose a prefix when connecting a database, so the
+   variables may be KV_REST_API_URL, STORAGE_KV_REST_API_URL, and so on.
+   Accept any name ending in a known suffix, with its matching token. */
+const PAIRS = [
+  ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+] as const;
+
+export function findCredentials(env: Record<string, string | undefined>): { url: string; token: string } | null {
+  for (const [urlSuffix, tokenSuffix] of PAIRS) {
+    for (const name of Object.keys(env).sort()) {
+      if (!name.endsWith(urlSuffix)) continue;
+      const url = env[name];
+      const token = env[name.slice(0, -urlSuffix.length) + tokenSuffix];
+      if (url && token) return { url, token };
+    }
+  }
+  return null;
+}
+
+let store: SyncStore | undefined;
 
 /** The configured store, or null when sync is not set up on this deployment. */
 export function getSyncStore(): SyncStore | null {
-  if (store !== undefined) return store;
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-  if (url && token) store = upstash(url, token);
+  if (store) return store;
+  const found = findCredentials(process.env);
+  if (found) store = upstash(found.url, found.token);
   else if (process.env.SYNC_STORE === "memory" || process.env.NODE_ENV === "development") store = memory();
-  else store = null;
-  return store;
+  return store ?? null;
 }
