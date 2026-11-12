@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { findCredentials } from "@/server/sync-store";
 import type { Progress } from "@/types";
 
 const KEY_A = "A".repeat(43), KEY_B = "B".repeat(43);
@@ -41,5 +42,18 @@ describe("PUT /api/sync/:cert", () => {
     expect((await call("saa-c03", "short", {})).status).toBe(401);
     expect((await call("saa-c03", KEY_A, "{not json")).status).toBe(400);
     expect((await call("saa-c03", KEY_A, "x".repeat(600_000))).status).toBe(413);
+  });
+});
+
+describe("findCredentials", () => {
+  it("accepts both naming schemes, with or without a prefix", () => {
+    expect(findCredentials({ KV_REST_API_URL: "u", KV_REST_API_TOKEN: "t" })).toEqual({ url: "u", token: "t" });
+    expect(findCredentials({ UPSTASH_REDIS_REST_URL: "u", UPSTASH_REDIS_REST_TOKEN: "t" })).toEqual({ url: "u", token: "t" });
+    expect(findCredentials({ STORAGE_KV_REST_API_URL: "u", STORAGE_KV_REST_API_TOKEN: "t", STORAGE_KV_REST_API_READ_ONLY_TOKEN: "r" })).toEqual({ url: "u", token: "t" });
+  });
+
+  it("needs both the URL and its token", () => {
+    expect(findCredentials({ KV_REST_API_URL: "u", OTHER_KV_REST_API_TOKEN: "t" })).toBeNull();
+    expect(findCredentials({ REDIS_URL: "redis://x" })).toBeNull();
   });
 });
