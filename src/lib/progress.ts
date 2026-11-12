@@ -1,5 +1,6 @@
 import type { DeckCard, Progress, QuestionHistory, SessionMode, SessionOutcome } from "@/types";
 import type { Bank } from "./bank";
+import { BOX_DAYS } from "./srs";
 import { sameAnswer } from "./utils";
 
 export const EMPTY_PROGRESS: Progress = Object.freeze({ hist: {}, srs: {}, logs: [], exam: null });
@@ -22,7 +23,8 @@ export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome,
     hist[q.id] = { seen: prev.seen + 1, correct: prev.correct + (ok ? 1 : 0), streak, lapses, wrong: lapses > 0 && streak < 2 };
   });
   const correct = o.set.filter((q) => sameAnswer(o.picked[q.id] || [], q.a)).length;
-  const log = { t: now, mode, n: o.set.length, pct: Math.round((correct / o.set.length) * 100) };
+  /* whole minutes, the resolution of the transfer code, so a session never merges as two */
+  const log = { t: Math.round(now / 60000) * 60000, mode, n: o.set.length, pct: Math.round((correct / o.set.length) * 100) };
   return { ...p, hist, logs: [log, ...p.logs].slice(0, MAX_LOGS) };
 }
 
@@ -85,3 +87,40 @@ export function totals(bank: Bank, stats: DomainStats, hist: Progress["hist"]): 
 
 export const masteryQueue = (hist: Progress["hist"]): string[] =>
   Object.keys(hist).filter((k) => hist[k].wrong);
+
+/* ── untrusted input ────────────────────────────────────────── */
+
+const MAX_RECORDS = 5000;
+const count = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const entries = (v: unknown): [string, Record<string, unknown>][] =>
+  (isRecord(v) ? Object.entries(v) : [])
+    .filter((e): e is [string, Record<string, unknown>] => e[0].length <= 80 && isRecord(e[1]))
+    .slice(0, MAX_RECORDS);
+
+/** Rebuilds a well-formed Progress from anything: saved data, a pasted code or a network payload. */
+export function sanitizeProgress(data: unknown): Progress {
+  const d = isRecord(data) ? data : {};
+  const hist: Progress["hist"] = {};
+  entries(d.hist).forEach(([id, h]) => {
+    const lapses = count(h.lapses), streak = count(h.streak);
+    hist[id] = { seen: count(h.seen), correct: count(h.correct), lapses, streak, wrong: lapses > 0 && streak < 2 };
+  });
+  const srs: Progress["srs"] = {};
+  entries(d.srs).forEach(([key, s]) => {
+    srs[key] = { box: Math.min(BOX_DAYS.length - 1, count(s.box)), due: count(s.due), reps: count(s.reps), lapses: count(s.lapses) };
+  });
+  const logs: Progress["logs"] = (Array.isArray(d.logs) ? d.logs : []).filter(isRecord).slice(0, MAX_LOGS).map((l) => ({
+    t: count(l.t), mode: l.mode === "exam" ? "exam" : "practice", n: count(l.n), pct: Math.min(100, count(l.pct)),
+  }));
+  const exam = isRecord(d.exam) ? { date: count(d.exam.date), setOn: count(d.exam.setOn) } : null;
+  const gen = count(d.gen);
+  return { hist, srs, logs, exam, ...(gen ? { gen } : {}) };
+}
+
+const sorted = <T,>(o: Record<string, T>): Record<string, T> =>
+  Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+
+/** Deterministic JSON: equal progress always serializes to the same string. */
+export const canonical = (p: Progress): string =>
+  JSON.stringify({ hist: sorted(p.hist), srs: sorted(p.srs), logs: p.logs, exam: p.exam, gen: p.gen || 0 });

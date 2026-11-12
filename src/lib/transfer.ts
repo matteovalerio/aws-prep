@@ -1,5 +1,5 @@
 import type { Progress } from "@/types";
-import { MAX_LOGS } from "./progress";
+import { MAX_LOGS, sanitizeProgress } from "./progress";
 
 /* Progress portability: export/import a transfer code. Merge is additive
    so neither side is lost. */
@@ -13,17 +13,20 @@ export interface PackedProgress {
   s: string;
   l: [number, number, number, number][];
   e: [number, number] | null;
+  /** Reset generation, when not zero. */
+  g?: number;
 }
 
 /* The transfer code is packed into short strings: a full history is
    about 5 KB instead of 22 KB, which matters when pasting on a phone. */
-export const packProgress = (certId: string, { hist, srs, logs, exam }: Progress): PackedProgress => ({
+export const packProgress = (certId: string, { hist, srs, logs, exam, gen }: Progress): PackedProgress => ({
   v: PROGRESS_VERSION,
   c: certId,
   h: Object.entries(hist).map(([id, x]) => `${id}:${x.seen || 0}.${x.correct || 0}.${x.lapses || 0}.${x.streak || 0}`).join(";"),
   s: Object.entries(srs).map(([k, x]) => `${k}:${x.box || 0}.${Math.round((x.due || 0) / 60000)}.${x.reps || 0}.${x.lapses || 0}`).join(";"),
   l: logs.map((l) => [Math.round(l.t / 60000), l.pct, l.n, l.mode === "exam" ? 1 : 0]),
-  e: exam?.date ? [Math.round(exam.date / 60000), Math.round((exam.setOn || exam.date) / 60000)] : null,
+  e: exam ? [Math.round(exam.date / 60000), Math.round((exam.setOn || exam.date) / 60000)] : null,
+  ...(gen ? { g: gen } : {}),
 });
 
 export class WrongCertificationError extends Error {
@@ -38,7 +41,7 @@ export const unpackProgress = (data: unknown, certId: string): Progress => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untrusted pasted JSON, validated field by field below
   const d = data as any;
   if (typeof d.c === "string" && d.c !== certId) throw new WrongCertificationError(d.c);
-  if (d.hist) return { hist: d.hist, srs: d.srs || {}, logs: d.logs || [], exam: d.exam || null };
+  if (d.hist) return sanitizeProgress(d);
   if (typeof d.h !== "string") throw new Error("shape");
   const hist: Progress["hist"] = {};
   const srs: Progress["srs"] = {};
@@ -56,16 +59,23 @@ export const unpackProgress = (data: unknown, certId: string): Progress => {
     t: t * 60000, pct, n, mode: ex ? "exam" : "practice",
   }));
   const exam = Array.isArray(d.e) ? { date: d.e[0] * 60000, setOn: d.e[1] * 60000 } : null;
-  return { hist, srs, logs, exam };
+  return sanitizeProgress({ hist, srs, logs, exam, gen: d.g });
 };
 
+/* Merging must give the same result whichever side it runs on and
+   however often it runs: the browser and the sync server both merge, and
+   they have to converge. Hence max() and explicit tie-breaks throughout. */
 export const mergeProgress = (a: Progress, b: Progress): Progress => {
+  const ga = a.gen || 0, gb = b.gen || 0;
+  /* a reset or a "replace" starts a new generation, which wins outright */
+  if (ga !== gb) return ga > gb ? a : b;
+
   const hist = { ...a.hist };
   Object.entries(b.hist || {}).forEach(([id, h]) => {
     const p = hist[id];
     if (!p) { hist[id] = h; return; }
-    /* max, not sum: importing the same code twice must not inflate the
-       counters, so a repeated merge is a no-op */
+    /* max, not sum: importing the same progress twice must not inflate
+       the counters, so a repeated merge is a no-op */
     const seen = Math.max(p.seen || 0, h.seen || 0);
     const correct = Math.max(p.correct || 0, h.correct || 0);
     const lapses = Math.max(p.lapses || 0, h.lapses || 0);
@@ -75,13 +85,15 @@ export const mergeProgress = (a: Progress, b: Progress): Progress => {
   const srs = { ...a.srs };
   Object.entries(b.srs || {}).forEach(([k, v]) => {
     const p = srs[k];
-    srs[k] = !p || (v.reps || 0) > (p.reps || 0) ? v : p;
+    /* the more reviewed schedule wins; ties go to the later due date */
+    const newer = !p || (v.reps - p.reps || v.due - p.due || v.box - p.box || v.lapses - p.lapses) > 0;
+    srs[k] = newer ? v : p;
   });
   const seenLog = new Set<string>();
   const logs = [...(a.logs || []), ...(b.logs || [])]
-    .filter((l) => { const k = l.t + ":" + l.n; if (seenLog.has(k)) return false; seenLog.add(k); return true; })
-    .sort((x, y) => y.t - x.t).slice(0, MAX_LOGS);
+    .filter((l) => { const k = [l.t, l.n, l.pct, l.mode].join(":"); if (seenLog.has(k)) return false; seenLog.add(k); return true; })
+    .sort((x, y) => y.t - x.t || y.n - x.n || y.pct - x.pct || x.mode.localeCompare(y.mode)).slice(0, MAX_LOGS);
   const ea = a.exam, eb = b.exam;
-  const exam = !ea ? eb : !eb ? ea : (eb.setOn || 0) > (ea.setOn || 0) ? eb : ea;
-  return { hist, srs, logs, exam };
+  const exam = !ea ? eb : !eb ? ea : (eb.setOn - ea.setOn || eb.date - ea.date) > 0 ? eb : ea;
+  return { hist, srs, logs, exam, ...(ga ? { gen: ga } : {}) };
 };

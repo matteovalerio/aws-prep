@@ -126,7 +126,11 @@ export interface Progress {
   hist: Record<string, QuestionHistory>;
   srs: Record<string, SrsState>;
   logs: SessionLog[];
+  /** `date: 0` means "cleared": it is kept so that clearing wins over an older date when merging. */
   exam: ExamDate | null;
+  /** Reset generation. A higher generation replaces a lower one when merging, so a reset or a
+      "replace" import propagates to every synced device instead of being merged away. */
+  gen?: number;
 }
 
 /* ── sessions ───────────────────────────────────────────────── */
