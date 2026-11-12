@@ -22,14 +22,15 @@ export function Console() {
   const { cert, domains } = bank;
   const router = useRouter();
   const path = useCertPath();
-  const { progress: { hist, logs }, loaded, deck, stats, totals, wrongIds, due, reset } = useProgress();
+  const { progress: { hist, logs }, loaded, deck, stats, totals, wrongIds, due, reset, sync } = useProgress();
   const { start } = useSession();
 
   const mastery = () => start(drillSet(bank, wrongIds), "practice");
   const fullMock = () => start(buildExam(bank, cert.exam.questions, hist), "exam", cert.exam.questions * secondsPerQuestion(cert));
   const go = (p: string) => () => router.push(path(p));
   const confirmReset = () => {
-    if (window.confirm(`Delete all saved progress for ${cert.code}? This cannot be undone.`)) reset();
+    const where = sync.key ? " on every synced device" : "";
+    if (window.confirm(`Delete all saved progress for ${cert.code}${where}? This cannot be undone.`)) reset();
   };
 
   return (
@@ -40,7 +41,9 @@ export function Console() {
           <h1 className="ep-title">Exam readiness <span>console</span></h1>
           <p className="ep-sub">
             {cert.questions.length} scenario questions weighted like the real exam, timed mock exams and guided
-            error review, mapped to every official task statement. Progress is saved between sessions.
+            error review, mapped to every official task statement. {sync.key
+              ? "Progress syncs across your devices."
+              : "Progress is saved in this browser: turn on sync to use it on other devices."}
           </p>
         </div>
         <div className="ep-headnums">
@@ -126,7 +129,10 @@ export function Console() {
             <span className="ep-hint ep-mono">{cert.exam.facts}</span>
             <div className="ep-actions" style={{ marginTop: 0 }}>
               {certifications.length > 1 && <Link className="ep-ghost ep-mono" href="/">Certifications</Link>}
-              <button className="ep-ghost ep-mono" onClick={go("/sync")}>Sync &amp; backup</button>
+              <button className="ep-ghost ep-mono" onClick={go("/sync")}
+                style={sync.status === "offline" || sync.status === "unavailable" || sync.status === "rejected" ? { color: "var(--no)" } : undefined}>
+                Sync {sync.status === "off" ? "off" : sync.status === "synced" || sync.status === "syncing" || sync.status === "idle" ? "on" : "problem"}
+              </button>
               <button className="ep-ghost ep-mono" onClick={confirmReset}>Reset progress</button>
             </div>
           </div>

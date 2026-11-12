@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_PROGRESS, recordSession } from "@/lib/progress";
+import { EMPTY_PROGRESS, canonical, recordSession, sanitizeProgress } from "@/lib/progress";
 import { withShuffledOptions } from "@/lib/session";
 import { BOX_DAYS, srsNext } from "@/lib/srs";
 import { WrongCertificationError, mergeProgress, packProgress, unpackProgress } from "@/lib/transfer";
@@ -91,4 +91,54 @@ describe("transfer code", () => {
 it("sameAnswer ignores order", () => {
   expect(sameAnswer([2, 0], [0, 2])).toBe(true);
   expect(sameAnswer([0], [0, 2])).toBe(false);
+});
+
+describe("sync merge", () => {
+  const a: Progress = {
+    hist: { s01: { seen: 3, correct: 2, lapses: 1, streak: 2, wrong: false } },
+    srs: { c0: { box: 2, due: 900, reps: 3, lapses: 0 }, c1: { box: 1, due: 100, reps: 1, lapses: 0 } },
+    logs: [{ t: 120000, mode: "exam", n: 65, pct: 70 }],
+    exam: { date: 5000, setOn: 10 },
+  };
+  const b: Progress = {
+    hist: { s01: { seen: 2, correct: 2, lapses: 0, streak: 2, wrong: false }, r01: { seen: 1, correct: 1, lapses: 0, streak: 1, wrong: false } },
+    srs: { c0: { box: 1, due: 950, reps: 3, lapses: 1 }, c2: { box: 0, due: 5, reps: 1, lapses: 1 } },
+    logs: [{ t: 120000, mode: "practice", n: 65, pct: 70 }, { t: 60000, mode: "practice", n: 10, pct: 50 }],
+    exam: { date: 0, setOn: 20 },
+  };
+
+  it("gives the same result on both sides, however often it runs", () => {
+    const ab = mergeProgress(a, b), ba = mergeProgress(b, a);
+    expect(canonical(ab)).toBe(canonical(ba));
+    expect(canonical(mergeProgress(ab, a))).toBe(canonical(ab));
+    expect(canonical(mergeProgress(b, ab))).toBe(canonical(ab));
+    expect(ab.srs.c0.due).toBe(950);
+    expect(ab.exam).toEqual({ date: 0, setOn: 20 });
+  });
+
+  it("lets a newer generation (reset or replace) win outright", () => {
+    const reset: Progress = { ...EMPTY_PROGRESS, gen: 1 };
+    expect(mergeProgress(a, reset)).toEqual(reset);
+    expect(mergeProgress(reset, a)).toEqual(reset);
+    const code = JSON.parse(JSON.stringify(packProgress("x", { ...a, gen: 3 })));
+    expect(unpackProgress(code, "x").gen).toBe(3);
+  });
+
+  it("sanitizes hostile payloads into well-formed progress", () => {
+    const out = sanitizeProgress({
+      hist: { s01: { seen: "9", correct: -4, lapses: 2.7, streak: Infinity }, bad: null, ["x".repeat(200)]: { seen: 1 } },
+      srs: { c0: { box: 99, due: 5, reps: 1, lapses: 0 }, c1: "nope" },
+      logs: [{ t: 1, mode: "weird", n: 5, pct: 900 }, 7, null],
+      exam: "tomorrow",
+      gen: -2,
+      extra: { junk: true },
+    });
+    expect(out).toEqual({
+      hist: { s01: { seen: 0, correct: 0, lapses: 2, streak: 0, wrong: true } },
+      srs: { c0: { box: 4, due: 5, reps: 1, lapses: 0 } },
+      logs: [{ t: 1, mode: "practice", n: 5, pct: 100 }],
+      exam: null,
+    });
+    expect(sanitizeProgress(null)).toEqual({ hist: {}, srs: {}, logs: [], exam: null });
+  });
 });

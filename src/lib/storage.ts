@@ -1,14 +1,14 @@
 import type { Progress } from "@/types";
-import { EMPTY_PROGRESS } from "./progress";
+import { EMPTY_PROGRESS, sanitizeProgress } from "./progress";
 
-/* Progress lives in the browser's localStorage, one key per
-   certification, behind a tiny external store so that React reads it
-   with useSyncExternalStore and other tabs stay in sync. Swapping this
-   file for a remote backend would not touch the rest of the app. */
+/* The local copy of the progress: the browser's localStorage, one key
+   per certification, behind a tiny external store so that React reads it
+   with useSyncExternalStore and other tabs stay in sync. It is what the
+   app works on, online or not; remote sync (state/use-remote-sync) keeps
+   it merged with the server copy. */
 export interface ProgressStore {
   get: () => Progress;
   set: (next: Progress) => void;
-  clear: () => void;
   subscribe: (listener: () => void) => () => void;
 }
 
@@ -18,8 +18,7 @@ function read(key: string): Progress {
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return EMPTY_PROGRESS;
-    const p = JSON.parse(raw);
-    return { hist: p.hist || {}, srs: p.srs || {}, logs: p.logs || [], exam: p.exam || null };
+    return sanitizeProgress(JSON.parse(raw));
   } catch {
     /* first session, private mode or corrupted entry: start empty */
     return EMPTY_PROGRESS;
@@ -43,11 +42,6 @@ function createStore(certId: string): ProgressStore {
     set: (next) => {
       state = next;
       try { window.localStorage.setItem(key, JSON.stringify(next)); } catch { /* progress stays in this session only */ }
-      emit();
-    },
-    clear: () => {
-      state = EMPTY_PROGRESS;
-      try { window.localStorage.removeItem(key); } catch { /* nothing to delete */ }
       emit();
     },
     subscribe: (listener) => {

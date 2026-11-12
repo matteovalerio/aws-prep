@@ -12,6 +12,7 @@ import { progressStore } from "@/lib/storage";
 import { mergeProgress } from "@/lib/transfer";
 import type { DeckCard, Progress, Rating, SessionMode, SessionOutcome } from "@/types";
 import { useBank } from "./cert-context";
+import { useRemoteSync, type RemoteSync } from "./use-remote-sync";
 
 interface ProgressValue {
   progress: Progress;
@@ -32,12 +33,18 @@ interface ProgressValue {
   rateCard: (key: string, rating: Rating) => void;
   recordSession: (mode: SessionMode, outcome: SessionOutcome) => void;
   applyProgress: (incoming: Progress, mode: "merge" | "replace") => void;
+  /** Deletes all progress, on every synced device. */
   reset: () => void;
+  /** Automatic sync with the server, when this device has a sync key. */
+  sync: RemoteSync;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
 
 const serverSnapshot = () => EMPTY_PROGRESS;
+
+/* a new generation replaces older ones on every synced device */
+const nextGen = (...ps: Progress[]): number => Math.max(0, ...ps.map((p) => p.gen || 0)) + 1;
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const bank = useBank();
@@ -45,6 +52,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const progress = useSyncExternalStore(store.subscribe, store.get, serverSnapshot);
   const loaded = useHydrated();
   const [now, setNow] = useState(() => Date.now());
+  const sync = useRemoteSync(bank.cert.id, store, progress);
 
   /* every write goes through here, so derived "due" values stay current */
   const commit = useCallback((update: (p: Progress, at: number) => Progress) => {
@@ -66,12 +74,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setExamDate: (date) => commit((p, at) => ({
       ...p, exam: { date, setOn: p.exam?.setOn && p.exam.date === date ? p.exam.setOn : at },
     })),
-    clearExamDate: () => commit((p) => ({ ...p, exam: null })),
+    /* date 0 rather than null, so that clearing wins over the old date when devices merge */
+    clearExamDate: () => commit((p, at) => ({ ...p, exam: { date: 0, setOn: at } })),
     rateCard: (key, rating) => commit((p, at) => ({ ...p, srs: { ...p.srs, [key]: srsNext(p.srs[key], rating, at) } })),
     recordSession: (mode, outcome) => commit((p, at) => recordSession(p, mode, outcome, at)),
-    applyProgress: (incoming, mode) => commit((p) => (mode === "merge" ? mergeProgress(p, incoming) : incoming)),
-    reset: () => { store.clear(); setNow(Date.now()); },
-  }), [progress, loaded, now, deck, stats, sums, wrongIds, due, plan, commit, store]);
+    /* importing a code adds to what is here, whatever generation the code came from */
+    applyProgress: (incoming, mode) => commit((p) => (mode === "merge"
+      ? mergeProgress(p, { ...incoming, gen: p.gen })
+      : { ...incoming, gen: nextGen(p, incoming) })),
+    reset: () => commit((p) => ({ ...EMPTY_PROGRESS, gen: nextGen(p) })),
+    sync,
+  }), [progress, loaded, now, deck, stats, sums, wrongIds, due, plan, commit, sync]);
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

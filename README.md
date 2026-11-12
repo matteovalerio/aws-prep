@@ -8,8 +8,9 @@ Oggi contiene **AWS Solutions Architect Associate (SAA-C03)**, 253 domande.
 L'app è generica: ogni certificazione è un pacchetto di dati autonomo, con i
 propri domini, pesi, formato d'esame e banca domande.
 
-Next.js (App Router) · React · TypeScript · Vitest. Nessun backend: i progressi
-restano nel `localStorage` del browser, separati per certificazione.
+Next.js (App Router) · React · TypeScript · Vitest. I progressi sono separati
+per certificazione e si sincronizzano tra i dispositivi tramite una chiave di
+sync, senza account (storage: Upstash Redis).
 
 ## Comandi
 
@@ -37,8 +38,10 @@ src/
     registry.ts             unico punto che elenca le certificazioni
     saa-c03/                meta, domini, formato d'esame, domande, task, card, concetti
   components/               UI (nessun dato di certificazione cablato)
-  lib/                      logica pura e testata: sessioni, SRS, piano, progressi, codice di trasferimento
-  state/                    context React: certificazione, progressi, sessione
+  app/api/sync/[cert]/      endpoint di sync
+  lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
+  server/                   storage del sync (Upstash Redis, o memoria in sviluppo)
+  state/                    context React: certificazione, progressi, sessione, sync remoto
   types/                    modello dei dati
 ```
 
@@ -75,10 +78,35 @@ certificazione è un chunk separato, scaricato solo quando la si apre.
 
 ## Progressi e sincronizzazione
 
-I progressi sono salvati in `localStorage` (`certprep:<id>:progress`). La pagina
-**Sync & backup** esporta un codice da incollare su un altro browser; l'unione
-è idempotente. I codici esportati dalla console originale a file singolo sono
-ancora accettati per SAA-C03.
+L'app lavora sempre su una copia locale (`localStorage`), quindi funziona anche
+offline. Con il sync attivo, la copia locale viene unita a quella sul server
+dopo ogni risposta, all'apertura e quando la scheda torna in primo piano.
 
-Per passare a un backend basta sostituire `src/lib/storage.ts`, che espone
-l'unica interfaccia (`ProgressStore`) usata dal resto dell'app.
+- **Chiave di sync**: dalla pagina *Sync* si attiva il sync, che genera una
+  chiave segreta casuale (256 bit). Sugli altri dispositivi si incolla la stessa
+  chiave una volta sola. La chiave vale per tutte le certificazioni ed è l'unica
+  credenziale: chi la possiede legge e modifica quei progressi. Il server ne
+  conserva solo l'hash.
+- **Unione**: `PUT /api/sync/<cert>` riceve i progressi del dispositivo e
+  restituisce l'unione con quelli salvati. L'unione è convergente, quindi i
+  dispositivi possono sincronizzarsi in qualsiasi ordine. Reset e "Replace"
+  aprono una nuova generazione che sostituisce le precedenti ovunque.
+- **Backup manuale**: il codice di trasferimento copia-incolla resta
+  disponibile. I codici esportati dalla console originale a file singolo sono
+  ancora accettati per SAA-C03.
+
+### Configurazione su Vercel
+
+1. Nel progetto Vercel: **Storage → Upstash → Redis** (piano gratuito) e
+   collega il database al progetto. Le variabili `KV_REST_API_URL` e
+   `KV_REST_API_TOKEN` vengono impostate in automatico.
+2. Fai un nuovo deploy.
+
+In alternativa crea il database su upstash.com e imposta
+`UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` (vedi `.env.example`).
+Senza queste variabili l'app funziona comunque, ma la pagina Sync segnala che
+il sync non è disponibile e i progressi restano nel browser. In `npm run dev`
+il server usa uno storage in memoria, perso al riavvio.
+
+Non c'è rate limiting sull'endpoint: le richieste sono limitate a 512 KB e i
+profili scadono dopo 400 giorni senza sincronizzazioni.
