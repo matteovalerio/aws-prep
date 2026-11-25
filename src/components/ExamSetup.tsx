@@ -22,7 +22,7 @@ export function ExamSetup({ onHome }: { onHome: () => void }) {
       <div className="ep-card ep-qcard">
         <div className="ep-eyebrow">Format</div>
         <div className="ep-chips">
-          {cert.exam.mockLengths.map((n) => (
+          {cert.exam.mockLengths.map(n => (
             <button key={n} className={`ep-chip ${len === n ? "ep-chip-on" : ""}`} onClick={() => setLen(n)}>
               {n} questions · {Math.round((n * perQuestion) / 60)} min
             </button>

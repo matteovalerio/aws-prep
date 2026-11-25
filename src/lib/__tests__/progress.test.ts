@@ -20,7 +20,7 @@ describe("recordSession", () => {
     expect(p.hist.a.wrong).toBe(true);
     p = recordSession(p, "practice", { set, picked: { a: [0] }, flags: {} }, NOW);
     expect(p.hist.a).toMatchObject({ seen: 3, correct: 2, streak: 2, wrong: false });
-    expect(p.logs.map((l) => l.pct)).toEqual([100, 100, 0]);
+    expect(p.logs.map(l => l.pct)).toEqual([100, 100, 0]);
   });
 
   it("skips unanswered questions in practice but counts them wrong in a mock exam", () => {
@@ -33,9 +33,9 @@ describe("recordSession", () => {
 describe("withShuffledOptions", () => {
   it("keeps the same correct options after shuffling", () => {
     const src = q("m", [0, 2]);
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 25; i += 1) {
       const s = withShuffledOptions(src);
-      expect(s.a.map((x) => s.o[x]).sort()).toEqual(["a", "c"]);
+      expect(s.a.map(x => s.o[x]).sort()).toEqual(["a", "c"]);
       expect([...s.o].sort()).toEqual([...src.o].sort());
     }
   });

@@ -10,14 +10,14 @@ type Params = Promise<{ cert: string }>;
 
 /* only registered certifications exist; anything else is a 404 */
 export const dynamicParams = false;
-export const generateStaticParams = () => certifications.map((c) => ({ cert: c.id }));
+export const generateStaticParams = () => certifications.map(c => ({ cert: c.id }));
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const meta = getCertificationMeta((await params).cert);
   return meta ? { title: `${meta.code} · ${meta.name}` } : {};
 }
 
-export default async function CertLayout({ children, params }: { children: ReactNode; params: Params }) {
+export default async function CertLayout({ children, params }: { children: ReactNode, params: Params }) {
   const { cert } = await params;
   if (!getCertificationMeta(cert)) notFound();
   return (

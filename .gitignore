@@ -7,3 +7,8 @@ next-env.d.ts
 !.env.example
 .DS_Store
 coverage
+
+# local scratch: notes, drafts, anything not meant for the repo
+.ignore/
+# local assistant guidance, not versioned
+CLAUDE.md

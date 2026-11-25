@@ -11,21 +11,11 @@ type Srs = Record<string, SrsState>;
 
 /* due cards first (oldest first), then new ones, then optionally the rest */
 function buildQueue(deck: DeckCard[], srs: Srs, includeFuture: boolean, now: number): string[] {
-  const due = deck.filter((c) => srs[c.key] && srs[c.key].due <= now)
+  const due = deck.filter(c => srs[c.key] && srs[c.key].due <= now)
     .sort((a, b) => srs[a.key].due - srs[b.key].due);
-  const fresh = shuffle(deck.filter((c) => !srs[c.key]));
-  const future = includeFuture ? shuffle(deck.filter((c) => srs[c.key] && srs[c.key].due > now)) : [];
-  return [...due, ...fresh, ...future].map((c) => c.key);
-}
-
-/* Study deck: spaced repetition over concept cards plus cards generated
-   automatically from the questions the learner got wrong. */
-export function StudyDeck({ onHome }: { onHome: () => void }) {
-  const { loaded } = useProgress();
-  /* the queue is built once, from saved progress, so it must wait until
-     that has been read from the browser */
-  if (!loaded) return <div className="ep-cards"><RunBar onBack={onHome}>spaced repetition</RunBar></div>;
-  return <Deck onHome={onHome} />;
+  const fresh = shuffle(deck.filter(c => !srs[c.key]));
+  const future = includeFuture ? shuffle(deck.filter(c => srs[c.key] && srs[c.key].due > now)) : [];
+  return [...due, ...fresh, ...future].map(c => c.key);
 }
 
 function Deck({ onHome }: { onHome: () => void }) {
@@ -33,18 +23,18 @@ function Deck({ onHome }: { onHome: () => void }) {
   const [queue, setQueue] = useState(() => buildQueue(deck, srs, false, Date.now()));
   const [flip, setFlip] = useState(false);
   const [done, setDone] = useState(0);
-  const card = deck.find((c) => c.key === queue[0]);
+  const card = deck.find(c => c.key === queue[0]);
 
   const rate = (r: Rating) => {
     rateCard(queue[0], r);
     setFlip(false);
-    setDone((d) => d + 1);
-    setQueue((q) => (r === "again" ? [...q.slice(1), q[0]] : q.slice(1)));
+    setDone(d => d + 1);
+    setQueue(q => (r === "again" ? [...q.slice(1), q[0]] : q.slice(1)));
   };
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (e.code === "Space") { e.preventDefault(); setFlip((f) => !f); return; }
+      if (e.code === "Space") { e.preventDefault(); setFlip(f => !f); return; }
       if (!flip || !card) return;
       const n = parseInt(e.key, 10);
       if (n >= 1 && n <= RATINGS.length) rate(RATINGS[n - 1].r);
@@ -54,7 +44,7 @@ function Deck({ onHome }: { onHome: () => void }) {
   });
 
   if (!card) {
-    const next = deck.map((c) => srs[c.key]?.due).filter((d) => d && d > now).sort((a, b) => a - b)[0];
+    const next = deck.map(c => srs[c.key]?.due).filter(d => d && d > now).sort((a, b) => a - b)[0];
     return (
       <div className="ep-cards">
         <RunBar onBack={onHome}>spaced repetition</RunBar>
@@ -108,4 +98,14 @@ function Deck({ onHome }: { onHome: () => void }) {
       )}
     </div>
   );
+}
+
+/* Study deck: spaced repetition over concept cards plus cards generated
+   automatically from the questions the learner got wrong. */
+export function StudyDeck({ onHome }: { onHome: () => void }) {
+  const { loaded } = useProgress();
+  /* the queue is built once, from saved progress, so it must wait until
+     that has been read from the browser */
+  if (!loaded) return <div className="ep-cards"><RunBar onBack={onHome}>spaced repetition</RunBar></div>;
+  return <Deck onHome={onHome} />;
 }

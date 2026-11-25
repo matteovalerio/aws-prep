@@ -14,6 +14,8 @@ sync, senza account (storage: Upstash Redis).
 
 ## Comandi
 
+Richiede Node >= 22 (vedi `.nvmrc`).
+
 ```bash
 npm install
 npm run dev        # http://localhost:3000

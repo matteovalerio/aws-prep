@@ -7,18 +7,18 @@ import { meta as saaC03 } from "./saa-c03/meta";
    opened. To add a certification, create a folder next to this file and
    add one entry here: see README. */
 interface RegistryEntry {
-  meta: CertificationMeta;
-  load: () => Promise<{ default: Certification }>;
+  meta: CertificationMeta,
+  load: () => Promise<{ default: Certification }>,
 }
 
 const REGISTRY: RegistryEntry[] = [
   { meta: saaC03, load: () => import("./saa-c03") },
 ];
 
-export const certifications: CertificationMeta[] = REGISTRY.map((e) => e.meta);
+export const certifications: CertificationMeta[] = REGISTRY.map(e => e.meta);
 
 export const getCertificationMeta = (id: string): CertificationMeta | undefined =>
-  certifications.find((c) => c.id === id);
+  certifications.find(c => c.id === id);
 
 const cache = new Map<string, Promise<Certification>>();
 
@@ -26,9 +26,9 @@ const cache = new Map<string, Promise<Certification>>();
 export function loadCertification(id: string): Promise<Certification> {
   let p = cache.get(id);
   if (!p) {
-    const entry = REGISTRY.find((e) => e.meta.id === id);
+    const entry = REGISTRY.find(e => e.meta.id === id);
     p = entry
-      ? entry.load().then((m) => m.default)
+      ? entry.load().then(m => m.default)
       : Promise.reject(new Error(`Unknown certification: ${id}`));
     cache.set(id, p);
   }

@@ -8,7 +8,7 @@ import { useSession } from "@/state/session-context";
 import { RunBar } from "./RunBar";
 
 const toggleIn = <T,>(list: T[], item: T): T[] =>
-  list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+  list.includes(item) ? list.filter(x => x !== item) : [...list, item];
 
 export function PracticeSetup({ onHome }: { onHome: () => void }) {
   const bank = useBank();
@@ -21,9 +21,9 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
 
   const avail = useMemo(() => availableTasks(bank, doms), [bank, doms]);
   /* a task chip disappears with its domain, and so does its selection */
-  const tasks = picked.filter((t) => avail.includes(t));
+  const tasks = picked.filter(t => avail.includes(t));
   const all = cert.questions.length;
-  const lengths = [...new Set([10, 20, 40].filter((n) => n < all).concat(all))];
+  const lengths = [...new Set([10, 20, 40].filter(n => n < all).concat(all))];
 
   return (
     <div className="ep-runner">
@@ -31,9 +31,9 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
       <div className="ep-card ep-qcard">
         <div className="ep-eyebrow">Domains to practice</div>
         <div className="ep-chips">
-          {cert.domains.map((d) => (
+          {cert.domains.map(d => (
             <button key={d.key} className={`ep-chip ${doms.includes(d.key) ? "ep-chip-on" : ""}`}
-              onClick={() => setDoms((v) => toggleIn(v, d.key))}>
+              onClick={() => setDoms(v => toggleIn(v, d.key))}>
               {d.label} · {d.weight}%
             </button>
           ))}
@@ -42,7 +42,7 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
           <>
             <div className="ep-eyebrow">Task statements · leave empty to cover them all</div>
             <div className="ep-chips">
-              {avail.map((t) => (
+              {avail.map(t => (
                 <button key={t} className={`ep-chip ${tasks.includes(t) ? "ep-chip-on" : ""}`}
                   onClick={() => setPicked(toggleIn(tasks, t))} title={cert.taskLabels[t]}>
                   {t} · {cert.taskLabels[t]}
@@ -53,7 +53,7 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
         )}
         <div className="ep-eyebrow">Number of questions</div>
         <div className="ep-chips">
-          {lengths.map((n) => (
+          {lengths.map(n => (
             <button key={n} className={`ep-chip ${len === n ? "ep-chip-on" : ""}`} onClick={() => setLen(n)}>
               {n === all ? "all" : n}
             </button>

@@ -11,16 +11,16 @@ export function ConceptGaps({ onDrill }: { onDrill: (ids: string[]) => void }) {
   const rows = useMemo(() => {
     return Object.entries(conceptIndex.byConcept).map(([label, ids]) => {
       let seen = 0, correct = 0;
-      ids.forEach((id) => { const h = hist[id]; if (h?.seen) { seen += h.seen; correct += h.correct; } });
+      ids.forEach(id => { const h = hist[id]; if (h?.seen) { seen += h.seen; correct += h.correct; } });
       return { label, ids, seen, correct, pct: seen ? correct / seen : 0 };
-    }).filter((r) => r.seen >= 3).sort((a, b) => a.pct - b.pct).slice(0, 6);
+    }).filter(r => r.seen >= 3).sort((a, b) => a.pct - b.pct).slice(0, 6);
   }, [conceptIndex, hist]);
 
   if (!rows.length) return null;
   return (
     <div className="ep-card" style={{ marginTop: 18 }}>
       <div className="ep-eyebrow">Weakest concepts · from your answers, across domains</div>
-      {rows.map((r) => (
+      {rows.map(r => (
         <div key={r.label} className="ep-concept">
           <div className="ep-concept-main">
             <span className="ep-concept-name">{r.label}</span>

@@ -5,8 +5,8 @@ import { Redis } from "@upstash/redis";
    created on upstash.com the UPSTASH_* ones); an in-memory map for local
    development, which is lost on restart. */
 export interface SyncStore {
-  get: (key: string) => Promise<unknown>;
-  set: (key: string, value: unknown) => Promise<void>;
+  get: (key: string) => Promise<unknown>,
+  set: (key: string, value: unknown) => Promise<void>,
 }
 
 /** A synced profile is dropped after this long without any device syncing. */
@@ -15,7 +15,7 @@ const TTL_SECONDS = 400 * 24 * 60 * 60;
 function upstash(url: string, token: string): SyncStore {
   const redis = new Redis({ url, token });
   return {
-    get: (key) => redis.get<unknown>(key),
+    get: key => redis.get<unknown>(key),
     set: async (key, value) => { await redis.set(key, value, { ex: TTL_SECONDS }); },
   };
 }
@@ -24,7 +24,7 @@ function memory(): SyncStore {
   const g = globalThis as { __certprepSync?: Map<string, unknown> };
   const map = (g.__certprepSync ??= new Map());
   return {
-    get: async (key) => map.get(key) ?? null,
+    get: async key => map.get(key) ?? null,
     set: async (key, value) => { map.set(key, value); },
   };
 }
@@ -37,7 +37,7 @@ const PAIRS = [
   ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
 ] as const;
 
-export function findCredentials(env: Record<string, string | undefined>): { url: string; token: string } | null {
+export function findCredentials(env: Record<string, string | undefined>): { url: string, token: string } | null {
   for (const [urlSuffix, tokenSuffix] of PAIRS) {
     for (const name of Object.keys(env).sort()) {
       if (!name.endsWith(urlSuffix)) continue;

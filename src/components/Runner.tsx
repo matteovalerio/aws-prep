@@ -8,7 +8,7 @@ import { RunBar } from "./RunBar";
 
 /* Question screen. Practice checks each answer immediately; a mock exam
    runs on the clock with no feedback until it is submitted. */
-export function Runner({ run, onFinish, onQuit }: { run: Run; onFinish: (o: SessionOutcome) => void; onQuit: () => void }) {
+export function Runner({ run, onFinish, onQuit }: { run: Run, onFinish: (o: SessionOutcome) => void, onQuit: () => void }) {
   const { cert, domains } = useBank();
   const { set, mode, secs: seconds } = run;
   const [i, setI] = useState(0);
@@ -27,7 +27,7 @@ export function Runner({ run, onFinish, onQuit }: { run: Run; onFinish: (o: Sess
 
   useEffect(() => {
     if (!timed) return;
-    const t = setInterval(() => setLeft((v) => (v <= 1 ? 0 : v - 1)), 1000);
+    const t = setInterval(() => setLeft(v => (v <= 1 ? 0 : v - 1)), 1000);
     return () => clearInterval(t);
   }, [timed]);
 
@@ -43,25 +43,23 @@ export function Runner({ run, onFinish, onQuit }: { run: Run; onFinish: (o: Sess
 
   const toggle = (idx: number) => {
     if (isChecked) return;
-    setPicked((p) => {
+    setPicked(p => {
       const cur = p[q.id] || [];
       if (q.multi) {
-        const next = cur.includes(idx) ? cur.filter((x) => x !== idx) : [...cur, idx].slice(-q.a.length);
+        const next = cur.includes(idx) ? cur.filter(x => x !== idx) : [...cur, idx].slice(-q.a.length);
         return { ...p, [q.id]: next };
       }
       return { ...p, [q.id]: [idx] };
     });
   };
-  const toggleFlag = () => setFlags((f) => ({ ...f, [q.id]: !f[q.id] }));
+  const toggleFlag = () => setFlags(f => ({ ...f, [q.id]: !f[q.id] }));
 
   const advance = () => {
-    if (i + 1 < set.length) { setI(i + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    else finish();
+    if (i + 1 < set.length) { setI(i + 1); window.scrollTo({ top: 0, behavior: "smooth" }); } else finish();
   };
   const primary = () => {
     if (timed) advance();
-    else if (!isChecked) { if (sel.length) setChecked((c) => ({ ...c, [q.id]: true })); }
-    else advance();
+    else if (!isChecked) { if (sel.length) setChecked(c => ({ ...c, [q.id]: true })); } else advance();
   };
 
   useEffect(() => {
@@ -79,7 +77,7 @@ export function Runner({ run, onFinish, onQuit }: { run: Run; onFinish: (o: Sess
     return () => window.removeEventListener("keydown", h);
   });
 
-  const answeredCount = Object.keys(picked).filter((k) => (picked[k] || []).length).length;
+  const answeredCount = Object.keys(picked).filter(k => (picked[k] || []).length).length;
   const last = i + 1 === set.length;
 
   return (
@@ -120,7 +118,7 @@ export function Runner({ run, onFinish, onQuit }: { run: Run; onFinish: (o: Sess
 
         {isChecked && (
           <div className={`ep-expl ${right ? "ep-expl-ok" : "ep-expl-no"}`}>
-            <div className="ep-eyebrow">{right ? "Correct" : "Correct answer: " + q.a.map(optionLetter).join(" and ")}</div>
+            <div className="ep-eyebrow">{right ? "Correct" : `Correct answer: ${  q.a.map(optionLetter).join(" and ")}`}</div>
             <p>{q.e}</p>
             <div className="ep-key"><span className="ep-mono">rule of thumb</span>{q.k}</div>
           </div>
@@ -145,7 +143,7 @@ export function Runner({ run, onFinish, onQuit }: { run: Run; onFinish: (o: Sess
 
       {nav && (
         <div className="ep-modal" onClick={() => setNav(false)}>
-          <div className="ep-card ep-modal-card" onClick={(e) => e.stopPropagation()}>
+          <div className="ep-card ep-modal-card" onClick={e => e.stopPropagation()}>
             <div className="ep-eyebrow">Question map · {answeredCount} answered of {set.length}</div>
             <div className="ep-grid-nav">
               {set.map((sq, idx) => {

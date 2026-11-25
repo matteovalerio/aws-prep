@@ -9,13 +9,13 @@ import { useProgress } from "./progress-context";
 
 interface SessionValue {
   /** The session being answered, if any. */
-  run: Run | null;
+  run: Run | null,
   /** The last finished session, shown on the results page. */
-  result: SessionResult | null;
+  result: SessionResult | null,
   /** Starts a session and navigates to it. Empty sets are ignored. */
-  start: (set: Question[], mode: SessionMode, secs?: number) => void;
+  start: (set: Question[], mode: SessionMode, secs?: number) => void,
   /** Records the outcome and navigates to the results. */
-  finish: (outcome: SessionOutcome) => void;
+  finish: (outcome: SessionOutcome) => void,
 }
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -35,7 +35,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     router.push(path("/session"));
   }, [router, path]);
 
-  const finish = useCallback<SessionValue["finish"]>((outcome) => {
+  const finish = useCallback<SessionValue["finish"]>(outcome => {
     const mode = run?.mode ?? "practice";
     recordSession(mode, outcome);
     setResult({ ...outcome, mode });

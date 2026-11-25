@@ -28,7 +28,7 @@ const read = (): string | null => {
 const onStorage = (e: StorageEvent) => {
   if (e.key !== STORAGE_KEY && e.key !== null) return;
   cached = read();
-  listeners.forEach((l) => l());
+  listeners.forEach(l => l());
 };
 
 /** Browser-wide sync key, as an external store for useSyncExternalStore. */
@@ -40,7 +40,7 @@ export const syncKeyStore = {
       if (key) window.localStorage.setItem(STORAGE_KEY, key);
       else window.localStorage.removeItem(STORAGE_KEY);
     } catch { /* the key then lasts for this visit only */ }
-    listeners.forEach((l) => l());
+    listeners.forEach(l => l());
   },
   subscribe: (listener: () => void): (() => void) => {
     if (!listeners.size) window.addEventListener("storage", onStorage);

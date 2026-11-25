@@ -3,7 +3,7 @@ import type { Certification } from "@/types";
 /** Structural checks for a certification package. Returns human-readable problems; empty means valid. */
 export function validateCertification(cert: Certification): string[] {
   const errs: string[] = [];
-  const domainKeys = new Set(cert.domains.map((d) => d.key));
+  const domainKeys = new Set(cert.domains.map(d => d.key));
   if (domainKeys.size !== cert.domains.length) errs.push("duplicate domain keys");
   const weight = cert.domains.reduce((a, d) => a + d.weight, 0);
   if (weight !== 100) errs.push(`domain weights sum to ${weight}, expected 100`);
@@ -13,7 +13,7 @@ export function validateCertification(cert: Certification): string[] {
   if (!cert.exam.mockLengths.length) errs.push("at least one mock exam length is required");
 
   const ids = new Set<string>();
-  cert.questions.forEach((q) => {
+  cert.questions.forEach(q => {
     const at = `question ${q.id}`;
     if (ids.has(q.id)) errs.push(`${at}: duplicate id`);
     ids.add(q.id);
@@ -25,21 +25,21 @@ export function validateCertification(cert: Certification): string[] {
     if (new Set(q.o).size !== q.o.length) errs.push(`${at}: duplicate options`);
     if (!q.a.length || q.a.length >= q.o.length) errs.push(`${at}: bad number of answers`);
     if (new Set(q.a).size !== q.a.length) errs.push(`${at}: duplicate answer indexes`);
-    if (q.a.some((i) => !Number.isInteger(i) || i < 0 || i >= q.o.length)) errs.push(`${at}: answer index out of range`);
+    if (q.a.some(i => !Number.isInteger(i) || i < 0 || i >= q.o.length)) errs.push(`${at}: answer index out of range`);
     if (!!q.multi !== q.a.length > 1) errs.push(`${at}: "multi" must be set exactly when there are several answers`);
     if (!q.q.trim() || !q.e.trim() || !q.k.trim()) errs.push(`${at}: empty text`);
   });
-  cert.domains.forEach((d) => {
-    if (!cert.questions.some((q) => q.d === d.key)) errs.push(`domain "${d.key}" has no questions`);
+  cert.domains.forEach(d => {
+    if (!cert.questions.some(q => q.d === d.key)) errs.push(`domain "${d.key}" has no questions`);
   });
   Object.entries(cert.tasks).forEach(([id, task]) => {
     if (!ids.has(id)) errs.push(`tasks: unknown question id "${id}"`);
     if (!cert.taskLabels[task]) errs.push(`tasks: question ${id} maps to unlabelled task "${task}"`);
   });
-  (cert.conceptSnapshot || "").split(";").filter(Boolean).forEach((row) => {
+  (cert.conceptSnapshot || "").split(";").filter(Boolean).forEach(row => {
     const [id, v] = row.split(":");
     if (!ids.has(id)) errs.push(`conceptSnapshot: unknown question id "${id}"`);
-    (v ? v.split(",") : []).forEach((n) => {
+    (v ? v.split(",") : []).forEach(n => {
       if (!cert.concepts[Number(n)]) errs.push(`conceptSnapshot: ${id} points to missing concept ${n}`);
     });
   });

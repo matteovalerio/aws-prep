@@ -14,7 +14,7 @@ const loadBank = (certId: string): Promise<Bank> => {
 };
 
 /** Loads the certification package (suspending while it downloads) and exposes it to the subtree. */
-export function CertProvider({ certId, children }: { certId: string; children: ReactNode }) {
+export function CertProvider({ certId, children }: { certId: string, children: ReactNode }) {
   const bank = use(loadBank(certId));
   return <BankContext.Provider value={bank}>{children}</BankContext.Provider>;
 }

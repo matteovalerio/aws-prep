@@ -23,7 +23,7 @@ export function Sync({ onHome }: { onHome: () => void }) {
   const { progress, applyProgress, sync } = useProgress();
   const [code, setCode] = useState("");
   const [joinKey, setJoinKey] = useState("");
-  const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean, t: string } | null>(null);
   const exported = useMemo(() => JSON.stringify(packProgress(cert.id, progress)), [cert.id, progress]);
   const answered = Object.keys(progress.hist).length;
   const cards = Object.keys(progress.srs).length;
@@ -44,13 +44,11 @@ export function Sync({ onHome }: { onHome: () => void }) {
   };
 
   const copy = async (text: string, what: string) => {
-    try { await navigator.clipboard.writeText(text); setMsg({ ok: true, t: `${what} copied to the clipboard.` }); }
-    catch { setMsg({ ok: false, t: "Copy was blocked. Click the box to select it, then copy manually." }); }
+    try { await navigator.clipboard.writeText(text); setMsg({ ok: true, t: `${what} copied to the clipboard.` }); } catch { setMsg({ ok: false, t: "Copy was blocked. Click the box to select it, then copy manually." }); }
   };
 
   const join = () => {
-    if (sync.connect(joinKey)) { setJoinKey(""); setMsg({ ok: true, t: "Connected. This device now merges with the others." }); }
-    else setMsg({ ok: false, t: "That is not a sync key. Copy the whole key from the other device: 43 characters." });
+    if (sync.connect(joinKey)) { setJoinKey(""); setMsg({ ok: true, t: "Connected. This device now merges with the others." }); } else setMsg({ ok: false, t: "That is not a sync key. Copy the whole key from the other device: 43 characters." });
   };
   const bad = sync.status === "offline" || sync.status === "unavailable" || sync.status === "rejected";
 
@@ -71,7 +69,7 @@ export function Sync({ onHome }: { onHome: () => void }) {
               another device, open this page there and paste the key below.
             </p>
             <input className="ep-search ep-mono" readOnly value={sync.key} aria-label="Your sync key"
-              onClick={(e) => e.currentTarget.select()} />
+              onClick={e => e.currentTarget.select()} />
             <p className="ep-hint" style={{ color: bad ? "var(--no)" : sync.status === "synced" ? "var(--ok)" : undefined }}>
               Status: {STATUS[sync.status]}
               {sync.syncedAt ? ` · last synced ${new Date(sync.syncedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""}
@@ -97,7 +95,7 @@ export function Sync({ onHome }: { onHome: () => void }) {
             </div>
             <div className="ep-eyebrow" style={{ marginTop: 22 }}>Already syncing on another device?</div>
             <input className="ep-search ep-mono" value={joinKey} placeholder="paste the sync key from the other device"
-              aria-label="Sync key from another device" onChange={(e) => setJoinKey(e.target.value)} />
+              aria-label="Sync key from another device" onChange={e => setJoinKey(e.target.value)} />
             <div className="ep-actions" style={{ marginTop: 0 }}>
               <button className="ep-btn" disabled={!joinKey.trim()} onClick={join}>Connect this device</button>
             </div>
@@ -113,14 +111,14 @@ export function Sync({ onHome }: { onHome: () => void }) {
           sessions and exam date. Useful as a backup, or to move progress without turning sync on.
         </p>
         <textarea className="ep-search ep-mono ep-codebox" readOnly value={exported} aria-label="Your transfer code"
-          onClick={(e) => e.currentTarget.select()} />
+          onClick={e => e.currentTarget.select()} />
         <div className="ep-actions">
           <button className="ep-btn" onClick={() => copy(exported, "Code")}>Copy code</button>
         </div>
 
         <div className="ep-eyebrow" style={{ marginTop: 22 }}>Paste a code</div>
         <textarea className="ep-search ep-mono ep-codebox" placeholder='{"v":2,"h":"s01:3.2…"}' aria-label="Transfer code to import"
-          value={code} onChange={(e) => setCode(e.target.value)} />
+          value={code} onChange={e => setCode(e.target.value)} />
         <div className="ep-actions">
           <button className="ep-btn" disabled={!code.trim()} onClick={() => applyCode("merge")}>Merge</button>
           <button className="ep-ghost ep-mono" disabled={!code.trim()} onClick={() => applyCode("replace")}>Replace instead</button>
