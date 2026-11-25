@@ -3,7 +3,7 @@ import type { DomainStats } from "@/lib/progress";
 
 /* Signature visual: each sector's width is the domain's exam weight,
    its fill is the learner's accuracy. Works for any number of domains. */
-export function DomainDial({ domains, stats, size = 260 }: { domains: Domain[]; stats: DomainStats; size?: number }) {
+export function DomainDial({ domains, stats, size = 260 }: { domains: Domain[], stats: DomainStats, size?: number }) {
   const cx = size / 2, cy = size / 2, rOut = size / 2 - 34, rIn = 34;
   const gap = 2.2;
   const arcs = domains.map((d, i) => {
@@ -28,10 +28,10 @@ export function DomainDial({ domains, stats, size = 260 }: { domains: Domain[]; 
 
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className="ep-dial" role="img" aria-label="Accuracy by exam domain">
-      {[0.25, 0.5, 0.75, 1].map((t) => (
+      {[0.25, 0.5, 0.75, 1].map(t => (
         <circle key={t} cx={cx} cy={cy} r={rIn + (rOut - rIn) * t} className="ep-dial-grid" />
       ))}
-      {arcs.map((a) => {
+      {arcs.map(a => {
         const [lx, ly] = pol(rOut + 16, a.mid);
         const anchor = a.mid > 180 ? "end" : a.mid === 180 || a.mid === 0 ? "middle" : "start";
         return (

@@ -13,7 +13,7 @@ export default function HomePage() {
         </div>
       </header>
       <div className="ep-certlist">
-        {certifications.map((c) => (
+        {certifications.map(c => (
           <Link key={c.id} href={`/${c.id}`} className="ep-mode">
             <div className="ep-eyebrow">{c.vendor} · {c.code}</div>
             <h3>{c.name}</h3>

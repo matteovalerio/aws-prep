@@ -1,7 +1,7 @@
 import type { Domain } from "@/types";
 
 /** Per-domain accuracy bar, with the practice benchmark marked. */
-export function DomainBar({ domain, correct, seen, passMark }: { domain: Domain; correct: number; seen: number; passMark: number }) {
+export function DomainBar({ domain, correct, seen, passMark }: { domain: Domain, correct: number, seen: number, passMark: number }) {
   const pct = seen ? Math.round((correct / seen) * 100) : 0;
   return (
     <div className="ep-dbar">

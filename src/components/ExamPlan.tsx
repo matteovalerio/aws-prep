@@ -6,10 +6,10 @@ import { useBank } from "@/state/cert-context";
 import { useProgress } from "@/state/progress-context";
 
 export interface PlanActions {
-  task: (task: string, n: number) => void;
-  mock: () => void;
-  deck: () => void;
-  mastery: () => void;
+  task: (task: string, n: number) => void,
+  mock: () => void,
+  deck: () => void,
+  mastery: () => void,
 }
 
 /** Turns the exam date into a plan: phase, today's action, pace and projection. */
@@ -29,7 +29,7 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
         </p>
         <div className="ep-actions">
           <input type="date" className="ep-search ep-mono ep-datein" defaultValue={iso} aria-label="Exam date"
-            onChange={(e) => { if (e.target.value) { setExamDate(new Date(e.target.value + "T09:00:00").getTime()); setEditing(false); } }} />
+            onChange={e => { if (e.target.value) { setExamDate(new Date(`${e.target.value  }T09:00:00`).getTime()); setEditing(false); } }} />
           {exam?.date && <button className="ep-ghost ep-mono" onClick={() => setEditing(false)}>Cancel</button>}
         </div>
       </div>
@@ -37,8 +37,8 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
   }
 
   const { daysLeft, phase, phases, tasks, tasksDone, tasksTarget, unseen, perDay, projected, current, trendUp,
-          daysSinceMock, dueCards, weeks, extraDays } = plan;
-  const shown = projected != null ? projected : current;
+    daysSinceMock, dueCards, weeks, extraDays } = plan;
+  const shown = projected !== null ? projected : current;
   const start = exam.setOn || now;
   const total = Math.max(1, exam.date - start);
   const segs = phases.map((p, i) => {
@@ -49,7 +49,7 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
   const marker = Math.min(1, Math.max(0, (now - start) / total));
   const behind = tasksDone < tasksTarget;
   /* the least covered task, so "today" always points somewhere concrete */
-  const focusTask = [...tasks].filter((t) => !t.done).sort((a, b) => a.cov - b.cov || a.acc - b.acc)[0];
+  const focusTask = [...tasks].filter(t => !t.done).sort((a, b) => a.cov - b.cov || a.acc - b.acc)[0];
   const daily = Math.max(5, perDay);
   const fullMock = cert.exam.questions;
   const total_q = cert.questions.length;
@@ -73,7 +73,7 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
       </div>
 
       <div className="ep-timeline">
-        {segs.map((sg) => (
+        {segs.map(sg => (
           <div key={sg.id} className={`ep-seg ep-seg-${sg.id} ${sg.id === phase.id ? "ep-seg-now" : ""}`}
             style={{ flex: sg.w || 0.001 }} title={sg.label}>
             <span className="ep-mono">{sg.label}</span>
@@ -144,19 +144,19 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
           )}
         </div>
         <div className="ep-planbox">
-          <span className="ep-eyebrow">{projected != null ? "Projected at exam" : "Current form"}</span>
-          <b className="ep-mono" style={{ color: shown == null ? "var(--dim)" : shown >= 80 ? "var(--ok)" : shown >= 70 ? "var(--gold)" : "var(--no)" }}>
-            {shown == null ? "—" : shown + "%"}
+          <span className="ep-eyebrow">{projected !== null ? "Projected at exam" : "Current form"}</span>
+          <b className="ep-mono" style={{ color: shown === null ? "var(--dim)" : shown >= 80 ? "var(--ok)" : shown >= 70 ? "var(--gold)" : "var(--no)" }}>
+            {shown === null ? "—" : `${shown}%`}
           </b>
           <span className="ep-hint">
-            {shown == null ? "after your first session"
-              : projected != null ? (trendUp ? "last sessions plus a rising trend" : "last sessions, trend flat")
-              : "mean of your last sessions · projection starts inside three weeks"}
+            {shown === null ? "after your first session"
+              : projected !== null ? (trendUp ? "last sessions plus a rising trend" : "last sessions, trend flat")
+                : "mean of your last sessions · projection starts inside three weeks"}
           </span>
         </div>
       </div>
 
-      {projected != null && projected < 70 && (
+      {projected !== null && projected < 70 && (
         <p className="ep-planwarn">
           Three weeks out with a projection below 70%, moving the date is usually the better call than hoping
           for a late jump. The projection is a straight line through your session scores, not a promise, so
@@ -166,7 +166,7 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
 
       <div className="ep-eyebrow ep-trackhead">The {tasks.length} official task statements · tap one to practise it</div>
       <div className="ep-tasktrack">
-        {tasks.map((t) => (
+        {tasks.map(t => (
           <button key={t.k} className={`ep-taskpip ${t.done ? "ep-taskpip-done" : t.seen ? "ep-taskpip-part" : ""}`}
             onClick={() => actions.task(t.k, 10)}
             title={`${t.k} · ${cert.taskLabels[t.k]} — ${t.seen} of ${t.n} questions seen, ${Math.round(t.acc * 100)}% correct`}>

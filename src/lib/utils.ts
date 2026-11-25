@@ -3,7 +3,7 @@ export const DAY_MS = 86_400_000;
 /** Fisher-Yates shuffle, returns a new array. */
 export const shuffle = <T,>(arr: readonly T[]): T[] => {
   const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
+  for (let i = a.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }

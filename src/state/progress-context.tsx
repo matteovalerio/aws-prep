@@ -15,28 +15,28 @@ import { useBank } from "./cert-context";
 import { useRemoteSync, type RemoteSync } from "./use-remote-sync";
 
 interface ProgressValue {
-  progress: Progress;
+  progress: Progress,
   /** False until the saved progress has been read from the browser. */
-  loaded: boolean;
+  loaded: boolean,
   /** Reference time for everything derived below. */
-  now: number;
-  deck: DeckCard[];
-  stats: DomainStats;
-  totals: Totals;
+  now: number,
+  deck: DeckCard[],
+  stats: DomainStats,
+  totals: Totals,
   /** Ids in the mastery queue. */
-  wrongIds: string[];
+  wrongIds: string[],
   /** Flashcards due now. */
-  due: number;
-  plan: Plan | null;
-  setExamDate: (date: number) => void;
-  clearExamDate: () => void;
-  rateCard: (key: string, rating: Rating) => void;
-  recordSession: (mode: SessionMode, outcome: SessionOutcome) => void;
-  applyProgress: (incoming: Progress, mode: "merge" | "replace") => void;
+  due: number,
+  plan: Plan | null,
+  setExamDate: (date: number) => void,
+  clearExamDate: () => void,
+  rateCard: (key: string, rating: Rating) => void,
+  recordSession: (mode: SessionMode, outcome: SessionOutcome) => void,
+  applyProgress: (incoming: Progress, mode: "merge" | "replace") => void,
   /** Deletes all progress, on every synced device. */
-  reset: () => void;
+  reset: () => void,
   /** Automatic sync with the server, when this device has a sync key. */
-  sync: RemoteSync;
+  sync: RemoteSync,
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -44,7 +44,7 @@ const ProgressContext = createContext<ProgressValue | null>(null);
 const serverSnapshot = () => EMPTY_PROGRESS;
 
 /* a new generation replaces older ones on every synced device */
-const nextGen = (...ps: Progress[]): number => Math.max(0, ...ps.map((p) => p.gen || 0)) + 1;
+const nextGen = (...ps: Progress[]): number => Math.max(0, ...ps.map(p => p.gen || 0)) + 1;
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const bank = useBank();
@@ -71,7 +71,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<ProgressValue>(() => ({
     progress, loaded, now, deck, stats, totals: sums, wrongIds, due, plan,
-    setExamDate: (date) => commit((p, at) => ({
+    setExamDate: date => commit((p, at) => ({
       ...p, exam: { date, setOn: p.exam?.setOn && p.exam.date === date ? p.exam.setOn : at },
     })),
     /* date 0 rather than null, so that clearing wins over the old date when devices merge */
@@ -79,10 +79,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     rateCard: (key, rating) => commit((p, at) => ({ ...p, srs: { ...p.srs, [key]: srsNext(p.srs[key], rating, at) } })),
     recordSession: (mode, outcome) => commit((p, at) => recordSession(p, mode, outcome, at)),
     /* importing a code adds to what is here, whatever generation the code came from */
-    applyProgress: (incoming, mode) => commit((p) => (mode === "merge"
+    applyProgress: (incoming, mode) => commit(p => (mode === "merge"
       ? mergeProgress(p, { ...incoming, gen: p.gen })
       : { ...incoming, gen: nextGen(p, incoming) })),
-    reset: () => commit((p) => ({ ...EMPTY_PROGRESS, gen: nextGen(p) })),
+    reset: () => commit(p => ({ ...EMPTY_PROGRESS, gen: nextGen(p) })),
     sync,
   }), [progress, loaded, now, deck, stats, sums, wrongIds, due, plan, commit, sync]);
 

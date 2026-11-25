@@ -48,7 +48,7 @@ export function Console() {
         </div>
         <div className="ep-headnums">
           <div className="ep-headnum"><b className="ep-mono">{totals.touched}</b><span>seen</span></div>
-          <div className="ep-headnum"><b className="ep-mono">{totals.seen ? Math.round((totals.correct / totals.seen) * 100) + "%" : "—"}</b><span>accuracy</span></div>
+          <div className="ep-headnum"><b className="ep-mono">{totals.seen ? `${Math.round((totals.correct / totals.seen) * 100)  }%` : "—"}</b><span>accuracy</span></div>
           <div className="ep-headnum"><b className="ep-mono">{wrongIds.length}</b><span>to master</span></div>
           <div className="ep-headnum"><b className="ep-mono">{due}</b><span>cards due</span></div>
         </div>
@@ -77,7 +77,7 @@ export function Console() {
         <div>
           <div className="ep-card">
             <div className="ep-eyebrow">Exam domains · the line is a personal target, not a requirement: scoring is compensatory</div>
-            {cert.domains.map((d) => (
+            {cert.domains.map(d => (
               <DomainBar key={d.key} domain={d} correct={stats[d.key].correct} seen={stats[d.key].seen} passMark={cert.passMark} />
             ))}
             {totals.weak && (
@@ -111,7 +111,7 @@ export function Console() {
             </button>
           </div>
 
-          <ConceptGaps onDrill={(ids) => start(drillSet(bank, ids, GAP_DRILL), "practice")} />
+          <ConceptGaps onDrill={ids => start(drillSet(bank, ids, GAP_DRILL), "practice")} />
 
           {logs.length > 0 && (
             <div className="ep-card ep-logs" style={{ marginTop: 18 }}>

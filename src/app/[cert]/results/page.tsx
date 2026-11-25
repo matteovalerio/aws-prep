@@ -23,8 +23,8 @@ export default function ResultsPage() {
       payload={result}
       onHome={goHome}
       onRedo={() => router.push(path(result.mode === "exam" ? "/exam" : "/practice"))}
-      onDrill={(ids) => start(drillSet(bank, ids), "practice")}
-      onConcept={(label) => start(drillSet(bank, bank.conceptIndex.byConcept[label] || [], CONCEPT_DRILL), "practice")}
+      onDrill={ids => start(drillSet(bank, ids), "practice")}
+      onConcept={label => start(drillSet(bank, bank.conceptIndex.byConcept[label] || [], CONCEPT_DRILL), "practice")}
     />
   );
 }

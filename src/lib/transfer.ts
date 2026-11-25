@@ -6,15 +6,15 @@ import { MAX_LOGS, sanitizeProgress } from "./progress";
 export const PROGRESS_VERSION = 2;
 
 export interface PackedProgress {
-  v: number;
+  v: number,
   /** Certification id. Absent in codes exported before multi-certification support. */
-  c?: string;
-  h: string;
-  s: string;
-  l: [number, number, number, number][];
-  e: [number, number] | null;
+  c?: string,
+  h: string,
+  s: string,
+  l: [number, number, number, number][],
+  e: [number, number] | null,
   /** Reset generation, when not zero. */
-  g?: number;
+  g?: number,
 }
 
 /* The transfer code is packed into short strings: a full history is
@@ -24,7 +24,7 @@ export const packProgress = (certId: string, { hist, srs, logs, exam, gen }: Pro
   c: certId,
   h: Object.entries(hist).map(([id, x]) => `${id}:${x.seen || 0}.${x.correct || 0}.${x.lapses || 0}.${x.streak || 0}`).join(";"),
   s: Object.entries(srs).map(([k, x]) => `${k}:${x.box || 0}.${Math.round((x.due || 0) / 60000)}.${x.reps || 0}.${x.lapses || 0}`).join(";"),
-  l: logs.map((l) => [Math.round(l.t / 60000), l.pct, l.n, l.mode === "exam" ? 1 : 0]),
+  l: logs.map(l => [Math.round(l.t / 60000), l.pct, l.n, l.mode === "exam" ? 1 : 0]),
   e: exam ? [Math.round(exam.date / 60000), Math.round((exam.setOn || exam.date) / 60000)] : null,
   ...(gen ? { g: gen } : {}),
 });
@@ -50,7 +50,7 @@ export const unpackProgress = (data: unknown, certId: string): Progress => {
     const [seen, correct, lapses, streak] = (vals || "").split(".").map(Number);
     hist[id] = { seen: seen || 0, correct: correct || 0, lapses: lapses || 0, streak: streak || 0, wrong: (lapses || 0) > 0 && (streak || 0) < 2 };
   });
-  String(d.s || "").split(";").filter(Boolean).forEach((row) => {
+  String(d.s || "").split(";").filter(Boolean).forEach(row => {
     const i = row.indexOf(":");
     const [box, dueMin, reps, lapses] = row.slice(i + 1).split(".").map(Number);
     srs[row.slice(0, i)] = { box: box || 0, due: (dueMin || 0) * 60000, reps: reps || 0, lapses: lapses || 0 };
@@ -91,7 +91,7 @@ export const mergeProgress = (a: Progress, b: Progress): Progress => {
   });
   const seenLog = new Set<string>();
   const logs = [...(a.logs || []), ...(b.logs || [])]
-    .filter((l) => { const k = [l.t, l.n, l.pct, l.mode].join(":"); if (seenLog.has(k)) return false; seenLog.add(k); return true; })
+    .filter(l => { const k = [l.t, l.n, l.pct, l.mode].join(":"); if (seenLog.has(k)) return false; seenLog.add(k); return true; })
     .sort((x, y) => y.t - x.t || y.n - x.n || y.pct - x.pct || x.mode.localeCompare(y.mode)).slice(0, MAX_LOGS);
   const ea = a.exam, eb = b.exam;
   const exam = !ea ? eb : !eb ? ea : (eb.setOn - ea.setOn || eb.date - ea.date) > 0 ? eb : ea;

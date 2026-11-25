@@ -11,7 +11,7 @@ export const MAX_LOGS = 12;
 /** Folds a finished session into the learner's history and session log. */
 export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome, now = Date.now()): Progress {
   const hist = { ...p.hist };
-  o.set.forEach((q) => {
+  o.set.forEach(q => {
     const sel = o.picked[q.id] || [];
     /* in practice an untouched question is skipped; in a mock exam it is wrong */
     if (!sel.length && mode !== "exam") return;
@@ -22,7 +22,7 @@ export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome,
     /* a missed question leaves the queue only after two correct answers in a row */
     hist[q.id] = { seen: prev.seen + 1, correct: prev.correct + (ok ? 1 : 0), streak, lapses, wrong: lapses > 0 && streak < 2 };
   });
-  const correct = o.set.filter((q) => sameAnswer(o.picked[q.id] || [], q.a)).length;
+  const correct = o.set.filter(q => sameAnswer(o.picked[q.id] || [], q.a)).length;
   /* whole minutes, the resolution of the transfer code, so a session never merges as two */
   const log = { t: Math.round(now / 60000) * 60000, mode, n: o.set.length, pct: Math.round((correct / o.set.length) * 100) };
   return { ...p, hist, logs: [log, ...p.logs].slice(0, MAX_LOGS) };
@@ -31,23 +31,23 @@ export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome,
 /* the deck mixes the curated concept cards with cards generated from
    every question the learner has ever missed */
 export function buildDeck(bank: Bank, hist: Progress["hist"]): DeckCard[] {
-  const base: DeckCard[] = bank.cert.cards.map((c, i) => ({ key: "c" + i, cat: c.c, front: c.f, back: c.b }));
-  const gen: DeckCard[] = bank.cert.questions.filter((q) => (hist[q.id]?.lapses || 0) > 0).map((q) => ({
-    key: "q" + q.id,
+  const base: DeckCard[] = bank.cert.cards.map((c, i) => ({ key: `c${  i}`, cat: c.c, front: c.f, back: c.b }));
+  const gen: DeckCard[] = bank.cert.questions.filter(q => (hist[q.id]?.lapses || 0) > 0).map(q => ({
+    key: `q${  q.id}`,
     cat: `From your mistakes · ${bank.domains[q.d]?.label ?? q.d}`,
     gen: true,
     front: q.q,
-    back: q.a.map((i) => "✔ " + q.o[i]).join("\n") + "\n\n" + q.k + "\n\n" + q.e,
+    back: `${q.a.map(i => `✔ ${  q.o[i]}`).join("\n")  }\n\n${  q.k  }\n\n${  q.e}`,
   }));
   return [...base, ...gen];
 }
 
-export interface DomainStat { seen: number; correct: number }
+export interface DomainStat { seen: number, correct: number }
 export type DomainStats = Record<string, DomainStat>;
 
 export function domainStats(bank: Bank, hist: Progress["hist"]): DomainStats {
   const s: DomainStats = {};
-  bank.domainKeys.forEach((d) => (s[d] = { seen: 0, correct: 0 }));
+  bank.domainKeys.forEach(d => (s[d] = { seen: 0, correct: 0 }));
   Object.entries(hist).forEach(([id, h]) => {
     const q = bank.questionsById.get(id);
     if (!q || !h.seen || !s[q.d]) return;
@@ -58,26 +58,26 @@ export function domainStats(bank: Bank, hist: Progress["hist"]): DomainStats {
 }
 
 export interface Totals {
-  seen: number;
-  correct: number;
+  seen: number,
+  correct: number,
   /** Distinct questions answered at least once. */
-  touched: number;
+  touched: number,
   /** Weakest domain key, once there is enough data. */
-  weak?: string;
+  weak?: string,
   /** 0-100: accuracy blended with coverage, weighted by domain. */
-  readiness: number;
+  readiness: number,
 }
 
 export function totals(bank: Bank, stats: DomainStats, hist: Progress["hist"]): Totals {
   const keys = bank.domainKeys;
   const seen = keys.reduce((a, d) => a + stats[d].seen, 0);
   const correct = keys.reduce((a, d) => a + stats[d].correct, 0);
-  const touched = Object.keys(hist).filter((k) => hist[k].seen).length;
-  const weak = keys.filter((d) => stats[d].seen >= 3)
+  const touched = Object.keys(hist).filter(k => hist[k].seen).length;
+  const weak = keys.filter(d => stats[d].seen >= 3)
     .sort((a, b) => stats[a].correct / stats[a].seen - stats[b].correct / stats[b].seen)[0];
   const readiness = bank.cert.domains.reduce((acc, d) => {
     const st = stats[d.key];
-    const size = bank.cert.questions.filter((q) => q.d === d.key).length;
+    const size = bank.cert.questions.filter(q => q.d === d.key).length;
     const cov = size ? Math.min(st.seen / (size * 0.8), 1) : 0;
     const accuracy = st.seen ? st.correct / st.seen : 0;
     return acc + (d.weight / 100) * accuracy * (0.55 + 0.45 * cov);
@@ -86,7 +86,7 @@ export function totals(bank: Bank, stats: DomainStats, hist: Progress["hist"]): 
 }
 
 export const masteryQueue = (hist: Progress["hist"]): string[] =>
-  Object.keys(hist).filter((k) => hist[k].wrong);
+  Object.keys(hist).filter(k => hist[k].wrong);
 
 /* ── untrusted input ────────────────────────────────────────── */
 
@@ -110,7 +110,7 @@ export function sanitizeProgress(data: unknown): Progress {
   entries(d.srs).forEach(([key, s]) => {
     srs[key] = { box: Math.min(BOX_DAYS.length - 1, count(s.box)), due: count(s.due), reps: count(s.reps), lapses: count(s.lapses) };
   });
-  const logs: Progress["logs"] = (Array.isArray(d.logs) ? d.logs : []).filter(isRecord).slice(0, MAX_LOGS).map((l) => ({
+  const logs: Progress["logs"] = (Array.isArray(d.logs) ? d.logs : []).filter(isRecord).slice(0, MAX_LOGS).map(l => ({
     t: count(l.t), mode: l.mode === "exam" ? "exam" : "practice", n: count(l.n), pct: Math.min(100, count(l.pct)),
   }));
   const exam = isRecord(d.exam) ? { date: count(d.exam.date), setOn: count(d.exam.setOn) } : null;
@@ -119,7 +119,7 @@ export function sanitizeProgress(data: unknown): Progress {
 }
 
 const sorted = <T,>(o: Record<string, T>): Record<string, T> =>
-  Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+  Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
 
 /** Deterministic JSON: equal progress always serializes to the same string. */
 export const canonical = (p: Progress): string =>

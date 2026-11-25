@@ -15,17 +15,17 @@ export type SyncStatus =
   | "rejected";    // the server refused the key or the payload
 
 export interface RemoteSync {
-  key: string | null;
-  status: SyncStatus;
+  key: string | null,
+  status: SyncStatus,
   /** Time of the last successful sync, if any. */
-  syncedAt: number | null;
+  syncedAt: number | null,
   /** Creates a key and starts syncing this device. */
-  enable: () => void;
+  enable: () => void,
   /** Joins an existing key from another device. Returns false if it is malformed. */
-  connect: (key: string) => boolean;
+  connect: (key: string) => boolean,
   /** Stops syncing this device. Local and server copies are kept. */
-  disconnect: () => void;
-  syncNow: () => void;
+  disconnect: () => void,
+  syncNow: () => void,
 }
 
 const DEBOUNCE_MS = 1200;
@@ -39,7 +39,7 @@ const noKey = () => null;
    focus. */
 export function useRemoteSync(certId: string, store: ProgressStore, progress: Progress): RemoteSync {
   const key = useSyncExternalStore(syncKeyStore.subscribe, syncKeyStore.get, noKey);
-  const [state, setState] = useState<{ status: Exclude<SyncStatus, "off">; syncedAt: number | null }>({ status: "idle", syncedAt: null });
+  const [state, setState] = useState<{ status: Exclude<SyncStatus, "off">, syncedAt: number | null }>({ status: "idle", syncedAt: null });
   const busy = useRef(false);
   /* what the server is known to hold, to skip requests that would change nothing */
   const remote = useRef<string | null>(null);
@@ -49,7 +49,7 @@ export function useRemoteSync(certId: string, store: ProgressStore, progress: Pr
     const body = canonical(store.get());
     if (!force && remote.current === key + body) return;
     busy.current = true;
-    setState((s) => ({ ...s, status: "syncing" }));
+    setState(s => ({ ...s, status: "syncing" }));
     let status: Exclude<SyncStatus, "off"> = "offline";
     try {
       const res = await fetch(`/api/sync/${certId}`, {
@@ -68,7 +68,7 @@ export function useRemoteSync(certId: string, store: ProgressStore, progress: Pr
       else if (res.status >= 400 && res.status < 500) status = "rejected";
     } catch { /* offline */ }
     busy.current = false;
-    setState((s) => ({ status, syncedAt: status === "synced" ? Date.now() : s.syncedAt }));
+    setState(s => ({ status, syncedAt: status === "synced" ? Date.now() : s.syncedAt }));
   }, [certId, key, store]);
 
   const { status } = state;
