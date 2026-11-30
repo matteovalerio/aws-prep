@@ -1,4 +1,4 @@
-import type { DeckCard, Progress, QuestionHistory, SessionLog, SessionMode, SessionOutcome } from "@/types";
+import type { DeckCard, Domain, Progress, QuestionHistory, SessionLog, SessionMode, SessionOutcome } from "@/types";
 import type { Bank } from "./bank";
 import { BOX_DAYS } from "./srs";
 import { isSameLocalDay, sameAnswer } from "./utils";
@@ -66,6 +66,49 @@ export function todaySummary(logs: Progress["logs"], now = Date.now()): TodaySum
     correct: todays.reduce((a, l) => a + Math.round((l.pct / 100) * l.n), 0),
     perTask: [...perTask.values()].sort((a, b) => b.seen - a.seen),
   };
+}
+
+/** The domain a task statement code belongs to ("3.3" -> the 3rd domain), relying
+    on the "domain.sub" numbering shared by every certification's task codes. */
+export const taskDomain = (k: string, domains: readonly Domain[]): Domain | undefined =>
+  domains[parseInt(k, 10) - 1];
+
+export interface DailyActivity {
+  dateLabel: string,
+  total: number,
+  byDomain: Record<string, number>,
+  /** Questions from sessions with no per-task breakdown (older sessions, or
+      imported from a transfer code) — cannot be attributed to a domain. */
+  other: number,
+}
+
+/** Session volume per local calendar day, split by domain. Bounded by how many
+    sessions `logs` keeps (`MAX_LOGS`), so this is a short recent window, not a
+    full history — read as "the last few days of practice", not a long trend. */
+export function dailyDomainTotals(logs: Progress["logs"], domains: readonly Domain[]): DailyActivity[] {
+  const days = new Map<string, DailyActivity>();
+  [...logs].sort((a, b) => a.t - b.t).forEach(l => {
+    const key = new Date(l.t).toDateString();
+    const day = days.get(key) || {
+      dateLabel: new Date(l.t).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }),
+      total: 0, byDomain: {}, other: 0,
+    };
+    let attributed = 0;
+    if (l.tasks) {
+      Object.entries(l.tasks).forEach(([k, s]) => {
+        const d = taskDomain(k, domains);
+        if (d) day.byDomain[d.key] = (day.byDomain[d.key] || 0) + s.seen;
+        attributed += s.seen;
+      });
+    }
+    /* questions this log can't attribute to a domain: no breakdown at all, or a
+       few ids inside it with no task mapping — either way, stays in "other" so
+       the stacked segments always sum to the bar's own total */
+    day.other += Math.max(0, l.n - attributed);
+    day.total += l.n;
+    days.set(key, day);
+  });
+  return [...days.values()];
 }
 
 /* the deck mixes the curated concept cards with cards generated from

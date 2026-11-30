@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DAY_MS } from "@/lib/utils";
 import { useBank } from "@/state/cert-context";
 import { useProgress } from "@/state/progress-context";
+import { DailyActivityChart } from "./DailyActivityChart";
 import { TaskBarChart } from "./TaskBarChart";
 
 export interface PlanActions {
@@ -16,7 +17,7 @@ export interface PlanActions {
 /** Turns the exam date into a plan: phase, today's action, pace and projection. */
 export function ExamPlan({ actions }: { actions: PlanActions }) {
   const { cert } = useBank();
-  const { progress: { exam }, plan, now, setExamDate, clearExamDate } = useProgress();
+  const { progress: { exam, logs }, plan, now, setExamDate, clearExamDate } = useProgress();
   const [editing, setEditing] = useState(false);
   const iso = exam?.date ? new Date(exam.date).toISOString().slice(0, 10) : "";
 
@@ -194,8 +195,11 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
       </div>
 
       <details className="ep-taskchart-details">
-        <summary className="ep-eyebrow ep-trackhead">Coverage &amp; accuracy by task statement</summary>
-        <TaskBarChart tasks={tasks} taskLabels={cert.taskLabels} domains={cert.domains} />
+        <summary className="ep-eyebrow ep-trackhead">Coverage, accuracy &amp; daily activity</summary>
+        <div className="ep-taskchart-row">
+          <TaskBarChart tasks={tasks} taskLabels={cert.taskLabels} domains={cert.domains} />
+          <DailyActivityChart logs={logs} domains={cert.domains} />
+        </div>
       </details>
     </div>
   );

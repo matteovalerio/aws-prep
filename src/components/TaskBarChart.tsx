@@ -1,5 +1,6 @@
 import type { Domain } from "@/types";
 import type { TaskStat } from "@/lib/plan";
+import { taskDomain } from "@/lib/progress";
 
 /* Validated categorical pair (dark surface #141C2C): blue for coverage, orange for
    accuracy. node scripts/validate_palette.js "#3987e5,#d95926" --mode dark
@@ -31,12 +32,11 @@ const roundedBar = (x: number, y: number, w: number, h: number, r: number): stri
 export function TaskBarChart({ tasks, taskLabels, domains }: {
   tasks: TaskStat[], taskLabels: Record<string, string>, domains: Domain[],
 }) {
-  const domainOf = (k: string): Domain | undefined => domains[parseInt(k, 10) - 1];
   type Row = { kind: "head", domain: Domain } | { kind: "task", t: TaskStat };
   const out: Row[] = [];
   let lastDomain: string | null = null;
   tasks.forEach(t => {
-    const d = domainOf(t.k);
+    const d = taskDomain(t.k, domains);
     if (d && d.key !== lastDomain) { out.push({ kind: "head", domain: d }); lastDomain = d.key; }
     out.push({ kind: "task", t });
   });
@@ -48,6 +48,8 @@ export function TaskBarChart({ tasks, taskLabels, domains }: {
 
   return (
     <div className="ep-taskchart">
+      <div className="ep-taskchart-title">Coverage &amp; accuracy</div>
+      <p className="ep-taskchart-sub">% of each task&rsquo;s questions seen, and % answered correctly</p>
       <div className="ep-taskchart-legend">
         <span><i style={{ background: COVERAGE }} /> Coverage</span>
         <span><i style={{ background: ACCURACY }} /> Accuracy</span>
@@ -55,7 +57,7 @@ export function TaskBarChart({ tasks, taskLabels, domains }: {
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} className="ep-taskchart-svg" role="img"
         aria-label="Coverage and accuracy for every official task statement">
-        <line x1={PLOT_X} y1={3} x2={PLOT_X} y2={h - 8} className="ep-taskchart-grid" />
+        <line x1={PLOT_X} y1={3} x2={PLOT_X} y2={h - 8} className="ep-taskchart-axisline" />
         <line x1={PLOT_X + PLOT_W} y1={3} x2={PLOT_X + PLOT_W} y2={h - 8} className="ep-taskchart-grid" />
         <line x1={PLOT_X + PLOT_W / 2} y1={3} x2={PLOT_X + PLOT_W / 2} y2={h - 8} className="ep-taskchart-grid" />
         <line x1={targetX} y1={1} x2={targetX} y2={h - 8} className="ep-taskchart-target" />

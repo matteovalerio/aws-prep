@@ -42,13 +42,17 @@ a.ep-mode{display:block}
 .ep-taskchart-details{margin-top:10px}
 .ep-taskchart-details summary{cursor:pointer;user-select:none}
 .ep-taskchart-details summary:hover{color:var(--txt)}
-.ep-taskchart{margin-top:10px;max-width:520px}
+.ep-taskchart-row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.ep-taskchart{margin-top:10px;max-width:420px;flex:1 1 320px;min-width:260px}
+.ep-taskchart-title{font-size:13px;font-weight:500;color:var(--txt)}
+.ep-taskchart-sub{margin:2px 0 8px;font-size:11px;color:var(--dim)}
 .ep-taskchart-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px;font-size:10px;color:var(--dim)}
 .ep-taskchart-legend span{display:inline-flex;align-items:center;gap:6px}
 .ep-taskchart-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .ep-taskchart-legend i.ep-taskchart-ok{border-radius:50%;background:var(--ok)}
 .ep-taskchart-svg{width:100%;height:auto;display:block;overflow:visible}
 .ep-taskchart-grid{stroke:var(--line);stroke-width:1}
+.ep-taskchart-axisline{stroke:var(--line2);stroke-width:1.5}
 .ep-taskchart-target{stroke:var(--gold);stroke-width:1.5}
 .ep-taskchart-targetlabel{font-family:'IBM Plex Mono',monospace;font-size:8px;fill:var(--gold)}
 .ep-taskchart-axis{font-family:'IBM Plex Mono',monospace;font-size:8px;fill:var(--dim)}
