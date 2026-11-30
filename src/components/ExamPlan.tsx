@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DAY_MS } from "@/lib/utils";
 import { useBank } from "@/state/cert-context";
 import { useProgress } from "@/state/progress-context";
+import { TaskBarChart } from "./TaskBarChart";
 
 export interface PlanActions {
   task: (task: string, n: number) => void,
@@ -191,6 +192,11 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
         <span><i className="ep-dot ep-dot-part" /> in progress</span>
         <span><i className="ep-dot ep-dot-done" /> covered</span>
       </div>
+
+      <details className="ep-taskchart-details">
+        <summary className="ep-eyebrow ep-trackhead">Coverage &amp; accuracy by task statement</summary>
+        <TaskBarChart tasks={tasks} taskLabels={cert.taskLabels} domains={cert.domains} />
+      </details>
     </div>
   );
 }
