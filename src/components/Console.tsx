@@ -12,6 +12,7 @@ import { ConceptGaps } from "./ConceptGaps";
 import { DomainBar } from "./DomainBar";
 import { DomainDial } from "./DomainDial";
 import { ExamPlan } from "./ExamPlan";
+import { TodayPanel } from "./TodayPanel";
 
 /** Maximum questions in a drill started from the weakest-concepts panel. */
 const GAP_DRILL = 15;
@@ -22,7 +23,7 @@ export function Console() {
   const { cert, domains } = bank;
   const router = useRouter();
   const path = useCertPath();
-  const { progress: { hist, logs }, loaded, deck, stats, totals, wrongIds, due, reset, sync } = useProgress();
+  const { progress: { hist, logs }, loaded, now, deck, stats, totals, wrongIds, due, reset, sync } = useProgress();
   const { start } = useSession();
 
   const mastery = () => start(drillSet(bank, wrongIds), "practice");
@@ -112,6 +113,8 @@ export function Console() {
           </div>
 
           <ConceptGaps onDrill={ids => start(drillSet(bank, ids, GAP_DRILL), "practice")} />
+
+          <TodayPanel logs={logs} taskLabels={cert.taskLabels} now={now} />
 
           {logs.length > 0 && (
             <div className="ep-card ep-logs" style={{ marginTop: 18 }}>

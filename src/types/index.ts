@@ -115,6 +115,9 @@ export interface SessionLog {
   mode: SessionMode,
   n: number,
   pct: number,
+  /** Task statement code -> how many of this session's questions belonged to it.
+      Absent on older sessions and on sessions imported from a transfer code. */
+  tasks?: Record<string, { seen: number, correct: number }>,
 }
 
 export interface ExamDate {

@@ -1,15 +1,19 @@
-import type { DeckCard, Progress, QuestionHistory, SessionMode, SessionOutcome } from "@/types";
+import type { DeckCard, Progress, QuestionHistory, SessionLog, SessionMode, SessionOutcome } from "@/types";
 import type { Bank } from "./bank";
 import { BOX_DAYS } from "./srs";
-import { sameAnswer } from "./utils";
+import { isSameLocalDay, sameAnswer } from "./utils";
 
 export const EMPTY_PROGRESS: Progress = Object.freeze({ hist: {}, srs: {}, logs: [], exam: null });
 
 /** Number of recent sessions kept in the log. */
 export const MAX_LOGS = 12;
 
-/** Folds a finished session into the learner's history and session log. */
-export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome, now = Date.now()): Progress {
+/** Folds a finished session into the learner's history and session log. `taskOf`
+    (question id -> task statement code) is optional so existing call sites and
+    tests that do not care about the per-task breakdown keep working unchanged. */
+export function recordSession(
+  p: Progress, mode: SessionMode, o: SessionOutcome, now = Date.now(), taskOf?: Record<string, string>,
+): Progress {
   const hist = { ...p.hist };
   o.set.forEach(q => {
     const sel = o.picked[q.id] || [];
@@ -23,9 +27,45 @@ export function recordSession(p: Progress, mode: SessionMode, o: SessionOutcome,
     hist[q.id] = { seen: prev.seen + 1, correct: prev.correct + (ok ? 1 : 0), streak, lapses, wrong: lapses > 0 && streak < 2 };
   });
   const correct = o.set.filter(q => sameAnswer(o.picked[q.id] || [], q.a)).length;
+  let tasks: SessionLog["tasks"];
+  if (taskOf) {
+    tasks = {};
+    o.set.forEach(q => {
+      const k = taskOf[q.id];
+      if (!k) return;
+      const ok = sameAnswer(o.picked[q.id] || [], q.a);
+      const prev = tasks![k] || { seen: 0, correct: 0 };
+      tasks![k] = { seen: prev.seen + 1, correct: prev.correct + (ok ? 1 : 0) };
+    });
+  }
   /* whole minutes, the resolution of the transfer code, so a session never merges as two */
-  const log = { t: Math.round(now / 60000) * 60000, mode, n: o.set.length, pct: Math.round((correct / o.set.length) * 100) };
+  const log: SessionLog = {
+    t: Math.round(now / 60000) * 60000, mode, n: o.set.length, pct: Math.round((correct / o.set.length) * 100),
+    ...(tasks ? { tasks } : {}),
+  };
   return { ...p, hist, logs: [log, ...p.logs].slice(0, MAX_LOGS) };
+}
+
+export interface TodayTaskStat { k: string, seen: number, correct: number }
+export interface TodaySummary { sessions: number, questions: number, correct: number, perTask: TodayTaskStat[] }
+
+/** What the learner actually did today, from the session log's per-task breakdown.
+    Sessions recorded before this field existed (or imported from a transfer code,
+    which does not carry it) are still counted towards sessions/questions/correct,
+    just not broken down by task. */
+export function todaySummary(logs: Progress["logs"], now = Date.now()): TodaySummary {
+  const todays = logs.filter(l => isSameLocalDay(l.t, now));
+  const perTask = new Map<string, TodayTaskStat>();
+  todays.forEach(l => Object.entries(l.tasks || {}).forEach(([k, s]) => {
+    const prev = perTask.get(k) || { k, seen: 0, correct: 0 };
+    perTask.set(k, { k, seen: prev.seen + s.seen, correct: prev.correct + s.correct });
+  }));
+  return {
+    sessions: todays.length,
+    questions: todays.reduce((a, l) => a + l.n, 0),
+    correct: todays.reduce((a, l) => a + Math.round((l.pct / 100) * l.n), 0),
+    perTask: [...perTask.values()].sort((a, b) => b.seen - a.seen),
+  };
 }
 
 /* the deck mixes the curated concept cards with cards generated from
@@ -110,9 +150,14 @@ export function sanitizeProgress(data: unknown): Progress {
   entries(d.srs).forEach(([key, s]) => {
     srs[key] = { box: Math.min(BOX_DAYS.length - 1, count(s.box)), due: count(s.due), reps: count(s.reps), lapses: count(s.lapses) };
   });
-  const logs: Progress["logs"] = (Array.isArray(d.logs) ? d.logs : []).filter(isRecord).slice(0, MAX_LOGS).map(l => ({
-    t: count(l.t), mode: l.mode === "exam" ? "exam" : "practice", n: count(l.n), pct: Math.min(100, count(l.pct)),
-  }));
+  const logs: Progress["logs"] = (Array.isArray(d.logs) ? d.logs : []).filter(isRecord).slice(0, MAX_LOGS).map(l => {
+    const tasks: NonNullable<Progress["logs"][number]["tasks"]> = {};
+    entries(l.tasks).forEach(([k, s]) => { tasks[k] = { seen: count(s.seen), correct: count(s.correct) }; });
+    return {
+      t: count(l.t), mode: l.mode === "exam" ? "exam" : "practice", n: count(l.n), pct: Math.min(100, count(l.pct)),
+      ...(Object.keys(tasks).length ? { tasks } : {}),
+    };
+  });
   const exam = isRecord(d.exam) ? { date: count(d.exam.date), setOn: count(d.exam.setOn) } : null;
   const gen = count(d.gen);
   return { hist, srs, logs, exam, ...(gen ? { gen } : {}) };

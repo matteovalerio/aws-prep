@@ -77,7 +77,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     /* date 0 rather than null, so that clearing wins over the old date when devices merge */
     clearExamDate: () => commit((p, at) => ({ ...p, exam: { date: 0, setOn: at } })),
     rateCard: (key, rating) => commit((p, at) => ({ ...p, srs: { ...p.srs, [key]: srsNext(p.srs[key], rating, at) } })),
-    recordSession: (mode, outcome) => commit((p, at) => recordSession(p, mode, outcome, at)),
+    recordSession: (mode, outcome) => commit((p, at) => recordSession(p, mode, outcome, at, bank.cert.tasks)),
     /* importing a code adds to what is here, whatever generation the code came from */
     applyProgress: (incoming, mode) => commit(p => (mode === "merge"
       ? mergeProgress(p, { ...incoming, gen: p.gen })

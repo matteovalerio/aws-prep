@@ -51,6 +51,9 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
   /* the least covered task, so "today" always points somewhere concrete */
   const focusTask = [...tasks].filter(t => !t.done).sort((a, b) => a.cov - b.cov || a.acc - b.acc)[0];
   const daily = Math.max(5, perDay);
+  /* how many more questions of this one task would push it past the 70% coverage
+     bar (accuracy also has to hold at 75%, which no fixed count can guarantee) */
+  const toCover = focusTask ? Math.max(0, Math.ceil(focusTask.n * 0.7) - focusTask.seen) : 0;
   const fullMock = cert.exam.questions;
   const total_q = cert.questions.length;
 
@@ -92,8 +95,15 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
             </button>
             <p className="ep-todaywhy">
               {cert.taskLabels[focusTask.k]} — your least covered task ({focusTask.seen} of {focusTask.n} questions
-              seen). At {perDay} a day you finish the whole bank ten days before the exam.
+              seen, {Math.round(focusTask.cov * 100)}%). At {perDay} a day you finish the whole bank ten days before
+              the exam. {toCover > 0 && `~${toCover} more on this task alone would cross the 70% coverage bar (accuracy still needs to hold at 75%).`}
             </p>
+            {toCover > 0 && (
+              <button className="ep-ghost ep-mono" style={{ marginTop: 10 }}
+                onClick={() => actions.task(focusTask.k, Math.max(5, toCover))}>
+                Instead, stay on task {focusTask.k} until it is covered (≈{Math.max(5, toCover)} questions)
+              </button>
+            )}
           </>
         ) : (
           <>
@@ -172,7 +182,7 @@ export function ExamPlan({ actions }: { actions: PlanActions }) {
             title={`${t.k} · ${cert.taskLabels[t.k]} — ${t.seen} of ${t.n} questions seen, ${Math.round(t.acc * 100)}% correct`}>
             <span className="ep-mono">{t.k}</span>
             <span className="ep-pipname">{cert.taskLabels[t.k]}</span>
-            <span className="ep-mono ep-pipnum">{t.seen}/{t.n}</span>
+            <span className="ep-mono ep-pipnum">{t.seen}/{t.n} · {Math.round(t.cov * 100)}%</span>
           </button>
         ))}
       </div>
