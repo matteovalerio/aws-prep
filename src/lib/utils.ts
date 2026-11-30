@@ -18,3 +18,9 @@ export const fmtTime = (s: number): string =>
   `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export const optionLetter = (idx: number): string => String.fromCharCode(65 + idx);
+
+/** Whether two timestamps fall on the same local calendar day. */
+export const isSameLocalDay = (a: number, b: number): boolean => {
+  const da = new Date(a), db = new Date(b);
+  return da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth() && da.getDate() === db.getDate();
+};

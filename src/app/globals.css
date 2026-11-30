@@ -260,6 +260,8 @@ a.ep-mode{display:block}
 }
 
 /* misc */
+.ep-todaytasks{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.ep-todaytask{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)}
 .ep-logs{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .ep-log{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);padding:5px 0}
 .ep-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
