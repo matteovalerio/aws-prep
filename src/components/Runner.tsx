@@ -80,9 +80,20 @@ export function Runner({ run, onFinish, onQuit }: { run: Run, onFinish: (o: Sess
   const answeredCount = Object.keys(picked).filter(k => (picked[k] || []).length).length;
   const last = i + 1 === set.length;
 
+  /* Practice is untimed and self-paced, so quitting mid-session is a normal
+     way to stop, not an abandoned attempt: save whatever was already
+     answered. A mock exam keeps its current all-or-nothing behaviour. */
+  const quit = () => {
+    if (timed || submitted.current) { onQuit(); return; }
+    const answered = set.filter(sq => (picked[sq.id] || []).length > 0);
+    if (!answered.length) { onQuit(); return; }
+    submitted.current = true;
+    onFinish({ set: answered, picked, flags });
+  };
+
   return (
     <div className="ep-runner">
-      <RunBar onBack={onQuit} right={timed
+      <RunBar onBack={quit} right={timed
         ? <span className={`ep-mono ep-clock ${left < 300 ? "ep-clock-warn" : ""}`}>{fmtTime(left)}</span>
         : <span className="ep-mono ep-clock">practice</span>}>
         <span>{String(i + 1).padStart(2, "0")} / {set.length}</span>
