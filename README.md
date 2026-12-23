@@ -25,6 +25,9 @@ npm run lint
 npm run typecheck
 ```
 
+Per proporre modifiche, vedi il flusso dei branch in
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Struttura
 
 ```
