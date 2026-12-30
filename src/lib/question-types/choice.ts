@@ -94,6 +94,9 @@ const choice = {
     correct: expected.map(id => learnerId(order, id)),
   }),
 
+  solutionTexts: ({ options }: Content, { correct: expected }: Solution) =>
+    options.filter(o => expected.includes(o.id)).map(o => o.text),
+
   /** All or nothing, as in the real exams. */
   grade({ correct: expected }: Solution, answer: string[]) {
     const isRight = answer.length === expected.length && answer.every(id => expected.includes(id));

@@ -100,3 +100,8 @@ describe("what the learner sees and answers", () => {
     expect(grade(solution, ["a", "c"])).toBe(0);
   });
 });
+
+it("gives the text of the right options for a flashcard", () => {
+  const { solutionTexts } = questionTypes["multiple-choice"]!;
+  expect(solutionTexts(multiple.content, multiple.solution)).toEqual(["Amazon S3", "Amazon EBS"]);
+});

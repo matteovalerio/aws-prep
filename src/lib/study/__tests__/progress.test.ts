@@ -22,6 +22,7 @@ const DEMO: ProgressInput = {
   ],
   answers: [],
   exam: null,
+  deck: [],
   timeZone: "Europe/Rome",
   now: NOW,
 };
@@ -161,6 +162,7 @@ it("agrees with the calculations of the current app", () => {
     })),
     answers,
     exam: { day: "2027-03-20", setAt: day(1) },
+    deck: [],
     timeZone: "UTC",
     now,
   });

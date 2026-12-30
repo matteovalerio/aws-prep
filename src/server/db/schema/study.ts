@@ -16,7 +16,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { GRADINGS, SESSION_KINDS, SESSION_STATUSES } from "@/lib/study/session";
 import { user } from "./account";
-import { certification, questionVersion } from "./content";
+import { certification, flashcard, question, questionVersion } from "./content";
 
 const instant = (name: string) => timestamp(name, { withTimezone: true });
 
@@ -102,5 +102,45 @@ export const studySessionQuestion = pgTable(
       sql`(${t.score} is not null) = (${t.grading} is not distinct from 'graded')`,
     ),
     check("study_session_question_score", sql`${t.score} between 0 and 1`),
+  ],
+);
+
+/** When a learner has to see a card again. A card never rated has no row. */
+export const flashcardReview = pgTable(
+  "flashcard_review",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    certificationId: text("certification_id").notNull(),
+    /** A card of the certification, or else the one made from `questionId`. */
+    flashcardId: text("flashcard_id"),
+    questionId: text("question_id"),
+    /** Index of `BOX_DAYS`: the higher, the longer the wait. */
+    box: integer("box").notNull(),
+    dueAt: instant("due_at").notNull(),
+    reps: integer("reps").notNull(),
+    /** Times rated "again". */
+    lapses: integer("lapses").notNull(),
+    reviewedAt: instant("reviewed_at").notNull(),
+  },
+  t => [
+    uniqueIndex("flashcard_review_flashcard").on(t.userId, t.certificationId, t.flashcardId),
+    uniqueIndex("flashcard_review_question").on(t.userId, t.certificationId, t.questionId),
+    foreignKey({
+      name: "flashcard_review_flashcard_fk",
+      columns: [t.certificationId, t.flashcardId],
+      foreignColumns: [flashcard.certificationId, flashcard.id],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "flashcard_review_question_fk",
+      columns: [t.certificationId, t.questionId],
+      foreignColumns: [question.certificationId, question.id],
+    }).onDelete("cascade"),
+    check(
+      "flashcard_review_one_card",
+      sql`(${t.flashcardId} is null) <> (${t.questionId} is null)`,
+    ),
+    check("flashcard_review_counts", sql`${t.box} >= 0 and ${t.reps} >= 0 and ${t.lapses} >= 0`),
   ],
 );
