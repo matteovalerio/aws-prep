@@ -28,6 +28,7 @@ Scelti da Matte il 30 dicembre 2026.
 | Calcoli e regole senza database | `src/lib/` | Test unitari |
 | Formato JSON di una certificazione (#9) | `src/lib/certification-file/` | Test unitari |
 | Import dei contenuti (#9) | `src/server/content/` | Test su PGlite |
+| Componenti della nuova interfaccia (#20) | `src/ui/` | Nel browser, dalla pagina `/ui` |
 | Tipi di domanda (#8, #13) | `src/lib/question-types/` | Test unitari |
 
 I test stanno in una cartella `__tests__` accanto al codice che provano.
@@ -226,9 +227,30 @@ gruppi di route, ciascuno con il proprio layout principale:
   `src/lib` e `src/types`.
 - Le funzioni nuove vanno solo nella nuova interfaccia; nella vecchia si
   correggono gli errori.
-- La separazione si fa con
-  [#20](https://github.com/matteovalerio/aws-prep/issues/20), gli indirizzi nuovi
-  si scelgono in [#22](https://github.com/matteovalerio/aws-prep/issues/22).
+- Passare da un gruppo all'altro ricarica la pagina, perché cambia il layout
+  principale.
+- Gli indirizzi inesistenti mostrano `src/app/global-not-found.tsx`, che Next.js
+  usa fuori da ogni layout. Finché c'è la vecchia interfaccia ne riprende
+  l'aspetto. Dipende da `experimental.globalNotFound` in `next.config.ts`.
+- Gli indirizzi nuovi si scelgono in
+  [#22](https://github.com/matteovalerio/aws-prep/issues/22).
+
+### Stili della nuova interfaccia
+
+- Il tema è in `src/app/(app)/app.css`: colori, testi, angoli e larghezze del
+  mockup, con nomi che dicono a cosa servono. Le classi predefinite di Tailwind
+  per colori, testi, angoli e ombre, come `bg-blue-500` o `text-sm`, non
+  esistono: se manca un valore si aggiunge al tema, mai nel componente
+  (`bg-[#1F55D1]`).
+- Ogni colore ha due valori, `light-dark(chiaro, scuro)`, quindi nei componenti
+  non servono varianti per il tema scuro.
+- Gli elementi ripetuti sono componenti in `src/ui/`. La pagina `/ui` li mostra
+  tutti, per controllarli nei due temi.
+- Tailwind legge solo `src/app/(app)/` e `src/ui/`: una classe usata altrove non
+  viene generata.
+- La scelta del tema è salvata nel browser (`src/ui/theme.ts`), con gli stessi
+  valori della preferenza dell'account. Va salvata anche lì, con
+  `PATCH /api/preferences`, quando ci sarà la schermata di accesso.
 
 ## Test
 

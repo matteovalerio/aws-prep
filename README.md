@@ -43,16 +43,20 @@ database, account e API, vedi le
 ```
 src/
   app/                      route (App Router)
-    page.tsx                elenco delle certificazioni
-    [cert]/                 console di una certificazione
-      page.tsx              home: piano, prontezza, modalità
-      practice/ exam/       configurazione di pratica e simulazione
-      session/ results/     domande e risultato
-      flashcards/ cram/ sync/
+    (legacy)/               interfaccia attuale
+      page.tsx              elenco delle certificazioni
+      [cert]/               console di una certificazione
+        page.tsx            home: piano, prontezza, modalità
+        practice/ exam/     configurazione di pratica e simulazione
+        session/ results/   domande e risultato
+        flashcards/ cram/ sync/
+    (app)/                  interfaccia nuova, con Tailwind CSS
+    global-not-found.tsx    pagina 404
   certifications/
     registry.ts             unico punto che elenca le certificazioni
     saa-c03/                meta, domini, formato d'esame, domande, task, card, concetti
-  components/               UI (nessun dato di certificazione cablato)
+  ui/                       componenti e tema dell'interfaccia nuova
+  components/               UI attuale (nessun dato di certificazione cablato)
   app/api/sync/[cert]/      endpoint di sync
   app/api/auth/[...all]/    endpoint di Better Auth: link via email, uscita
   app/api/preferences/      preferenze dell'account
