@@ -5,7 +5,7 @@ corregge le risposte e ne ricava risultati e progressi. Tutte le richieste valgo
 le proprie sessioni. Formato degli errori: [regole di architettura](architettura.md#api).
 
 Le usano le schermate nuove, per ora solo la simulazione; dal browser si chiamano con
-`src/app/(app)/study-api.ts`. Gli altri limiti di richieste
+`src/app/(app)/study-api.ts`. A parte quello delle segnalazioni, i limiti di richieste
 arrivano con
 [#14](https://github.com/matteovalerio/aws-prep/issues/14).
 
@@ -117,8 +117,9 @@ rivedendo una sessione conclusa:
 - `notify` chiede di essere avvisati quando la segnalazione è stata valutata.
 - La segnalazione resta legata alla versione della domanda vista. Risposta, risultato e
   progressi non cambiano.
-- Ripetere una segnalazione con lo stesso motivo, finché la prima non è chiusa, dà 409: se
-  succede dopo un errore di rete, la prima era arrivata.
+- Ripetere una segnalazione con lo stesso motivo, finché la prima non è chiusa, dà 409 con
+  `already_reported` in `issues`: se succede dopo un errore di rete, la prima era
+  arrivata. Il 409 senza `issues` indica invece una domanda che non si può aprire.
 - Ogni studente può inviarne 10 in un'ora, poi riceve 429.
 
 Una segnalazione nasce `open`; gli stati `in_review` e `closed` e la risposta allo studente

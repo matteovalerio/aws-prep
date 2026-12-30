@@ -4,7 +4,7 @@ import { POST } from "@/app/api/study-sessions/[id]/questions/[position]/reports
 import { MAX_REPORT_DETAILS } from "@/lib/study/question-reports";
 import type { SessionQuestion } from "@/lib/study/session";
 import { createTestAuth, signIn } from "../../auth/__tests__/sign-in";
-import { questionReport, studySessionQuestion, user } from "../../db/schema";
+import { questionReport, questionVersion, studySessionQuestion, user } from "../../db/schema";
 import { createTestDatabase } from "../../db/test-database";
 import type { Database } from "../../db/types";
 import {
@@ -107,6 +107,22 @@ describe("reporting a question", () => {
     expect(await savedReports()).toMatchObject([{ proposedAnswer: null, details: "" }]);
   });
 
+  it("keeps the version the learner saw, even after a new one is published", async () => {
+    const { id } = await started(ada, practice);
+    await db.update(questionVersion).set({ status: "retired" });
+    const retired = await db.select().from(questionVersion);
+    await db
+      .insert(questionVersion)
+      .values(retired.map(old => ({ ...old, version: 2, status: "published" as const })));
+    try {
+      expect((await report(ada, id, 1)).status).toBe(200);
+      expect(await savedReports()).toMatchObject([{ version: 1 }]);
+    } finally {
+      await db.delete(questionVersion).where(eq(questionVersion.version, 2));
+      await db.update(questionVersion).set({ status: "published" });
+    }
+  });
+
   it("does not change the question or the result", async () => {
     const { id } = await started(ada, practice);
     await answer(ada, id, 1, WRONG);
@@ -160,7 +176,9 @@ describe("repeated reports", () => {
   it("are refused for the same reason until the first is closed", async () => {
     const { id } = await started(ada, practice);
     await report(ada, id, 1);
-    expect((await report(ada, id, 1)).status).toBe(409);
+    const repeated = await report(ada, id, 1);
+    expect(repeated.status).toBe(409);
+    expect((await repeated.json()).issues).toEqual([{ path: "reason", code: "already_reported" }]);
     expect((await report(ada, id, 1, { ...typo, reason: "outdated" })).status).toBe(200);
 
     await db.update(questionReport).set({ status: "in_review" });

@@ -41,7 +41,9 @@ export async function reportQuestion(
 
     // A repeated report is a conflict even over the limit, so that who sends it again after
     // a network error learns that it had arrived. The error undoes the insert.
-    if (!saved) throw new ApiError("conflict");
+    if (!saved) {
+      throw new ApiError("conflict", [{ path: "reason", code: "already_reported" }]);
+    }
     if (recentReports >= MAX_REPORTS_PER_HOUR) throw new ApiError("rate_limited");
     return saved;
   });

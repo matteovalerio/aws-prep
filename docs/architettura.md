@@ -79,7 +79,8 @@ traduce:
 { "error": "invalid_input", "issues": [{ "path": "length", "code": "too_big" }] }
 ```
 
-`issues` c'è solo per i dati non validi.
+`issues` c'è per i dati non validi e, negli altri casi, solo quando serve distinguere due
+errori con lo stesso codice.
 
 | Stato | `error` | Quando |
 | --- | --- | --- |
