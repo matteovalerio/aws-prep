@@ -37,7 +37,7 @@ export function ChoiceAnswer({ content, answer, onAnswer, locale }: AnswerProps)
   return (
     <fieldset className="flex flex-col gap-2.5">
       <legend className="mb-2.5 text-small font-semibold text-ink-muted">
-        {pick ? t("chooseMany", { pick, chosen: chosen.length }) : t("chooseOne")}
+        {pick ? t("chooseMany", { pick, missing: pick - chosen.length }) : t("chooseOne")}
       </legend>
       {options.map(({ id, text }, index) => (
         <label

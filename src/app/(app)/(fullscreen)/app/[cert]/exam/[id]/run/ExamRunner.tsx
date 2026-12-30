@@ -25,7 +25,7 @@ export function ExamRunner({
 }: ExamRunProps & { session: SessionState; onEnded: () => void }) {
   const router = useRouter();
   const exam = useExamQuestions(session, onEnded);
-  const secondsLeft = useTimeLeft(session.id, session.secondsLeft ?? 0, onEnded);
+  const secondsLeft = useTimeLeft(session.secondsLeft ?? 0, exam.refresh);
   const { marks, position, question } = exam;
   const total = marks.length;
   const timeIsUp = secondsLeft === 0;

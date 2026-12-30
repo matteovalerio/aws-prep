@@ -11,6 +11,7 @@ import { sectionMetadata } from "../../SectionPlaceholder";
 import { ExamStart } from "./ExamStart";
 import { OpenSession } from "./OpenSession";
 import { PastExams } from "./PastExams";
+import { RefreshIfStale } from "./RefreshIfStale";
 
 export const generateMetadata = () => sectionMetadata("exam");
 
@@ -71,6 +72,7 @@ async function Exams({
   const { questions, minutes, mockLengths } = info;
   return (
     <>
+      <RefreshIfStale certificationId={certificationId} openSessionId={open?.id} />
       {open ? (
         <OpenSession session={open} />
       ) : (

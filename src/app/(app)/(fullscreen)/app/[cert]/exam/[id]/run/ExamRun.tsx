@@ -9,6 +9,7 @@ import { Button } from "@/ui/Button";
 import { examPath } from "../../../../../../app/sections";
 import { readSession } from "../../../../../../study-api";
 import { ExamRunner } from "./ExamRunner";
+import { getSaveQueue } from "./save-queues";
 
 export interface ExamRunProps {
   certificationId: string;
@@ -32,7 +33,7 @@ export function ExamRun(props: ExamRunProps) {
   }, [router, certificationId, sessionId]);
 
   const load = useCallback(() => {
-    readSession(sessionId).then(
+    openExam(sessionId).then(
       state => (state.status === "open" ? setSession(state) : openResult()),
       () => setFailed(true),
     );
@@ -55,4 +56,10 @@ export function ExamRun(props: ExamRunProps) {
       )}
     </main>
   );
+}
+
+/** First sends the answers left behind by a previous visit, if any. */
+async function openExam(sessionId: string): Promise<SessionState> {
+  await getSaveQueue(sessionId).flush();
+  return readSession(sessionId);
 }

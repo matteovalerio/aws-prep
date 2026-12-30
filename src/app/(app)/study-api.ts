@@ -37,6 +37,10 @@ export const startSession = (request: SessionRequest) => call<SessionState>("POS
 
 export const readSession = (id: string) => call<SessionState>("GET", `/${id}`);
 
+/** The session to resume, or null. */
+export const readOpenSession = (certificationId: string) =>
+  call<SessionState | null>("GET", `/current?${new URLSearchParams({ certificationId })}`);
+
 export const readQuestion = (id: string, position: number) =>
   call<SessionQuestion>("GET", `/${id}/questions/${position}`);
 

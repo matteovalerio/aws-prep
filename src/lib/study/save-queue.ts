@@ -1,57 +1,78 @@
 import type { QuestionUpdate } from "./session";
 
-export type SaveStatus = "saved" | "saving" | "failed";
+/** "closed": the session has ended and accepts nothing more. */
+export type SaveStatus = "saved" | "saving" | "failed" | "closed";
 
-export interface SaveQueue {
+/** Sends the changes to the questions of a session one at a time, so an older one never
+    overwrites a newer one, and keeps those that fail. */
+export class SaveQueue {
+  private readonly waiting = new Map<number, QuestionUpdate>();
+  private readonly listeners = new Set<() => void>();
+  private running: Promise<boolean> | null = null;
+  private currentStatus: SaveStatus = "saved";
+  private changes = 0;
+
+  /** `send` returns false when the session has ended, and throws when it should be tried again. */
+  constructor(
+    private readonly send: (position: number, change: QuestionUpdate) => Promise<boolean>,
+  ) {}
+
+  readonly status = (): SaveStatus => this.currentStatus;
+
+  readonly subscribe = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  };
+
+  /** Equal before and after a read of the server only if what was read is up to date.
+      Null while the server still misses something. */
+  savedVersion(): number | null {
+    return this.currentStatus === "saved" ? this.changes : null;
+  }
+
   /** Keeps the change until the server has it. */
-  save(position: number, change: QuestionUpdate): void;
+  save(position: number, change: QuestionUpdate): void {
+    this.changes += 1;
+    this.waiting.set(position, { ...this.waiting.get(position), ...change });
+    void this.flush();
+  }
+
   /** Sends what is waiting. False if something could not be sent: it waits for the next try. */
-  flush(): Promise<boolean>;
-}
+  readonly flush = (): Promise<boolean> => {
+    if (this.running) return this.running;
+    if (this.waiting.size === 0) return Promise.resolve(true);
+    this.running = this.run();
+    return this.running;
+  };
 
-/** Sends the changes to the questions one at a time, so an older one never overwrites a
-    newer one, and keeps those that fail. */
-export function createSaveQueue(
-  send: (position: number, change: QuestionUpdate) => Promise<unknown>,
-  onStatus: (status: SaveStatus) => void,
-): SaveQueue {
-  const waiting = new Map<number, QuestionUpdate>();
-  let running: Promise<boolean> | null = null;
+  private async run(): Promise<boolean> {
+    this.setStatus("saving");
+    const result = await this.sendAll();
+    this.running = null;
+    this.setStatus(result);
+    return result !== "failed";
+  }
 
-  async function sendAll(): Promise<boolean> {
-    for (const [position, change] of waiting) {
-      waiting.delete(position);
+  private async sendAll(): Promise<SaveStatus> {
+    for (const [position, change] of this.waiting) {
+      this.waiting.delete(position);
       try {
-        await send(position, change);
+        if (await this.send(position, change)) continue;
+        this.waiting.clear();
+        return "closed";
       } catch {
         // What changed again in the meantime wins.
-        waiting.set(position, { ...change, ...waiting.get(position) });
-        return false;
+        this.waiting.set(position, { ...change, ...this.waiting.get(position) });
+        return "failed";
       }
     }
-    return true;
+    return "saved";
   }
 
-  async function run(): Promise<boolean> {
-    onStatus("saving");
-    const sent = await sendAll();
-    running = null;
-    onStatus(sent ? "saved" : "failed");
-    return sent;
+  private setStatus(status: SaveStatus): void {
+    this.currentStatus = status;
+    for (const listener of this.listeners) listener();
   }
-
-  function flush(): Promise<boolean> {
-    if (running) return running;
-    if (waiting.size === 0) return Promise.resolve(true);
-    running = run();
-    return running;
-  }
-
-  return {
-    save(position, change) {
-      waiting.set(position, { ...waiting.get(position), ...change });
-      void flush();
-    },
-    flush,
-  };
 }

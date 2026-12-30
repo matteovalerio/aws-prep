@@ -157,7 +157,8 @@
     "next": "Successiva",
     "submit": "Consegna",
     "canChange": "Puoi cambiare risposta fino alla consegna. La correzione arriva alla fine.",
-    "keys": "Da tastiera: numeri per rispondere, ← → per spostarti, F per segnare come dubbia, Invio per andare avanti."
+    "keys": "Da tastiera: numeri per rispondere, ← → per spostarti, F per segnare come dubbia, Invio per andare avanti.",
+    "saving": "Salvo la risposta…"
   },
   "QuestionMap": {
     "title": "Mappa delle domande",
@@ -185,7 +186,7 @@
   },
   "ChoiceAnswer": {
     "chooseOne": "Scegli una risposta",
-    "chooseMany": "Scegli {pick} risposte · {chosen, plural, one {# scelta} other {# scelte}}"
+    "chooseMany": "Scegli {pick} risposte{missing, plural, =0 {} one { · ne manca #} other { · ne mancano #}}"
   },
   "UiPage": {
     "title": "Elementi dell'interfaccia",

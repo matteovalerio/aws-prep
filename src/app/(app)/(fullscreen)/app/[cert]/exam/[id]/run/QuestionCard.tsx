@@ -88,7 +88,15 @@ export function QuestionCard({
         </div>
       </div>
       <div className="flex flex-col gap-1 text-small text-ink-muted">
-        <p>{t("canChange")}</p>
+        <p>
+          {t("canChange")} {/* Only when it takes long, or it would flash at every answer. */}
+          <span
+            aria-hidden={saveStatus !== "saving"}
+            className={`font-semibold transition-opacity ${saveStatus === "saving" ? "delay-1000" : "opacity-0"}`}
+          >
+            {t("saving")}
+          </span>
+        </p>
         <p className="pointer-coarse:hidden">{t("keys")}</p>
       </div>
     </section>

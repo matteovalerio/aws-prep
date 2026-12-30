@@ -157,7 +157,8 @@
     "next": "Next",
     "submit": "Submit",
     "canChange": "You can change your answer until you submit. Corrections come at the end.",
-    "keys": "With the keyboard: numbers to answer, ← → to move, F to flag, Enter to go on."
+    "keys": "With the keyboard: numbers to answer, ← → to move, F to flag, Enter to go on.",
+    "saving": "Saving your answer…"
   },
   "QuestionMap": {
     "title": "Question map",
@@ -185,7 +186,7 @@
   },
   "ChoiceAnswer": {
     "chooseOne": "Choose one answer",
-    "chooseMany": "Choose {pick} answers · {chosen, plural, one {# chosen} other {# chosen}}"
+    "chooseMany": "Choose {pick} answers{missing, plural, =0 {} one { · # to go} other { · # to go}}"
   },
   "UiPage": {
     "title": "Interface elements",
