@@ -21,7 +21,8 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
 npm test           # test unitari + validazione di ogni certificazione
-npm run lint
+npm run lint       # regole e formattazione (Biome), senza modificare i file
+npm run format     # formatta i file
 npm run typecheck
 ```
 
