@@ -90,8 +90,9 @@
     },
     "practice": {
       "title": "You have an open practice session",
-      "text": "You need to finish it before starting a mock exam. The answers you gave are kept.",
-      "end": "Finish the practice session",
+      "text": "You have answered {answered} of {total} questions. To start another one, or a mock exam, end it first: the answers you gave stay saved.",
+      "resume": "Resume practice",
+      "end": "End practice",
       "failed": "The practice session is still open. Check your connection and try again."
     }
   },
@@ -152,8 +153,7 @@
     "failed": "The correction does not open. Check your connection.",
     "signedOut": "You are signed out. Sign in again, then retry.",
     "retry": "Try again",
-    "why": "Why",
-    "rule": "Rule to remember"
+    "practice": "Practice {concept} · {count, plural, one {# question} other {# questions}}"
   },
   "ChoiceReview": {
     "yours": "Your answer",
@@ -419,7 +419,7 @@
   },
   "TaskList": {
     "title": "{count, plural, one {The official task} other {The # official tasks}}",
-    "explanation": "Next to each task: questions seen out of the total. A task is covered (✓) once you have seen {seen, number, percent} of its questions with at least {correct, number, percent} right answers.",
+    "explanation": "Next to each task: questions seen out of the total. A task is covered (✓) once you have seen {seen, number, percent} of its questions with at least {correct, number, percent} right answers. Choose a task to practice the questions you are missing.",
     "covered": "Covered:",
     "seen": "{seen}/{questions} · {share, number, percent}",
     "showAll": "Show all {count} tasks",
@@ -451,5 +451,106 @@
     "questions": "{count, plural, one {# question} other {# questions}}",
     "showMore": "Show more sessions",
     "oldApp": "Sessions taken in the current version of the app stay there for now."
+  },
+  "Correction": {
+    "why": "Why",
+    "rule": "Rule to remember"
+  },
+  "ChoiceProposal": {
+    "one": "Which option do you think is correct?",
+    "many": "Which {pick} options do you think are correct?",
+    "unknown": "I don't know"
+  },
+  "ReportProblem": {
+    "open": "Report a problem"
+  },
+  "ReportDialog": {
+    "title": "Report a problem",
+    "position": "Question {position} · a reviewer will read it",
+    "positionAndTask": "Question {position} · Task {task} · a reviewer will read it",
+    "reason": "What is the problem?",
+    "reasons": {
+      "ambiguous_question": "The question is ambiguous or has more than one answer",
+      "wrong_solution": "The answer marked as correct is wrong",
+      "wrong_explanation": "The explanation is inaccurate or incomplete",
+      "outdated": "The information is out of date: it has changed since",
+      "typo_or_translation": "Typo or translation error"
+    },
+    "details": "Details",
+    "detailsHint": "(optional, a link to the documentation helps)",
+    "notify": "Let me know when the report has been reviewed",
+    "cancel": "Cancel",
+    "send": "Send report",
+    "sending": "Sending…",
+    "noEffect": "Your result does not change.",
+    "problems": {
+      "failed": "The report was not sent. Check your connection and try again.",
+      "alreadyReported": "You have already reported this problem: your report is waiting to be reviewed.",
+      "tooMany": "You have sent many reports in a short time. Try again in an hour.",
+      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+    },
+    "sent": {
+      "title": "Report sent",
+      "text": "Thank you: a reviewer will read your report.",
+      "notify": "Thank you: a reviewer will read your report, and you will hear from us once it has been reviewed."
+    },
+    "close": "Close"
+  },
+  "StartPractice": {
+    "title": "Practice did not start",
+    "openTitle": "You already have an open session",
+    "openExam": "A mock exam is in progress. To start practicing, submit it or quit it first.",
+    "openPractice": "You have a practice session to finish. Resume it, or use “Save and exit” to end it and then start another.",
+    "failed": "Check your connection and try again.",
+    "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+    "noQuestions": "These questions are no longer available.",
+    "resume": "Resume",
+    "close": "Close"
+  },
+  "PracticeMistakes": {
+    "start": "{count, plural, one {Practice the one you missed} other {Practice the # you missed}}",
+    "starting": "Preparing the questions…"
+  },
+  "PracticeRunPage": {
+    "title": "Practice in progress"
+  },
+  "PracticeRun": {
+    "loading": "Opening the practice session…",
+    "failed": "The practice session does not open. Check your connection: the answers already saved are safe.",
+    "retry": "Try again"
+  },
+  "PracticeHeader": {
+    "quit": "Save and exit",
+    "position": "Question {position} of {total} · Practice",
+    "progress": "Progress",
+    "right": "{right, plural, other {# right}} out of {total}"
+  },
+  "PracticeQuestion": {
+    "label": "Question {position} of {total}",
+    "loading": "Loading the question…",
+    "task": "Task {task} · {label}",
+    "level": "Difficulty: {level, select, easy {easy} medium {medium} other {hard}}",
+    "verdicts": {
+      "right": "Right answer",
+      "wrong": "Wrong answer",
+      "blank": "No answer",
+      "pending": "Answer being evaluated"
+    },
+    "confirm": "Confirm",
+    "retry": "Try again",
+    "saving": "Saving the answer…",
+    "next": "Next question",
+    "finish": "See the result",
+    "flag": "Flag as doubtful",
+    "flagged": "Flagged: remove the flag",
+    "keys": "Keyboard: numbers to answer, F to flag as doubtful, Enter to confirm and go on.",
+    "flashcards": "You will also find this question in your flashcards once you end the session.",
+    "problems": {
+      "load": "The question does not open. Check your connection.",
+      "answer": "The answer is not saved yet. It stays on this page: do not close it, and try again.",
+      "flag": "The flag was not saved. Check your connection and try again.",
+      "end": "The practice session is still open. Check your connection and try again.",
+      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+    }
   }
 }

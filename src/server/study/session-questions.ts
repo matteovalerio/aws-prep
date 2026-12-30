@@ -7,7 +7,7 @@ import { ApiError } from "../api";
 import { question, questionVersion, studySessionQuestion } from "../db/schema";
 import type { Database } from "../db/types";
 import { finalScore } from "./history";
-import { findSession, lockSession, type StudySession } from "./sessions";
+import { findSession, isRevealed, lockSession, type StudySession } from "./sessions";
 
 /** A question of an open session, or one to review in a completed session. */
 export async function getSessionQuestion(
@@ -180,12 +180,9 @@ function forLearner(session: StudySession, question: StoredQuestion): SessionQue
     content: contentForLearner(content, itemOrder),
     answer: answer === null ? null : answerForLearner(answer, itemOrder),
     flagged,
-    outcome: isRevealed(session, answer) ? toOutcome(question) : null,
+    outcome: isRevealed(session, answer !== null) ? toOutcome(question) : null,
   };
 }
-
-const isRevealed = ({ kind, status }: StudySession, answer: unknown): boolean =>
-  kind === "exam" ? status === "completed" : answer !== null;
 
 function toOutcome(question: StoredQuestion): Outcome {
   const { type, solution, itemOrder, grading, explanation, takeaway } = question;

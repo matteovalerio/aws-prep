@@ -13,6 +13,17 @@ export async function readHistory(
   return toHistory(await readAnswers(db, userId, certificationId));
 }
 
+/** As if the learner had only done that session. */
+export async function readSessionHistory(
+  db: Database,
+  userId: string,
+  certificationId: string,
+  sessionId: string,
+): Promise<StudyHistory> {
+  const answers = await readAnswers(db, userId, certificationId);
+  return toHistory(answers.filter(a => a.sessionId === sessionId));
+}
+
 /** Every answer of the learner's completed sessions, from the oldest. In a mock exam a
     question left without an answer is a wrong one; in practice it does not count. */
 export async function readAnswers(

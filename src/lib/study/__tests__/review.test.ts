@@ -11,6 +11,7 @@ const question = (
   prompt: "",
   domain: "net",
   task: null,
+  concepts: [],
   answered,
   flagged,
   score,

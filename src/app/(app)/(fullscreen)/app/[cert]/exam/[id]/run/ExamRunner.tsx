@@ -6,13 +6,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { SessionState } from "@/lib/study/session";
 import { Button } from "@/ui/Button";
 import { sectionPath } from "../../../../../../app/sections";
+import { useQuestionKeys } from "../../../../../../question/use-question-keys";
 import { QuitDialog, SubmitDialog } from "./EndDialogs";
 import { ExamHeader } from "./ExamHeader";
 import type { ExamRunProps } from "./ExamRun";
 import { QuestionCard } from "./QuestionCard";
 import { QuestionMap } from "./QuestionMap";
 import { useExamEnd } from "./use-exam-end";
-import { useExamKeys } from "./use-exam-keys";
 import { useExamQuestions } from "./use-exam-questions";
 import { useTimeLeft } from "./use-time-left";
 
@@ -47,8 +47,8 @@ export function ExamRunner({
   const goOn = () => (position === total ? end.ask("submit") : goTo(position + 1));
   const toggleFlag = () => exam.change({ flagged: !question?.flagged });
 
-  useExamKeys({
-    enabled: end.asking === null && !timeIsUp,
+  useQuestionKeys({
+    enabled: !timeIsUp,
     onNext: () => goTo(position + 1),
     onPrevious: () => goTo(position - 1),
     onEnter: goOn,

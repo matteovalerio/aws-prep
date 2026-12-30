@@ -6,6 +6,7 @@ import { ApiError } from "../api";
 import { question, questionVersion, studySessionQuestion } from "../db/schema";
 import type { Database } from "../db/types";
 import { finalScore, readAnswers } from "./history";
+import { readConceptIds } from "./question-pool";
 import {
   findCertification,
   findSession,
@@ -59,10 +60,11 @@ export async function getSessionResult(
 
 async function readScores(
   db: Database,
-  { id, kind }: StudySession,
+  { id, kind, certificationId }: StudySession,
 ): Promise<SessionResult["questions"]> {
   const rows = await db
     .select({
+      questionId: studySessionQuestion.questionId,
       position: studySessionQuestion.position,
       prompt: questionVersion.prompt,
       domain: question.domainKey,
@@ -95,8 +97,10 @@ async function readScores(
     )
     .orderBy(asc(studySessionQuestion.position));
 
-  return rows.map(({ grading, score, ...row }) => ({
+  const concepts = await readConceptIds(db, certificationId);
+  return rows.map(({ questionId, grading, score, ...row }) => ({
     ...row,
+    concepts: concepts.get(questionId) ?? [],
     answered: grading !== null,
     score: finalScore({ grading, score }),
   }));

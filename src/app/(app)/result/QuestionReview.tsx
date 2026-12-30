@@ -4,18 +4,25 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { SessionResult } from "@/lib/study/results";
 import { questionsToReview, REVIEW_FILTERS } from "@/lib/study/review";
+import type { ConceptInfo } from "@/server/content/concepts";
 import { Card } from "@/ui/Card";
 import { FilterButton } from "@/ui/FilterButton";
-import { ReviewedQuestion } from "./ReviewedQuestion";
+import { useStartPractice } from "../session/use-start-practice";
+import { CONCEPT_LENGTH, ReviewedQuestion } from "./ReviewedQuestion";
 
 /** The questions of a completed session, to open one by one. */
 export function QuestionReview({
+  certificationId,
   sessionId,
   questions,
+  concepts,
   questionLocale,
 }: {
+  certificationId: string;
   sessionId: string;
   questions: SessionResult["questions"];
+  /** All those of the certification. */
+  concepts: ConceptInfo[];
   /** Language of the questions. */
   questionLocale: string;
 }) {
@@ -24,6 +31,9 @@ export function QuestionReview({
   const [filter, setFilter] = useState(
     () => lists.find(({ list }) => list.length > 0)?.name ?? "all",
   );
+  const { start, starting, dialog } = useStartPractice();
+  const practiceConcept = ({ id }: ConceptInfo) =>
+    start({ kind: "concept", certificationId, concept: id, length: CONCEPT_LENGTH });
   const shown = questionsToReview(questions, filter);
 
   return (
@@ -44,11 +54,18 @@ export function QuestionReview({
         <ol>
           {shown.map(question => (
             <li key={question.position} className="border-t border-line py-1">
-              <ReviewedQuestion sessionId={sessionId} question={question} locale={questionLocale} />
+              <ReviewedQuestion
+                sessionId={sessionId}
+                question={question}
+                concepts={concepts.filter(({ id }) => question.concepts.includes(id))}
+                practice={{ starting, start: practiceConcept }}
+                locale={questionLocale}
+              />
             </li>
           ))}
         </ol>
       )}
+      {dialog}
     </Card>
   );
 }

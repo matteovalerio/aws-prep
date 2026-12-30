@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { readOpenSession } from "../../../study-api";
+import { readOpenSession } from "../study-api";
 
-/** Going back in the history shows an old copy of the page: from before an exam started, or
+/** Going back in the history shows an old copy of the page: from before a session started, or
     from when one that has ended was still open. This reads the page again when that happens. */
 export function RefreshIfStale({
   certificationId,

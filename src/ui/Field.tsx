@@ -38,3 +38,20 @@ export function SelectField({ label, compact = false, ...props }: SelectFieldPro
     </div>
   );
 }
+
+type TextAreaFieldProps = Omit<ComponentProps<"textarea">, "className" | "id"> & {
+  label: string;
+  hint: string;
+};
+
+export function TextAreaField({ label, hint, ...props }: TextAreaFieldProps) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className={LABEL}>
+        {label} <span className="font-normal text-ink-muted">{hint}</span>
+      </label>
+      <textarea id={id} className={`${CONTROL} resize-y py-2.5`} {...props} />
+    </div>
+  );
+}

@@ -1,10 +1,12 @@
 import { useTranslations } from "next-intl";
 import type { SessionResult } from "@/lib/study/results";
+import { questionsToReview } from "@/lib/study/review";
 import type { ExamInfo } from "@/server/content/exam-info";
 import { ButtonLink } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { Tag } from "@/ui/Tag";
 import { sectionPath } from "../app/sections";
+import { PracticeMistakes } from "./PracticeMistakes";
 
 export function ScoreCard({
   result,
@@ -17,7 +19,8 @@ export function ScoreCard({
   previousPercent: number | null;
 }) {
   const t = useTranslations("ScoreCard");
-  const { percent, correct, total, passMark, certificationId, kind } = result;
+  const { percent, correct, total, passMark, certificationId, kind, id } = result;
+  const missed = questionsToReview(result.questions, "wrong").length;
   return (
     <Card title={t("title")}>
       {percent === null ? (
@@ -39,12 +42,16 @@ export function ScoreCard({
       <p lang={info.scoringNoteLocale} className="text-small text-ink-muted">
         {info.scoringNote}
       </p>
-      <div>
-        {kind === "exam" ? (
-          <ButtonLink href={sectionPath(certificationId, "exam")}>{t("newExam")}</ButtonLink>
-        ) : (
-          <ButtonLink href={sectionPath(certificationId, "study")}>{t("newPractice")}</ButtonLink>
+      <div className="flex flex-wrap gap-3">
+        {missed > 0 && (
+          <PracticeMistakes certificationId={certificationId} sessionId={id} count={missed} />
         )}
+        <ButtonLink
+          variant={missed > 0 ? "neutral" : "primary"}
+          href={sectionPath(certificationId, kind === "exam" ? "exam" : "study")}
+        >
+          {kind === "exam" ? t("newExam") : t("newPractice")}
+        </ButtonLink>
       </div>
     </Card>
   );

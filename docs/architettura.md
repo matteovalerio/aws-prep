@@ -216,9 +216,10 @@ scegliere, sta nel contenuto.
 
 Il resto del codice passa dall'elenco dei tipi e non controlla mai un tipo
 specifico. Aggiungerne uno richiede un file, una riga nell'elenco e
-due componenti, senza modificare le tabelle: quello con cui si risponde, da elencare in
-`src/app/(app)/question/AnswerField.tsx`, e quello che mostra la correzione, in
-`AnswerReview.tsx`.
+tre componenti, senza modificare le tabelle: quello con cui si risponde, da elencare in
+`src/app/(app)/question/AnswerField.tsx`, quello che mostra la correzione, in
+`AnswerReview.tsx`, e quello con cui si propone la risposta giusta in una segnalazione,
+in `ProposedAnswer.tsx`.
 
 ## Vecchia e nuova interfaccia
 
@@ -266,7 +267,8 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
 - La simulazione usa `exam` per la scelta, `exam/<sessione>/run` per la prova in corso e
   `exam/<sessione>` per il risultato. Chi apre l'indirizzo sbagliato per lo stato della
   prova viene portato a quello giusto.
-- Il risultato di un allenamento, di qualunque tipo, è in `study/<sessione>`.
+- Un allenamento, di qualunque tipo, è in `study/<sessione>/run` e il suo risultato in
+  `study/<sessione>`. Lo si avvia con `useStartPractice`.
 - Le flashcard sono in `study/flashcards`, senza intestazione, e le regole da ricordare in
   `study/rules`. Senza accesso, o se la certificazione non è nel database, portano a Studia.
 - Progressi legge i dati dal browser e non dalla pagina: solo il browser conosce il fuso

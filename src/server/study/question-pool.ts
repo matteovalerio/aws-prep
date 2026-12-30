@@ -37,14 +37,19 @@ export async function readQuestionPool(
       and(eq(question.certificationId, certificationId), eq(questionVersion.status, "published")),
     );
 
+  const concepts = await readConceptIds(db, certificationId);
+  return questions.map(q => ({ ...q, concepts: concepts.get(q.id) ?? [] }));
+}
+
+/** The concepts of each question, by question id. */
+export async function readConceptIds(
+  db: Database,
+  certificationId: string,
+): Promise<Map<string, string[]>> {
   const links = await db
     .select()
     .from(questionConcept)
     .where(eq(questionConcept.certificationId, certificationId));
-  const conceptsOf = Map.groupBy(links, link => link.questionId);
-
-  return questions.map(q => ({
-    ...q,
-    concepts: (conceptsOf.get(q.id) ?? []).map(link => link.conceptId),
-  }));
+  const byQuestion = Map.groupBy(links, link => link.questionId);
+  return new Map([...byQuestion].map(([id, ofQuestion]) => [id, ofQuestion.map(l => l.conceptId)]));
 }
