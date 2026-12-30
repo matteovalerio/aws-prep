@@ -15,7 +15,9 @@ export default function ResultsPage() {
   const path = useCertPath();
   const goHome = useGoHome();
 
-  useEffect(() => { if (!result) router.replace(path()); }, [result, router, path]);
+  useEffect(() => {
+    if (!result) router.replace(path());
+  }, [result, router, path]);
 
   if (!result) return null;
   return (
@@ -24,7 +26,9 @@ export default function ResultsPage() {
       onHome={goHome}
       onRedo={() => router.push(path(result.mode === "exam" ? "/exam" : "/practice"))}
       onDrill={ids => start(drillSet(bank, ids), "practice")}
-      onConcept={label => start(drillSet(bank, bank.conceptIndex.byConcept[label] || [], CONCEPT_DRILL), "practice")}
+      onConcept={label =>
+        start(drillSet(bank, bank.conceptIndex.byConcept[label] || [], CONCEPT_DRILL), "practice")
+      }
     />
   );
 }
