@@ -73,8 +73,11 @@ Per provare l'accesso in un'anteprima aggiungi `EMAIL_DELIVERY=log` solo per
 **Preview**: i link compaiono nei log del deploy. Chi legge quei log può entrare come
 qualsiasi utente, quindi non va mai usato in produzione.
 
-Gli indirizzi dell'app vengono dalle variabili di Vercel. Su un altro hosting serve
-`BETTER_AUTH_URL`.
+Gli indirizzi ammessi vengono dalle variabili di Vercel: da ogni altro indirizzo
+l'accesso risponde 500. Con un dominio proprio
+([#46](https://github.com/matteovalerio/aws-prep/issues/46)) imposta in **Production**
+`BETTER_AUTH_URL` con l'indirizzo principale e reindirizza lì gli altri, compreso
+quello con o senza `www`. Serve anche su un altro hosting.
 
 ## Collegare il servizio email
 
