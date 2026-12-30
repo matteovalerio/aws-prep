@@ -14,6 +14,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { REPORT_REASONS, REPORT_STATUSES } from "@/lib/study/question-reports";
 import { GRADINGS, SESSION_KINDS, SESSION_STATUSES } from "@/lib/study/session";
 import { user } from "./account";
 import { certification, flashcard, question, questionVersion } from "./content";
@@ -142,5 +143,52 @@ export const flashcardReview = pgTable(
       sql`(${t.flashcardId} is null) <> (${t.questionId} is null)`,
     ),
     check("flashcard_review_counts", sql`${t.box} >= 0 and ${t.reps} >= 0 and ${t.lapses} >= 0`),
+  ],
+);
+
+/** A problem a learner found in a question. */
+export const questionReport = pgTable(
+  "question_report",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    certificationId: text("certification_id").notNull(),
+    questionId: text("question_id").notNull(),
+    /** The one the learner saw. */
+    version: integer("version").notNull(),
+    reason: text("reason", { enum: REPORT_REASONS }).notNull(),
+    /** Refers to the items by their original id, like the answers. Null if not given. */
+    proposedAnswer: jsonb("proposed_answer"),
+    /** Empty if not given. */
+    details: text("details").notNull(),
+    /** Whether to tell the learner when the report is closed. */
+    notify: boolean("notify").notNull(),
+    status: text("status", { enum: REPORT_STATUSES }).notNull().default("open"),
+    /** What the admin answers to the learner. */
+    reply: text("reply"),
+    createdAt: instant("created_at").notNull(),
+  },
+  t => [
+    foreignKey({
+      name: "question_report_version_fk",
+      columns: [t.certificationId, t.questionId, t.version],
+      foreignColumns: [
+        questionVersion.certificationId,
+        questionVersion.questionId,
+        questionVersion.version,
+      ],
+    }),
+    uniqueIndex("question_report_one_not_closed")
+      .on(t.userId, t.certificationId, t.questionId, t.version, t.reason)
+      .where(sql`${t.status} <> 'closed'`),
+    index("question_report_user_created").on(t.userId, t.createdAt),
+    index("question_report_question").on(t.certificationId, t.questionId),
+    check(
+      "question_report_reason",
+      sql`${t.reason} in ('ambiguous_question', 'wrong_solution', 'wrong_explanation', 'outdated', 'typo_or_translation')`,
+    ),
+    check("question_report_status", sql`${t.status} in ('open', 'in_review', 'closed')`),
   ],
 );

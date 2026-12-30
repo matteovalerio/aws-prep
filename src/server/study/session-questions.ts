@@ -41,7 +41,7 @@ export async function updateSessionQuestion(
     const current = await readQuestion(tx, session, position);
 
     const answer =
-      update.answer === undefined ? current.answer : readAnswer(current, update.answer);
+      update.answer === undefined ? current.answer : readAnswer(current, update.answer, "answer");
     const flagged = update.flagged ?? current.flagged;
     const isNewAnswer = !isDeepStrictEqual(answer, current.answer);
     if (isNewAnswer && current.answer !== null && session.kind !== "exam") {
@@ -57,10 +57,13 @@ export async function updateSessionQuestion(
 const at = (sessionId: string, position: number) =>
   and(eq(studySessionQuestion.sessionId, sessionId), eq(studySessionQuestion.position, position));
 
-async function readQuestion(db: Database, session: StudySession, position: number) {
+/** Fails if the learner may not open the question. */
+export async function readQuestion(db: Database, session: StudySession, position: number) {
   const [found] = await db
     .select({
       position: studySessionQuestion.position,
+      questionId: studySessionQuestion.questionId,
+      version: studySessionQuestion.version,
       type: questionVersion.type,
       domain: question.domainKey,
       task: question.taskCode,
@@ -131,11 +134,17 @@ async function hasUnansweredBefore(
   return unanswered > 0;
 }
 
-function readAnswer({ type, content, itemOrder }: StoredQuestion, input: unknown): unknown {
+/** Turns an answer that uses the learner's ids into the one to save. `path` names the field
+    of the request in the error. */
+export function readAnswer(
+  { type, content, itemOrder }: StoredQuestion,
+  input: unknown,
+  path: string,
+): unknown {
   if (input === null) return null;
   const result = getQuestionType(type).answerSchema(content, itemOrder).safeParse(input);
   if (!result.success) {
-    throw new ApiError("invalid_input", [{ path: "answer", code: "invalid_answer" }]);
+    throw new ApiError("invalid_input", [{ path, code: "invalid_answer" }]);
   }
   return result.data;
 }
