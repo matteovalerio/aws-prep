@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray, notInArray } from "drizzle-orm";
+import { and, asc, eq, inArray, notInArray } from "drizzle-orm";
 import type { CertificationFile } from "@/lib/certification-file";
 import {
   certification,
@@ -140,19 +140,12 @@ async function detachMovedTasks(
 }
 
 async function writeConcepts(db: Database, { id: certificationId, concepts }: CertificationFile) {
-  // What the file leaves out goes last, or it would share a position with something else.
-  await db
-    .update(concept)
-    .set({ position: concepts.length })
-    .where(
-      and(
-        eq(concept.certificationId, certificationId),
-        notInArray(
-          concept.id,
-          concepts.map(c => c.id),
-        ),
-      ),
-    );
+  await moveAbsentLast(
+    db,
+    concept,
+    certificationId,
+    concepts.map(c => c.id),
+  );
   const rows = await upsert(
     db,
     concept,
@@ -177,19 +170,12 @@ async function writeFlashcards(
   db: Database,
   { id: certificationId, flashcards }: CertificationFile,
 ) {
-  // What the file leaves out goes last, or it would share a position with something else.
-  await db
-    .update(flashcard)
-    .set({ position: flashcards.length })
-    .where(
-      and(
-        eq(flashcard.certificationId, certificationId),
-        notInArray(
-          flashcard.id,
-          flashcards.map(c => c.id),
-        ),
-      ),
-    );
+  await moveAbsentLast(
+    db,
+    flashcard,
+    certificationId,
+    flashcards.map(c => c.id),
+  );
   const rows = await upsert(
     db,
     flashcard,
@@ -208,6 +194,27 @@ async function writeFlashcards(
     ),
   );
   return uniqueIds(...rows.map(r => r.id), ...translations.map(t => t.flashcardId));
+}
+
+/** Without this, what the file leaves out would share a position with something it lists. */
+async function moveAbsentLast(
+  db: Database,
+  table: typeof concept | typeof flashcard,
+  certificationId: string,
+  idsInFile: string[],
+): Promise<void> {
+  const absent = await db
+    .select({ id: table.id })
+    .from(table)
+    .where(and(eq(table.certificationId, certificationId), notInArray(table.id, idsInFile)))
+    .orderBy(asc(table.position), asc(table.id));
+
+  for (const [i, { id }] of absent.entries()) {
+    await db
+      .update(table)
+      .set({ position: idsInFile.length + i })
+      .where(and(eq(table.certificationId, certificationId), eq(table.id, id)));
+  }
 }
 
 /** Returns the ids it deleted. */

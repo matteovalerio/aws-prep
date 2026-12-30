@@ -262,18 +262,18 @@ describe("what the file no longer mentions", () => {
     expect(await db.select().from(flashcardTranslation)).toMatchObject([italian]);
   });
 
-  it("comes after what the file lists", async () => {
-    await importFile(demoFile);
-    await importFile({
-      ...demoFile,
-      concepts: demoFile.concepts.slice(1),
-      questions: [{ ...q1, concepts: [] }, q2],
-    });
+  it("comes after what the file lists, in the same order as before", async () => {
+    const [layers, ports] = demoFile.concepts;
+    const dns = { id: "dns", label: "DNS", keywords: ["dns"] };
+    const withoutLinks = { ...q1, concepts: [] };
+    await importFile({ ...demoFile, concepts: [ports, layers] });
+    await importFile({ ...demoFile, concepts: [dns], questions: [withoutLinks, q2] });
 
     const saved = await db.select().from(concept).orderBy(asc(concept.position));
     expect(saved).toMatchObject([
-      { id: "ports", position: 0 },
-      { id: "layers", position: 1 },
+      { id: "dns", position: 0 },
+      { id: "ports", position: 1 },
+      { id: "layers", position: 2 },
     ]);
   });
 
