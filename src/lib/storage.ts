@@ -7,9 +7,9 @@ import { EMPTY_PROGRESS, sanitizeProgress } from "./progress";
    app works on, online or not; remote sync (state/use-remote-sync) keeps
    it merged with the server copy. */
 export interface ProgressStore {
-  get: () => Progress,
-  set: (next: Progress) => void,
-  subscribe: (listener: () => void) => () => void,
+  get: () => Progress;
+  set: (next: Progress) => void;
+  subscribe: (listener: () => void) => () => void;
 }
 
 export const storageKey = (certId: string): string => `certprep:${certId}:progress`;
@@ -41,7 +41,11 @@ function createStore(certId: string): ProgressStore {
     get: () => (state ??= read(key)),
     set: next => {
       state = next;
-      try { window.localStorage.setItem(key, JSON.stringify(next)); } catch { /* progress stays in this session only */ }
+      try {
+        window.localStorage.setItem(key, JSON.stringify(next));
+      } catch {
+        /* progress stays in this session only */
+      }
       emit();
     },
     subscribe: listener => {
@@ -59,6 +63,9 @@ const stores = new Map<string, ProgressStore>();
 
 export function progressStore(certId: string): ProgressStore {
   let s = stores.get(certId);
-  if (!s) { s = createStore(certId); stores.set(certId, s); }
+  if (!s) {
+    s = createStore(certId);
+    stores.set(certId, s);
+  }
   return s;
 }

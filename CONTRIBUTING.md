@@ -1,5 +1,37 @@
 # Contribuire
 
+## Stile del codice
+
+Regole e formattazione sono gestite da [Biome](https://biomejs.dev), configurato
+in `biome.json`. `npm run lint` fallisce anche se un file non è formattato:
+`npm run format` lo sistema.
+
+Installa l'[estensione di Biome](https://biomejs.dev/guides/editors/first-party-extensions/)
+per il tuo editor e attiva la formattazione al salvataggio.
+
+Il commit che ha riformattato tutto il codice è elencato in
+`.git-blame-ignore-revs`. GitHub lo ignora da solo; in locale serve un comando,
+una volta sola:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
+## Skill per Claude Code
+
+In `.claude/skills/` ci sono due skill condivise. Si usano a lavoro completato,
+prima della PR, in quest'ordine:
+
+1. `/desloppify` ripulisce il codice senza cambiarne il comportamento. È una
+   copia da [matteovalerio/skills](https://github.com/matteovalerio/skills): si
+   modifica lì, poi si ricopia qui.
+2. `/review-progetto` cerca errori e violazioni delle regole del progetto, e
+   prova le pagine modificate nel browser. Segnala senza correggere. Va lanciata
+   in una sessione nuova, diversa da quella che ha scritto il codice.
+
+Le prove nel browser usano [Playwright](https://playwright.dev). Se manca, la
+review lo scrive nell'esito.
+
 ## Flusso dei branch
 
 | Branch | A cosa serve |

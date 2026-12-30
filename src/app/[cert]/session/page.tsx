@@ -14,7 +14,9 @@ export default function SessionPage() {
   const goHome = useGoHome();
 
   /* sessions live in memory: after a reload there is nothing to resume */
-  useEffect(() => { if (!run) router.replace(path()); }, [run, router, path]);
+  useEffect(() => {
+    if (!run) router.replace(path());
+  }, [run, router, path]);
 
   if (!run) return null;
   return <Runner run={run} onFinish={finish} onQuit={goHome} />;

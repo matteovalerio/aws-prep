@@ -9,12 +9,15 @@ const BankContext = createContext<Bank | null>(null);
 const banks = new Map<string, Promise<Bank>>();
 const loadBank = (certId: string): Promise<Bank> => {
   let p = banks.get(certId);
-  if (!p) { p = loadCertification(certId).then(buildBank); banks.set(certId, p); }
+  if (!p) {
+    p = loadCertification(certId).then(buildBank);
+    banks.set(certId, p);
+  }
   return p;
 };
 
 /** Loads the certification package (suspending while it downloads) and exposes it to the subtree. */
-export function CertProvider({ certId, children }: { certId: string, children: ReactNode }) {
+export function CertProvider({ certId, children }: { certId: string; children: ReactNode }) {
   const bank = use(loadBank(certId));
   return <BankContext.Provider value={bank}>{children}</BankContext.Provider>;
 }

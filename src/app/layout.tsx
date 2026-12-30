@@ -12,7 +12,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Exam readiness console", template: "%s · Exam readiness console" },
-  description: "Scenario questions weighted like the real exam, timed mock exams, spaced repetition and a study plan.",
+  description:
+    "Scenario questions weighted like the real exam, timed mock exams, spaced repetition and a study plan.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

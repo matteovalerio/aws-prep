@@ -1,7 +1,7 @@
 export const DAY_MS = 86_400_000;
 
 /** Fisher-Yates shuffle, returns a new array. */
-export const shuffle = <T,>(arr: readonly T[]): T[] => {
+export const shuffle = <T>(arr: readonly T[]): T[] => {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -21,6 +21,11 @@ export const optionLetter = (idx: number): string => String.fromCharCode(65 + id
 
 /** Whether two timestamps fall on the same local calendar day. */
 export const isSameLocalDay = (a: number, b: number): boolean => {
-  const da = new Date(a), db = new Date(b);
-  return da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth() && da.getDate() === db.getDate();
+  const da = new Date(a),
+    db = new Date(b);
+  return (
+    da.getFullYear() === db.getFullYear() &&
+    da.getMonth() === db.getMonth() &&
+    da.getDate() === db.getDate()
+  );
 };

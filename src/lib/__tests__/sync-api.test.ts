@@ -2,7 +2,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { findCredentials } from "@/server/sync-store";
 import type { Progress } from "@/types";
 
-const KEY_A = "A".repeat(43), KEY_B = "B".repeat(43);
+const KEY_A = "A".repeat(43),
+  KEY_B = "B".repeat(43);
 let PUT: typeof import("@/app/api/sync/[cert]/route").PUT;
 
 beforeAll(async () => {
@@ -11,19 +12,27 @@ beforeAll(async () => {
 });
 
 const call = (cert: string, key: string | null, body: unknown) =>
-  PUT(new Request(`http://test/api/sync/${cert}`, {
-    method: "PUT",
-    headers: key ? { authorization: `Bearer ${key}` } : {},
-    body: typeof body === "string" ? body : JSON.stringify(body),
-  }), { params: Promise.resolve({ cert }) });
+  PUT(
+    new Request(`http://test/api/sync/${cert}`, {
+      method: "PUT",
+      headers: key ? { authorization: `Bearer ${key}` } : {},
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    }),
+    { params: Promise.resolve({ cert }) },
+  );
 
 const one = (id: string): Progress => ({
-  hist: { [id]: { seen: 1, correct: 1, lapses: 0, streak: 1, wrong: false } }, srs: {}, logs: [], exam: null,
+  hist: { [id]: { seen: 1, correct: 1, lapses: 0, streak: 1, wrong: false } },
+  srs: {},
+  logs: [],
+  exam: null,
 });
 
 describe("PUT /api/sync/:cert", () => {
   it("merges devices that share a key and isolates other keys", async () => {
-    expect(Object.keys((await (await call("saa-c03", KEY_A, one("s01"))).json()).hist)).toEqual(["s01"]);
+    expect(Object.keys((await (await call("saa-c03", KEY_A, one("s01"))).json()).hist)).toEqual([
+      "s01",
+    ]);
     const second = await (await call("saa-c03", KEY_A, one("r01"))).json();
     expect(Object.keys(second.hist).sort()).toEqual(["r01", "s01"]);
     expect((await (await call("saa-c03", KEY_B, {})).json()).hist).toEqual({});
@@ -31,7 +40,9 @@ describe("PUT /api/sync/:cert", () => {
 
   it("propagates a reset", async () => {
     await call("saa-c03", KEY_A, one("s02"));
-    const reset = await (await call("saa-c03", KEY_A, { hist: {}, srs: {}, logs: [], exam: null, gen: 1 })).json();
+    const reset = await (
+      await call("saa-c03", KEY_A, { hist: {}, srs: {}, logs: [], exam: null, gen: 1 })
+    ).json();
     expect(reset).toEqual({ hist: {}, srs: {}, logs: [], exam: null, gen: 1 });
     expect((await (await call("saa-c03", KEY_A, one("s03"))).json()).hist).toEqual({});
   });
@@ -47,9 +58,20 @@ describe("PUT /api/sync/:cert", () => {
 
 describe("findCredentials", () => {
   it("accepts both naming schemes, with or without a prefix", () => {
-    expect(findCredentials({ KV_REST_API_URL: "u", KV_REST_API_TOKEN: "t" })).toEqual({ url: "u", token: "t" });
-    expect(findCredentials({ UPSTASH_REDIS_REST_URL: "u", UPSTASH_REDIS_REST_TOKEN: "t" })).toEqual({ url: "u", token: "t" });
-    expect(findCredentials({ STORAGE_KV_REST_API_URL: "u", STORAGE_KV_REST_API_TOKEN: "t", STORAGE_KV_REST_API_READ_ONLY_TOKEN: "r" })).toEqual({ url: "u", token: "t" });
+    expect(findCredentials({ KV_REST_API_URL: "u", KV_REST_API_TOKEN: "t" })).toEqual({
+      url: "u",
+      token: "t",
+    });
+    expect(findCredentials({ UPSTASH_REDIS_REST_URL: "u", UPSTASH_REDIS_REST_TOKEN: "t" })).toEqual(
+      { url: "u", token: "t" },
+    );
+    expect(
+      findCredentials({
+        STORAGE_KV_REST_API_URL: "u",
+        STORAGE_KV_REST_API_TOKEN: "t",
+        STORAGE_KV_REST_API_READ_ONLY_TOKEN: "r",
+      }),
+    ).toEqual({ url: "u", token: "t" });
   });
 
   it("needs both the URL and its token", () => {
