@@ -86,12 +86,17 @@ export function nextDueAt(deck: DeckCard[], now: Date): Date | null {
   return later.sort(byTime("dueAt"))[0]?.review.dueAt ?? null;
 }
 
-/** Cards to review from the one waiting longest, then new ones. Studying ahead adds the
-    others, from the one seen longest ago, so that all come up before any repeats. */
+/** Cards to review from the one waiting longest, then new ones, then those still in the
+    first box. These are due again as soon as they are rated: placed earlier, a few of
+    them would keep the new ones out. Studying ahead adds the cards not due yet. */
 export function chooseCards(deck: DeckCard[], ahead: boolean, now: Date): DeckCard[] {
   const rated = deck.filter(isRated);
-  const due = rated.filter(card => isDue(card, now)).sort(byTime("dueAt"));
+  const waiting = rated.filter(card => card.review.box > 0 && isDue(card, now));
   const fresh = shuffle(deck.filter(card => !isRated(card)));
-  const later = rated.filter(card => !isDue(card, now)).sort(byTime("reviewedAt"));
-  return [...due, ...fresh, ...(ahead ? later : [])].slice(0, CARDS_PER_REQUEST);
+  const repeatable = rated.filter(card => card.review.box === 0 || (ahead && !isDue(card, now)));
+  return [
+    ...waiting.sort(byTime("dueAt")),
+    ...fresh,
+    ...repeatable.sort(byTime("reviewedAt")),
+  ].slice(0, CARDS_PER_REQUEST);
 }

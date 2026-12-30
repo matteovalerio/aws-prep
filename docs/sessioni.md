@@ -111,10 +111,12 @@ di una domanda entra nel mazzo quando la sessione è conclusa e ci resta anche d
 averla indovinata.
 
 `GET /api/flashcards` restituisce al massimo 20 carte: prima quelle scadute, da quella
-che aspetta da più tempo, poi le nuove in ordine casuale. Finite quelle, si richiede
-il gruppo successivo, finché l'elenco è vuoto. `due` e `total` contano tutto il mazzo,
-`nextDueAt` dice quando scade la prossima. Con `ahead=true` seguono le carte non ancora
-scadute, a partire da quella vista da più tempo: l'elenco non si svuota mai.
+che aspetta da più tempo, poi le nuove in ordine casuale, infine quelle ancora al primo
+livello. Finito un gruppo si richiede il successivo. Una carta al primo livello scade
+appena valutata, quindi torna finché non riceve `good` o `easy`: solo allora l'elenco
+può restare vuoto. `due` e `total` contano tutto il mazzo,
+`nextDueAt` dice quando scade la prossima. Con `ahead=true` arrivano anche le carte non
+ancora scadute, a partire da quella vista da più tempo: l'elenco non si svuota mai.
 
 Per valutare una carta:
 
@@ -134,5 +136,6 @@ che non è nel mazzo dà 404.
 ## Regole da ricordare
 
 Una riga per ogni regola diversa delle domande pubblicate, nell'ordine di settori e
-temi. `search` cerca nella regola e nel testo della sua domanda, che però non viene
-inviato.
+temi. `search` cerca nella regola e, solo per le domande già affrontate in sessioni
+concluse, anche nel loro testo, che non viene inviato. Le domande della sessione aperta
+sono escluse: incollarne il testo darebbe un indizio sulla risposta.

@@ -5,6 +5,6 @@ import { getDatabase } from "@/server/db/client";
 import { listRules } from "@/server/study/rules";
 
 export const GET = apiRoute(async request => {
-  await requireUser(request.headers);
-  return listRules(getDatabase(), readQuery(request, rulesQuery));
+  const user = await requireUser(request.headers);
+  return listRules(getDatabase(), user.id, readQuery(request, rulesQuery));
 });

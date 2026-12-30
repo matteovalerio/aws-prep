@@ -22,6 +22,14 @@ it("searches rules and prompts, whatever the case", () => {
   expect(find("dynamodb")).toEqual([]);
 });
 
+it("does not search a prompt the learner may still have to answer", () => {
+  const [, , hidden] = questions;
+  const search = (term: string) => findRules([{ ...hidden, prompt: null }], { search: term });
+  expect(search("keys at")).toEqual([]);
+  expect(search("null")).toEqual([]);
+  expect(search("kms")).toHaveLength(1);
+});
+
 it("keeps to one domain, even for a shared rule", () => {
   expect(find("sqs", "sec")).toEqual([["Decouple with SQS.", "sec"]]);
 });

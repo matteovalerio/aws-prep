@@ -30,6 +30,16 @@ describe("the cards to study", () => {
     expect(ids(chooseCards(deck, true, NOW)).slice(3)).toEqual(["next week", "tomorrow"]);
   });
 
+  it("leave the ones still in the first box for last, so that new cards come up", () => {
+    const inFirstBox = (id: string, reviewedAt: Date): DeckCard => {
+      const card = rated(id, reviewedAt, reviewedAt);
+      return { ...card, review: { ...card.review!, box: 0 } };
+    };
+    const hard = Array.from({ length: 25 }, (_, i) => inFirstBox(`hard ${i}`, day(9)));
+    const cards = [...hard, inFirstBox("seen first", day(8)), fresh("new"), rated("late", day(5))];
+    expect(ids(chooseCards(cards, false, NOW)).slice(0, 3)).toEqual(["late", "new", "seen first"]);
+  });
+
   it("come a few at a time", () => {
     const many = Array.from({ length: 50 }, (_, i) => fresh(`c${i}`));
     expect(chooseCards(many, false, NOW)).toHaveLength(CARDS_PER_REQUEST);

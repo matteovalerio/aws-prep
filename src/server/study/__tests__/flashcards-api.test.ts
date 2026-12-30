@@ -230,10 +230,25 @@ it("counts the cards to review in the progress", async () => {
 
 describe("the rules to remember", () => {
   it("come from the published questions, without their text", async () => {
+    await finish(ada, await answerAll(ada, 20), "submit");
     const response = await getRules(ada, { search: "prompt of q1", domain: "sec" });
     const rules: Rule[] = await response.json();
     expect(rules).toEqual([{ takeaway: "SECRET takeaway", domain: "sec", task: "2.1" }]);
     expect(await (await getRules(ada, { search: "nothing like this" })).json()).toEqual([]);
+  });
+
+  it("cannot be found by the text of a question still to answer", async () => {
+    const byPrompt = async () =>
+      (await (await getRules(ada, { search: "prompt of q" })).json()) as Rule[];
+    expect(await byPrompt()).toEqual([]);
+
+    await finish(ada, await answerAll(ada, 20), "submit");
+    expect(await byPrompt()).toHaveLength(1);
+
+    const again = await started(ada, { ...practice, length: 20 });
+    expect(await byPrompt()).toEqual([]);
+    await finish(ada, again.id, "quit");
+    expect(await byPrompt()).toHaveLength(1);
   });
 
   it("reject an unknown certification or a long search", async () => {
