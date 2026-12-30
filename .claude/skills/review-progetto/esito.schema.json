@@ -1,7 +1,7 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["problemi", "prove", "nonControllato"],
+  "required": ["problemi", "prove", "giaPresenti", "nonControllato"],
   "properties": {
     "problemi": {
       "type": "array",
@@ -60,6 +60,25 @@
             "type": "string"
           },
           "screenshotDopo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "giaPresenti": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "riga", "problema"],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "riga": {
+            "type": "integer"
+          },
+          "problema": {
             "type": "string"
           }
         }
