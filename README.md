@@ -14,7 +14,7 @@ sync, senza account (storage: Upstash Redis).
 
 ## Comandi
 
-Richiede Node >= 22 (vedi `.nvmrc`).
+Richiede Node >= 22.9 (vedi `.nvmrc`).
 
 ```bash
 npm install
@@ -24,12 +24,15 @@ npm test           # test unitari + validazione di ogni certificazione
 npm run lint       # regole e formattazione (Biome), senza modificare i file
 npm run format     # formatta i file
 npm run typecheck
+npm run db:generate   # crea una migrazione dalle modifiche allo schema
+npm run db:migrate    # applica le migrazioni al database in DATABASE_URL
 ```
 
 Per proporre modifiche, vedi il flusso dei branch in
 [CONTRIBUTING.md](CONTRIBUTING.md). Per sapere dove mettere il codice di
 database, account e API, vedi le
-[regole di architettura](docs/architettura.md).
+[regole di architettura](docs/architettura.md). Per il database, vedi
+[docs/database.md](docs/database.md).
 
 ## Struttura
 
@@ -49,6 +52,7 @@ src/
   app/api/sync/[cert]/      endpoint di sync
   lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
   server/                   storage del sync (Upstash Redis, o memoria in sviluppo)
+    db/                     connessione a Postgres, tabelle, database di test
   state/                    context React: certificazione, progressi, sessione, sync remoto
   types/                    modello dei dati
 ```

@@ -45,9 +45,8 @@ I test stanno in una cartella `__tests__` accanto al codice che provano.
 - Al browser arrivano solo i campi che servono alla schermata, mai la riga intera
   del database.
 
-Vitest non riconosce `server-only` e i test si fermano. Con #7 va installato il
-pacchetto e aggiunto in `vitest.config.mts` un alias verso il percorso del suo
-file `empty.js`.
+Vitest non riconosce `server-only`: un alias in `vitest.config.mts` lo sostituisce
+con un file vuoto.
 
 ## API
 
@@ -91,6 +90,8 @@ spegnerlo.
 
 ## Database
 
+Comandi, ambiente locale e collegamento a Neon sono in [database.md](database.md).
+
 Lo schema è diviso per area, un file ciascuna:
 
 | File | Contiene |
@@ -101,10 +102,8 @@ Lo schema è diviso per area, un file ciascuna:
 
 - Le funzioni ricevono il database come parametro, così i test passano il loro.
   Il parametro ha il tipo generico `Database`, definito in
-  `src/server/db/types.ts`, mai quello di un driver come `NeonDatabase`.
-- Le operazioni che scrivono su più tabelle usano una transazione. Con Neon serve
-  il driver WebSocket, perché quello HTTP
-  [non gestisce le transazioni interattive](https://orm.drizzle.team/docs/connect-neon).
+  `src/server/db/types.ts`, mai quello di un driver come `NodePgDatabase`.
+- Le operazioni che scrivono su più tabelle usano una transazione.
 - Una migrazione già in `development` non si modifica: se ne aggiunge un'altra.
 - Una migrazione che cancella dati va dichiarata nella PR.
 
@@ -112,9 +111,12 @@ Lo schema è diviso per area, un file ciascuna:
 
 Il resto dell'app non deve sapere quale database c'è sotto:
 
-- Il driver si importa solo in `src/server/db/client.ts`, che crea la connessione.
-  L'indirizzo arriva da `DATABASE_URL`.
-- Drizzle si importa solo in `src/server`. Le funzioni restituiscono tipi di
+- Il driver è `pg`, quello standard di Postgres,
+  [consigliato da Neon su Vercel](https://neon.com/docs/guides/vercel-connection-methods).
+  Funziona con qualsiasi Postgres, anche locale.
+- Il driver si importa solo in `src/server/db/client.ts`, che crea la connessione,
+  e in `scripts/migrate.mjs`. L'indirizzo arriva da `DATABASE_URL`.
+- Nell'app Drizzle si importa solo in `src/server`. Le funzioni restituiscono tipi di
   `src/types` o `src/lib`, non tipi di Drizzle.
 - Codice, schema e migrazioni non usano funzioni esclusive di Neon. Le copie del
   database per le anteprime restano nella configurazione, fuori dall'app.
@@ -124,7 +126,7 @@ Il resto dell'app non deve sapere quale database c'è sotto:
 | | Altro servizio Postgres | MySQL o SQLite |
 | --- | --- | --- |
 | Interfaccia, API, `src/lib` | Uguali | Uguali |
-| `client.ts` | Da cambiare | Da cambiare |
+| `client.ts` e `scripts/migrate.mjs` | Uguali: cambia `DATABASE_URL` | Da cambiare |
 | Schema e `types.ts` | Uguali | Da riscrivere |
 | Query in `src/server/<area>/` | Uguali | Da rivedere. In MySQL mancano `returning` e `onConflictDoUpdate` |
 | Migrazioni | Le stesse | Da rigenerare da zero |
