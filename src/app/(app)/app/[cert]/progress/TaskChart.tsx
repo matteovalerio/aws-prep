@@ -73,9 +73,9 @@ function TaskBars({ task }: { task: TaskProgress & TaskInfo }) {
           {covered && <span className="font-semibold text-on-success-soft"> ✓</span>}
         </span>
         <span className="sr-only">
-          {percent === null
-            ? t("notStarted")
-            : t("spoken", { seen: seenShare, correct: correctShare })}
+          {seen === 0 && t("notStarted")}
+          {seen > 0 && percent === null && t("pending")}
+          {percent !== null && t("spoken", { seen: seenShare, correct: correctShare })}
           {covered && ` ${t("covered")}`}
         </span>
       </span>

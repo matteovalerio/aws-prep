@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 import type { ExamInfo } from "@/server/content/exam-info";
 import type { TaskInfo } from "@/server/content/tasks";
 import { Button, ButtonLink } from "@/ui/Button";
@@ -13,33 +14,50 @@ import { RecentSessions } from "./RecentSessions";
 import { Summary } from "./Summary";
 import { TaskChart } from "./TaskChart";
 import { TaskList } from "./TaskList";
-import { useProgress } from "./use-progress";
+import { type ProgressData, useProgress } from "./use-progress";
 
-export function ProgressView({
-  certificationId,
-  info,
-  tasks,
-}: {
+interface ProgressViewProps {
   certificationId: string;
   info: ExamInfo;
   tasks: TaskInfo[];
-}) {
+}
+
+export function ProgressView(props: ProgressViewProps) {
   const t = useTranslations("ProgressView");
-  const { data, problem, retry } = useProgress(certificationId);
+  const { data, problem, retry } = useProgress(props.certificationId);
+  const view = useRef<HTMLDivElement>(null);
 
-  if (problem) {
-    return (
-      <div role="alert" className="flex flex-wrap items-center gap-3">
-        <p>{t(problem)}</p>
-        <Button variant="secondary" onClick={retry}>
-          {t("retry")}
-        </Button>
-      </div>
-    );
-  }
-  if (!data) return <p role="status">{t("loading")}</p>;
+  return (
+    <div ref={view} tabIndex={-1} className="flex flex-col gap-6 outline-none">
+      {!data && !problem && <p role="status">{t("loading")}</p>}
+      {problem && (
+        <div role="alert" className="flex flex-wrap items-center gap-3">
+          <p>{t(problem)}</p>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              // This button is about to go.
+              view.current?.focus();
+              retry();
+            }}
+          >
+            {t("retry")}
+          </Button>
+        </div>
+      )}
+      {data && <LoadedProgress {...props} {...data} />}
+    </div>
+  );
+}
 
-  const { progress, sessions } = data;
+function LoadedProgress({
+  certificationId,
+  info,
+  tasks,
+  progress,
+  sessions,
+}: ProgressViewProps & ProgressData) {
+  const t = useTranslations("ProgressView");
   if (sessions.length === 0) {
     return (
       <Card title={t("empty.title")}>

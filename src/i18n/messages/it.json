@@ -394,7 +394,7 @@
     "goal": "obiettivo {goal}",
     "correct": "Risposte giuste",
     "percent": "{share, number, percent}",
-    "lastSessions": "media delle ultime 3 sessioni",
+    "lastSessions": "media delle tue ultime sessioni",
     "pending": "in valutazione",
     "seen": "Domande viste",
     "ratio": "{seen} / {questions}",
@@ -406,7 +406,8 @@
     "late": "In ritardo",
     "tasks": "{covered, plural, one {# tema coperto} other {# temi coperti}} su {expected, plural, one {# previsto} other {# previsti}} a oggi",
     "noExamDate": "serve la data d'esame",
-    "examPassed": "la data d'esame è passata"
+    "examPassed": "la data d'esame è passata",
+    "noTasks": "questa certificazione non ha temi ufficiali"
   },
   "ExamForecast": {
     "title": "Previsione all'esame",
@@ -432,11 +433,12 @@
     "percent": "{share, number, percent}",
     "spoken": "{seen, number, percent} viste, {correct, number, percent} giuste.",
     "notStarted": "Nessuna risposta.",
-    "covered": "Coperto."
+    "covered": "Coperto.",
+    "pending": "Risposte in valutazione."
   },
   "ActivityChart": {
     "title": "Attività degli ultimi giorni",
-    "explanation": "Domande a cui hai risposto ogni giorno, divise per argomento d'esame. I giorni senza domande non compaiono.",
+    "explanation": "Domande affrontate ogni giorno, divise per argomento d'esame. Comprendono quelle lasciate in bianco nelle simulazioni. I giorni senza domande non compaiono.",
     "rest": "Altri argomenti",
     "asTable": "Vedi i numeri in una tabella",
     "day": "Giorno",

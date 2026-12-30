@@ -394,7 +394,7 @@
     "goal": "goal {goal}",
     "correct": "Right answers",
     "percent": "{share, number, percent}",
-    "lastSessions": "mean of the last 3 sessions",
+    "lastSessions": "mean of your latest sessions",
     "pending": "being evaluated",
     "seen": "Questions seen",
     "ratio": "{seen} / {questions}",
@@ -406,7 +406,8 @@
     "late": "Behind",
     "tasks": "{covered, plural, one {# task covered} other {# tasks covered}} of {expected, plural, one {# expected} other {# expected}} by today",
     "noExamDate": "needs the exam date",
-    "examPassed": "the exam date has passed"
+    "examPassed": "the exam date has passed",
+    "noTasks": "this certification has no official tasks"
   },
   "ExamForecast": {
     "title": "Exam forecast",
@@ -432,11 +433,12 @@
     "percent": "{share, number, percent}",
     "spoken": "{seen, number, percent} seen, {correct, number, percent} right.",
     "notStarted": "No answers.",
-    "covered": "Covered."
+    "covered": "Covered.",
+    "pending": "Answers being evaluated."
   },
   "ActivityChart": {
     "title": "Activity of the last days",
-    "explanation": "Questions answered each day, split by exam topic. Days without questions are left out.",
+    "explanation": "Questions faced each day, split by exam topic. They include those left blank in mock exams. Days without questions are left out.",
     "rest": "Other topics",
     "asTable": "See the numbers in a table",
     "day": "Day",

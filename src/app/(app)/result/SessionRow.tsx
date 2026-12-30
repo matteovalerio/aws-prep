@@ -23,7 +23,7 @@ export function SessionRow({
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line py-3">
       <span className="flex-[1_1_12rem]">
-        <LocalDate date={endedAt} /> · {children}
+        <LocalDate date={endedAt} timeStyle="short" /> · {children}
       </span>
       {percent === null ? (
         <span className="text-ink-muted">{t("pending")}</span>

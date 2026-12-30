@@ -5,7 +5,7 @@ import type { SessionSummary } from "@/lib/study/results";
 
 /** The four numbers that say how it is going. */
 export function Summary({
-  progress: { readiness, seen, questions, plan },
+  progress: { readiness, seen, questions, tasks, plan },
   sessions,
 }: {
   progress: StudyProgress;
@@ -35,14 +35,15 @@ export function Summary({
               : t(seen === questions ? "allSeen" : "atLeastOnce")
           }
         />
-        <Pace plan={plan} />
+        <Pace plan={plan} hasTasks={tasks.length > 0} />
       </dl>
     </section>
   );
 }
 
-function Pace({ plan }: { plan: StudyPlan | null }) {
+function Pace({ plan, hasTasks }: { plan: StudyPlan | null; hasTasks: boolean }) {
   const t = useTranslations("Summary");
+  if (!hasTasks) return <Figure name={t("pace")} value="—" note={t("noTasks")} />;
   if (!plan || plan.daysLeft < 0) {
     return <Figure name={t("pace")} value="—" note={t(plan ? "examPassed" : "noExamDate")} />;
   }

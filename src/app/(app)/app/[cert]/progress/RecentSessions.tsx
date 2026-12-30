@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { examSize } from "@/lib/study/exam-length";
 import type { SessionSummary } from "@/lib/study/results";
 import type { ExamInfo } from "@/server/content/exam-info";
@@ -22,9 +23,17 @@ export function RecentSessions({
   const t = useTranslations("RecentSessions");
   const tSize = useTranslations("ExamSize");
   const [shown, setShown] = useState(PAGE);
+  const list = useRef<HTMLUListElement>(null);
+
+  const showMore = () => {
+    flushSync(() => setShown(shown + PAGE));
+    // The button may be gone: the reading goes on from the first new session.
+    list.current?.querySelectorAll("a")[shown]?.focus();
+  };
+
   return (
     <Card title={t("title")}>
-      <ul>
+      <ul ref={list}>
         {sessions.slice(0, shown).map(session => (
           <SessionRow
             key={session.id}
@@ -41,7 +50,7 @@ export function RecentSessions({
       </ul>
       {sessions.length > shown && (
         <div>
-          <Button variant="secondary" onClick={() => setShown(shown + PAGE)}>
+          <Button variant="secondary" onClick={showMore}>
             {t("showMore")}
           </Button>
         </div>

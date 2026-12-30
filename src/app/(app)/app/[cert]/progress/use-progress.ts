@@ -3,12 +3,15 @@ import type { StudyProgress } from "@/lib/study/progress";
 import type { SessionSummary } from "@/lib/study/results";
 import { isSignedOut, readProgress, readSessions } from "../../../study-api";
 
+export interface ProgressData {
+  progress: StudyProgress;
+  /** From the latest. */
+  sessions: SessionSummary[];
+}
+
 /** Reads from the browser, which knows the time zone that decides what day it is. */
 export function useProgress(certificationId: string) {
-  const [data, setData] = useState<{
-    progress: StudyProgress;
-    sessions: SessionSummary[];
-  } | null>(null);
+  const [data, setData] = useState<ProgressData | null>(null);
   const [problem, setProblem] = useState<"failed" | "signedOut" | null>(null);
 
   const load = useCallback(() => {
