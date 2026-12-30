@@ -18,16 +18,18 @@ export function LanguageSelect() {
   const [selected, setSelected] = useOptimistic(locale);
   const [failed, setFailed] = useState(false);
 
-  const choose = (choice: Locale) =>
+  const choose = (choice: Locale) => {
+    // Outside the transition, which would keep the old message until the save ends.
+    setFailed(false);
     startTransition(async () => {
       setSelected(choice);
-      setFailed(false);
       try {
         await chooseLocale(choice);
       } catch {
         setFailed(true);
       }
     });
+  };
 
   return (
     <div>

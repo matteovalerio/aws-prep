@@ -8,7 +8,7 @@ import { browserLanguages, resolveLocale } from "./resolve-locale";
 export default getRequestConfig(async () => {
   const requestHeaders = await headers();
   const locale = resolveLocale([
-    await getAccountLocale(requestHeaders),
+    await findAccountLocale(requestHeaders),
     (await cookies()).get(LOCALE_COOKIE)?.value,
     ...browserLanguages(requestHeaders.get("accept-language")),
   ]);
@@ -16,3 +16,13 @@ export default getRequestConfig(async () => {
   // Right for days without a time, such as the exam date. The server does not know the user's zone.
   return { locale, messages, timeZone: "UTC" };
 });
+
+/** A page must open even when the account cannot be read: this browser's language is enough. */
+async function findAccountLocale(requestHeaders: Headers): Promise<string | null> {
+  try {
+    return await getAccountLocale(requestHeaders);
+  } catch (error) {
+    console.error("Account language not read:", error);
+    return null;
+  }
+}

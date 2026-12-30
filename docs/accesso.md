@@ -2,7 +2,8 @@
 
 Si entra con un link ricevuto via email, senza password, gestito da
 [Better Auth](https://better-auth.com). Il primo accesso crea l'account. Il link
-vale 15 minuti e una volta sola; la sessione dura 7 giorni e si rinnova con l'uso.
+vale 15 minuti e una volta sola. La sessione dura 7 giorni e si rinnova con le
+chiamate alle API e le Server Action; aprire una pagina da solo non la rinnova.
 
 Le schermate arrivano con
 [#39](https://github.com/matteovalerio/aws-prep/issues/39). Il servizio che invia le

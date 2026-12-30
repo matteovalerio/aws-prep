@@ -7,7 +7,7 @@
   },
   "LanguageSelect": {
     "label": "Lingua dell'app",
-    "saveFailed": "Lingua non salvata. Controlla la connessione e riprova."
+    "saveFailed": "Lingua non salvata. Riprova tra poco."
   },
   "UiPage": {
     "title": "Elementi dell'interfaccia",
