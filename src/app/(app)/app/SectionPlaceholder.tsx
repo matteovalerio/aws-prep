@@ -17,7 +17,7 @@ export function SectionPlaceholder({
   oldPath,
   children,
 }: {
-  section: Section;
+  section: Exclude<Section, "exam">;
   oldPath: string;
   children?: ReactNode;
 }) {

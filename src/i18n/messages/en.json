@@ -35,7 +35,6 @@
     "purpose": {
       "today": "Here you will find what to do today, based on your exam date and your answers.",
       "study": "Here you will find every way to practice: questions by topic, mistakes to review and flashcards.",
-      "exam": "Here you will take timed mock exams, as long as the real one or shorter.",
       "progress": "Here you will see how prepared you are, topic by topic.",
       "profile": "Here you will manage your account, exam date and certifications."
     },
@@ -44,6 +43,150 @@
   },
   "ProfilePage": {
     "appearance": "Appearance"
+  },
+  "ExamSize": {
+    "short": "Short",
+    "medium": "Medium",
+    "full": "Full"
+  },
+  "ExamPage": {
+    "title": "Mock exam",
+    "intro": "Like the real exam: questions weighted by topic, against the clock, and no corrections until you submit.",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Mock exams here are saved in your account, but sign-in is not open yet. In the meantime you can take them in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on their way",
+      "text": "The questions of this certification are not available here yet. In the meantime you can take mock exams in the current version of the app."
+    },
+    "openOld": "Open the current version",
+    "rules": {
+      "title": "How it works",
+      "timer": "The timer starts right away, and the exam is submitted by itself when time runs out, even if you close the page.",
+      "flags": "You can flag the questions you doubt and go back to them from the question map.",
+      "blank": "Questions without an answer count as wrong.",
+      "quit": "If you quit before submitting, the mock exam is not recorded. In practice, instead, the answers you gave are kept.",
+      "result": "At the end you see your result, topic by topic.",
+      "tip": "In the last three weeks, a full mock exam every two or three days builds stamina."
+    }
+  },
+  "ExamStart": {
+    "choose": "Choose the length",
+    "recommended": "recommended",
+    "details": {
+      "short": "{questions, plural, one {# question} other {# questions}} · {minutes, plural, one {# minute} other {# minutes}} · to warm up",
+      "medium": "{questions, plural, one {# question} other {# questions}} · {minutes, plural, one {# minute} other {# minutes}}",
+      "full": "{questions, plural, one {# question} other {# questions}} · {minutes, plural, one {# minute} other {# minutes}} · like the real exam"
+    },
+    "start": "Start the mock exam",
+    "starting": "Preparing the questions…",
+    "failed": "The mock exam did not start. Check your connection and try again."
+  },
+  "OpenSession": {
+    "exam": {
+      "title": "You have a mock exam in progress",
+      "text": "You answered {answered} of {total} questions. Time left: {time}. The timer keeps running while you are here.",
+      "resume": "Resume the mock exam"
+    },
+    "practice": {
+      "title": "You have an open practice session",
+      "text": "You need to finish it before starting a mock exam. The answers you gave are kept.",
+      "end": "Finish the practice session",
+      "failed": "The practice session is still open. Check your connection and try again."
+    }
+  },
+  "PastExams": {
+    "title": "Your mock exams",
+    "empty": "Here you will find the results of the mock exams you submit. Those taken in the current version of the app stay there for now.",
+    "open": "Result",
+    "pending": "Being evaluated",
+    "score": "{share, number, percent}",
+    "reference": "Target: {share, number, percent} of right answers."
+  },
+  "ExamResultPage": {
+    "title": "Mock exam result",
+    "length": "{count, plural, one {# question} other {# questions}} in {time}",
+    "score": "Score",
+    "percent": "{share, number, percent}",
+    "pending": "Your answers are being evaluated.",
+    "reached": "Target reached",
+    "below": "Below the target",
+    "summary": "{correct, plural, one {# right} other {# right}} out of {total}. The target while practicing is {share, number, percent}.",
+    "newExam": "New mock exam"
+  },
+  "DomainResults": {
+    "title": "By topic",
+    "weight": "({share, number, percent})",
+    "percent": "{share, number, percent}",
+    "count": "{correct} of {total}",
+    "legend": "Orange: below the target of {share, number, percent}, marked by the vertical line. In brackets, the weight in the exam."
+  },
+  "ExamRunPage": {
+    "title": "Mock exam in progress"
+  },
+  "ExamRun": {
+    "loading": "Opening the mock exam…",
+    "failed": "The mock exam does not open. Check your connection: the timer keeps running and the answers already saved are safe.",
+    "retry": "Try again"
+  },
+  "ExamRunner": {
+    "timeIsUp": "Time is up",
+    "openingResult": "Your exam is submitted. Opening the result…",
+    "resultFailed": "Your exam is submitted with the answers that were saved, but the result does not open. Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "ExamHeader": {
+    "quit": "Quit",
+    "position": "Question {position} of {total}",
+    "exam": "Mock exam",
+    "progress": "Progress",
+    "timeLeft": "Time left",
+    "lastMinutes": "{minutes, plural, one {Last minute} other {Last # minutes}}",
+    "submit": "Submit"
+  },
+  "QuestionCard": {
+    "label": "Question {position} of {total}",
+    "loading": "Loading the question…",
+    "loadFailed": "The question does not open. Check your connection.",
+    "saveFailed": "Some answers are not saved yet. They are still on this page: do not close it, and try again.",
+    "retry": "Try again",
+    "flag": "Flag as doubtful",
+    "flagged": "Flagged: remove the flag",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit",
+    "canChange": "You can change your answer until you submit. Corrections come at the end.",
+    "keys": "With the keyboard: numbers to answer, ← → to move, F to flag, Enter to go on.",
+    "saving": "Saving your answer…"
+  },
+  "QuestionMap": {
+    "title": "Question map",
+    "counts": "{answered} answered · {flagged, plural, one {# flagged} other {# flagged}} · {left} to do",
+    "question": "Question {position}, {answered, select, true {answered} other {not answered}}{flagged, select, true {, flagged} other {}}",
+    "legend": "Blue background: answered. Orange border and “?”: flagged."
+  },
+  "SubmitDialog": {
+    "title": "Submit now?",
+    "blank": "{count, plural, one {You still have <strong># question without an answer</strong>, which counts as wrong.} other {You still have <strong># questions without an answer</strong>, which count as wrong.}}",
+    "complete": "You answered every question.",
+    "flagged": "{count, plural, one {<strong># question</strong> is flagged.} other {<strong># questions</strong> are flagged.}}",
+    "timeLeft": "Time left: {time}.",
+    "continue": "Continue the exam",
+    "submitAnyway": "Submit anyway",
+    "submit": "Submit",
+    "failed": "Your exam was not submitted. Check your connection and try again: your answers are still on this page."
+  },
+  "QuitDialog": {
+    "title": "Quit the mock exam?",
+    "text": "The exam is not recorded and your answers are lost. If you want a result, submit it.",
+    "continue": "Continue the exam",
+    "quit": "Quit without submitting",
+    "failed": "The mock exam is still open. Check your connection and try again."
+  },
+  "ChoiceAnswer": {
+    "chooseOne": "Choose one answer",
+    "chooseMany": "Choose {pick} answers{missing, plural, =0 {} one { · # to go} other { · # to go}}"
   },
   "UiPage": {
     "title": "Interface elements",
@@ -69,6 +212,13 @@
       "title": "Fields",
       "email": "Your email",
       "emailPlaceholder": "name@example.com"
+    },
+    "dialog": {
+      "title": "Dialog",
+      "open": "Open the dialog",
+      "question": "Something to confirm?",
+      "text": "It covers the page until a choice is made. Esc closes it.",
+      "close": "Close"
     },
     "texts": {
       "title": "Text",

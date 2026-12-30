@@ -35,7 +35,6 @@
     "purpose": {
       "today": "Qui troverai cosa fare oggi, in base alla data d'esame e alle tue risposte.",
       "study": "Qui troverai tutti i modi per allenarti: domande per argomento, errori da ripassare e flashcard.",
-      "exam": "Qui farai simulazioni a tempo, lunghe come l'esame vero o più brevi.",
       "progress": "Qui vedrai il tuo livello di preparazione, argomento per argomento.",
       "profile": "Qui gestirai account, data d'esame e certificazioni."
     },
@@ -44,6 +43,150 @@
   },
   "ProfilePage": {
     "appearance": "Aspetto"
+  },
+  "ExamSize": {
+    "short": "Breve",
+    "medium": "Media",
+    "full": "Completa"
+  },
+  "ExamPage": {
+    "title": "Simulazione d'esame",
+    "intro": "Come l'esame vero: domande pesate per argomento, a tempo, e nessuna correzione fino alla consegna.",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui le simulazioni si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farle nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi fare le simulazioni nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale",
+    "rules": {
+      "title": "Come funziona",
+      "timer": "Il timer parte subito e la prova si consegna da sola allo scadere, anche se chiudi la pagina.",
+      "flags": "Puoi segnare le domande dubbie e tornarci dalla mappa delle domande.",
+      "blank": "Le domande senza risposta contano come sbagliate.",
+      "quit": "Se esci prima di consegnare, la simulazione non viene registrata. Negli allenamenti invece le risposte date restano salvate.",
+      "result": "Alla fine vedi il risultato, argomento per argomento.",
+      "tip": "Nelle ultime tre settimane, una simulazione completa ogni due o tre giorni allena la resistenza."
+    }
+  },
+  "ExamStart": {
+    "choose": "Scegli la durata",
+    "recommended": "consigliata",
+    "details": {
+      "short": "{questions, plural, one {# domanda} other {# domande}} · {minutes, plural, one {# minuto} other {# minuti}} · per scaldarti",
+      "medium": "{questions, plural, one {# domanda} other {# domande}} · {minutes, plural, one {# minuto} other {# minuti}}",
+      "full": "{questions, plural, one {# domanda} other {# domande}} · {minutes, plural, one {# minuto} other {# minuti}} · come l'esame vero"
+    },
+    "start": "Inizia la simulazione",
+    "starting": "Preparo le domande…",
+    "failed": "La simulazione non è partita. Controlla la connessione e riprova."
+  },
+  "OpenSession": {
+    "exam": {
+      "title": "Hai una simulazione in corso",
+      "text": "Hai risposto a {answered} domande su {total}. Tempo rimasto: {time}. Il timer continua anche mentre sei qui.",
+      "resume": "Riprendi la simulazione"
+    },
+    "practice": {
+      "title": "Hai un allenamento aperto",
+      "text": "Per iniziare una simulazione devi prima concluderlo. Le risposte già date restano salvate.",
+      "end": "Concludi l'allenamento",
+      "failed": "L'allenamento è ancora aperto. Controlla la connessione e riprova."
+    }
+  },
+  "PastExams": {
+    "title": "Le tue simulazioni",
+    "empty": "Qui troverai i risultati delle simulazioni che consegni. Quelle fatte nella versione attuale dell'app per ora restano lì.",
+    "open": "Risultato",
+    "pending": "In valutazione",
+    "score": "{share, number, percent}",
+    "reference": "Riferimento: {share, number, percent} di risposte giuste."
+  },
+  "ExamResultPage": {
+    "title": "Risultato della simulazione",
+    "length": "{count, plural, one {# domanda} other {# domande}} in {time}",
+    "score": "Punteggio",
+    "percent": "{share, number, percent}",
+    "pending": "Le tue risposte sono in valutazione.",
+    "reached": "Riferimento raggiunto",
+    "below": "Sotto il riferimento",
+    "summary": "{correct, plural, one {# giusta} other {# giuste}} su {total}. Il riferimento per allenarsi è {share, number, percent}.",
+    "newExam": "Nuova simulazione"
+  },
+  "DomainResults": {
+    "title": "Per argomento",
+    "weight": "({share, number, percent})",
+    "percent": "{share, number, percent}",
+    "count": "{correct} su {total}",
+    "legend": "Arancione: sotto il riferimento del {share, number, percent}, indicato dalla linea verticale. Tra parentesi, il peso nell'esame."
+  },
+  "ExamRunPage": {
+    "title": "Simulazione in corso"
+  },
+  "ExamRun": {
+    "loading": "Apro la simulazione…",
+    "failed": "La simulazione non si apre. Controlla la connessione: il timer continua e le risposte già salvate restano.",
+    "retry": "Riprova"
+  },
+  "ExamRunner": {
+    "timeIsUp": "Tempo scaduto",
+    "openingResult": "La prova è consegnata. Apro il risultato…",
+    "resultFailed": "La prova è consegnata con le risposte salvate, ma il risultato non si apre. Controlla la connessione e riprova.",
+    "retry": "Riprova"
+  },
+  "ExamHeader": {
+    "quit": "Esci",
+    "position": "Domanda {position} di {total}",
+    "exam": "Simulazione",
+    "progress": "Avanzamento",
+    "timeLeft": "Tempo rimasto",
+    "lastMinutes": "{minutes, plural, one {Ultimo minuto} other {Ultimi # minuti}}",
+    "submit": "Consegna"
+  },
+  "QuestionCard": {
+    "label": "Domanda {position} di {total}",
+    "loading": "Carico la domanda…",
+    "loadFailed": "La domanda non si apre. Controlla la connessione.",
+    "saveFailed": "Alcune risposte non sono ancora salvate. Restano in questa pagina: non chiuderla e riprova.",
+    "retry": "Riprova",
+    "flag": "Segna come dubbia",
+    "flagged": "Dubbia: togli il segno",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "submit": "Consegna",
+    "canChange": "Puoi cambiare risposta fino alla consegna. La correzione arriva alla fine.",
+    "keys": "Da tastiera: numeri per rispondere, ← → per spostarti, F per segnare come dubbia, Invio per andare avanti.",
+    "saving": "Salvo la risposta…"
+  },
+  "QuestionMap": {
+    "title": "Mappa delle domande",
+    "counts": "{answered} con risposta · {flagged, plural, one {# dubbia} other {# dubbie}} · {left} da fare",
+    "question": "Domanda {position}, {answered, select, true {con risposta} other {senza risposta}}{flagged, select, true {, dubbia} other {}}",
+    "legend": "Sfondo azzurro: con risposta. Bordo arancione e “?”: dubbia."
+  },
+  "SubmitDialog": {
+    "title": "Consegnare adesso?",
+    "blank": "{count, plural, one {Hai ancora <strong># domanda senza risposta</strong>, che conta come sbagliata.} other {Hai ancora <strong># domande senza risposta</strong>, che contano come sbagliate.}}",
+    "complete": "Hai risposto a tutte le domande.",
+    "flagged": "{count, plural, one {<strong># domanda</strong> è segnata come dubbia.} other {<strong># domande</strong> sono segnate come dubbie.}}",
+    "timeLeft": "Tempo rimasto: {time}.",
+    "continue": "Continua la prova",
+    "submitAnyway": "Consegna lo stesso",
+    "submit": "Consegna",
+    "failed": "La prova non è stata consegnata. Controlla la connessione e riprova: le risposte restano in questa pagina."
+  },
+  "QuitDialog": {
+    "title": "Uscire dalla simulazione?",
+    "text": "La prova non viene registrata e le risposte date si perdono. Se vuoi un risultato, consegnala.",
+    "continue": "Continua la prova",
+    "quit": "Esci senza consegnare",
+    "failed": "La simulazione è ancora aperta. Controlla la connessione e riprova."
+  },
+  "ChoiceAnswer": {
+    "chooseOne": "Scegli una risposta",
+    "chooseMany": "Scegli {pick} risposte{missing, plural, =0 {} one { · ne manca #} other { · ne mancano #}}"
   },
   "UiPage": {
     "title": "Elementi dell'interfaccia",
@@ -69,6 +212,13 @@
       "title": "Campi",
       "email": "La tua email",
       "emailPlaceholder": "nome@esempio.it"
+    },
+    "dialog": {
+      "title": "Finestra",
+      "open": "Apri la finestra",
+      "question": "Una domanda da confermare?",
+      "text": "Copre la pagina finché non si sceglie. Esc la chiude.",
+      "close": "Chiudi"
     },
     "texts": {
       "title": "Testi",
