@@ -65,7 +65,7 @@ export const taskStats = (bank: Bank, hist: Progress["hist"]): TaskStat[] =>
 
 /* least-squares slope over session scores, used only when there is
    enough spread to mean anything */
-export const trend = (logs: SessionLog[]): { slope: number } | null => {
+export const trend = (logs: Pick<SessionLog, "t" | "pct">[]): { slope: number } | null => {
   const pts = logs.filter(l => l.t && typeof l.pct === "number").map(l => [l.t / DAY_MS, l.pct]);
   if (pts.length < 3) return null;
   const span = Math.max(...pts.map(p => p[0])) - Math.min(...pts.map(p => p[0]));

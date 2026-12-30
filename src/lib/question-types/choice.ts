@@ -79,8 +79,17 @@ const choice = {
 
   answerForLearner: (answer: string[], order: string[]) => answer.map(id => learnerId(order, id)),
 
-  isCorrect: ({ correct: expected }: Solution, answer: string[]) =>
-    answer.length === expected.length && answer.every(id => expected.includes(id)),
+  solutionForLearner: ({ correct: expected }: Solution, order: string[]) => ({
+    correct: expected.map(id => learnerId(order, id)),
+  }),
+
+  /** All or nothing, as in the real exams. */
+  grade({ correct: expected }: Solution, answer: string[]) {
+    const isRight = answer.length === expected.length && answer.every(id => expected.includes(id));
+    return isRight ? 1 : 0;
+  },
+
+  chosenItems: (answer: string[]) => answer,
 };
 
 export const singleChoice = { schema: singleChoiceSchema, ...choice };

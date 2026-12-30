@@ -15,7 +15,12 @@ export interface QuestionType {
   answerSchema(content: unknown, order: string[]): ZodType;
   /** A saved answer, with the learner's ids. */
   answerForLearner(answer: unknown, order: string[]): unknown;
-  isCorrect(solution: unknown, answer: unknown): boolean;
+  /** The solution, with the learner's ids. */
+  solutionForLearner(solution: unknown, order: string[]): unknown;
+  /** From 0 (wrong) to 1 (right), or null if someone has to evaluate the answer later. */
+  grade(solution: unknown, answer: unknown): number | null;
+  /** Ids of the items a saved answer uses, to count how often each one is chosen. */
+  chosenItems(answer: unknown): string[];
 }
 
 /** Every type a question can have. The names are saved in the database: never rename one.

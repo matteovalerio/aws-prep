@@ -196,9 +196,9 @@ Ogni domanda dichiara il proprio tipo. Ogni tipo ha un file in
 definisce:
 
 - lo schema [Zod](https://zod.dev) di contenuto e soluzione, e quello della risposta;
-- la **correzione**: per ora dice solo se la risposta è giusta. Con
-  [#13](https://github.com/matteovalerio/aws-prep/issues/13) darà un punteggio, anche
-  parziale, o lo stato «da valutare»;
+- la **correzione**: un punteggio da 0 a 1, anche parziale, o `null` se la risposta è da
+  valutare;
+- gli elementi scelti in una risposta, per le statistiche di ogni opzione;
 - la **versione per lo studente**, cioè la domanda senza soluzione né
   spiegazione. Le API delle sessioni inviano solo questa. Gli `id` originali non
   arrivano al browser, perché nelle domande scritte finora la risposta giusta è

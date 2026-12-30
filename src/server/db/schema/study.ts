@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  doublePrecision,
   foreignKey,
   index,
   integer,
@@ -13,7 +14,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { SESSION_KINDS, SESSION_STATUSES } from "@/lib/study/session";
+import { GRADINGS, SESSION_KINDS, SESSION_STATUSES } from "@/lib/study/session";
 import { user } from "./account";
 import { certification, questionVersion } from "./content";
 
@@ -64,6 +65,14 @@ export const studySessionQuestion = pgTable(
     /** Refers to the items by their original id. Null until the learner answers. */
     answer: jsonb("answer"),
     answeredAt: instant("answered_at"),
+    /** Null without an answer, even in a submitted mock exam, where it counts as wrong. */
+    grading: text("grading", { enum: GRADINGS }),
+    /** From 0 (wrong) to 1 (right). Null until graded. */
+    score: doublePrecision("score"),
+    /** When the learner last opened the question or changed the answer. */
+    openedAt: instant("opened_at"),
+    /** Time between opening and answering, added up over the changes of a mock exam. */
+    secondsSpent: integer("seconds_spent"),
     flagged: boolean("flagged").notNull().default(false),
   },
   t => [
@@ -77,10 +86,21 @@ export const studySessionQuestion = pgTable(
         questionVersion.version,
       ],
     }),
+    index("study_session_question_question").on(t.certificationId, t.questionId),
     check("study_session_question_position", sql`${t.position} > 0`),
     check(
       "study_session_question_answered",
       sql`(${t.answer} is null) = (${t.answeredAt} is null)`,
     ),
+    check("study_session_question_grading", sql`${t.grading} in ('graded', 'pending')`),
+    check(
+      "study_session_question_answer_grading",
+      sql`(${t.answer} is null) = (${t.grading} is null)`,
+    ),
+    check(
+      "study_session_question_graded",
+      sql`(${t.score} is not null) = (${t.grading} is not distinct from 'graded')`,
+    ),
+    check("study_session_question_score", sql`${t.score} between 0 and 1`),
   ],
 );

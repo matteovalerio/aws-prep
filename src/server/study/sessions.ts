@@ -125,7 +125,7 @@ export async function lockSession(
 }
 
 /** Runs before every read or change, so an exam ends on time even if the browser is closed. */
-async function submitExpiredExams(db: Database, userId: string, now: Date): Promise<void> {
+export async function submitExpiredExams(db: Database, userId: string, now: Date): Promise<void> {
   await db
     .update(studySession)
     .set({ status: "completed", endedAt: sql`${studySession.expiresAt}` })
@@ -153,7 +153,7 @@ export async function findSession(
 const ownedBy = (userId: string, sessionId: string) =>
   and(eq(studySession.id, sessionId), eq(studySession.userId, userId));
 
-async function findCertification(db: Database, id: string): Promise<Certification> {
+export async function findCertification(db: Database, id: string): Promise<Certification> {
   const [found] = await db.select().from(certification).where(eq(certification.id, id));
   if (!found) {
     throw new ApiError("invalid_input", [
@@ -163,7 +163,7 @@ async function findCertification(db: Database, id: string): Promise<Certificatio
   return found;
 }
 
-const readDomains = (db: Database, certificationId: string) =>
+export const readDomains = (db: Database, certificationId: string) =>
   db
     .select({ key: domain.key, weight: domain.weight })
     .from(domain)

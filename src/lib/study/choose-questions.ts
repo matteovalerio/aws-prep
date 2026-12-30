@@ -18,7 +18,7 @@ interface DomainWeight {
 
 const INTRO_LENGTH = 10;
 /** Share of its questions to see before a task counts as covered. */
-const COVERED_SHARE = 0.7;
+export const COVERED_SHARE = 0.7;
 const MIN_COVERAGE_LENGTH = 5;
 
 /** The questions of a new session, in the order to show them. Empty if none fits. */

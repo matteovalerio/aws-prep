@@ -1,30 +1,29 @@
 import { and, eq } from "drizzle-orm";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { POST as end } from "@/app/api/study-sessions/[id]/end/route";
-import {
-  GET as readQuestion,
-  PATCH,
-} from "@/app/api/study-sessions/[id]/questions/[position]/route";
-import { GET as readSession } from "@/app/api/study-sessions/[id]/route";
-import { GET as readCurrent } from "@/app/api/study-sessions/current/route";
-import { POST as create } from "@/app/api/study-sessions/route";
-import type { SessionQuestion, SessionState } from "@/lib/study/session";
-import { createTestAuth, ORIGIN, signIn } from "../../auth/__tests__/sign-in";
-import {
-  certification,
-  domain,
-  question,
-  questionVersion,
-  studySession,
-  studySessionQuestion,
-  user,
-} from "../../db/schema";
+import { PATCH } from "@/app/api/study-sessions/[id]/questions/[position]/route";
+import type { SessionState } from "@/lib/study/session";
+import { createTestAuth, signIn } from "../../auth/__tests__/sign-in";
+import { questionVersion, studySession, studySessionQuestion, user } from "../../db/schema";
 import { createTestDatabase } from "../../db/test-database";
 import type { Database } from "../../db/types";
+import {
+  answer,
+  context,
+  current,
+  exam,
+  finish,
+  get,
+  getQuestion,
+  practice,
+  RIGHT,
+  saveDemoCertification,
+  start,
+  started,
+  update,
+  url,
+  WRONG,
+} from "./study-client";
 
-const certificationId = "demo-01";
-const WRONG = "wrong";
-const RIGHT = "right";
 const SECRETS = /SECRET|solution|explanation|takeaway|correct/i;
 
 let db: Database;
@@ -37,59 +36,10 @@ vi.mock("../../auth/auth", async original => ({
 }));
 vi.mock("../../db/client", () => ({ getDatabase: () => db }));
 
-/** 12 network and 8 security questions, for an exam weighted 60/40. The right option is
-    always "a", as in the questions written so far. */
-async function saveDemoCertification() {
-  await db.insert(certification).values({
-    id: certificationId,
-    code: "DEMO-01",
-    vendor: "Demo",
-    locale: "en",
-    name: "Demo certification",
-    passMark: 70,
-    examQuestions: 10,
-    examMinutes: 20,
-    mockLengths: [5, 10],
-    scoringNote: "",
-    facts: "",
-  });
-  const shared = { certificationId, label: "", fullName: "", tint: "" };
-  await db.insert(domain).values([
-    { ...shared, key: "net", position: 0, weight: 60 },
-    { ...shared, key: "sec", position: 1, weight: 40 },
-  ]);
-  const ids = Array.from({ length: 20 }, (_, i) => `q${i}`);
-  await db
-    .insert(question)
-    .values(
-      ids.map((id, i) => ({ certificationId, id, domainKey: i < 12 ? "net" : "sec", level: 1 })),
-    );
-  await db.insert(questionVersion).values(ids.map(id => version(id)));
-}
-
-const version = (questionId: string) => ({
-  certificationId,
-  questionId,
-  version: 1,
-  status: "published" as const,
-  type: "single-choice",
-  prompt: `Prompt of ${questionId}`,
-  content: {
-    options: [
-      { id: "a", text: RIGHT },
-      { id: "b", text: WRONG },
-      { id: "c", text: "also wrong" },
-    ],
-  },
-  solution: { correct: ["a"] },
-  explanation: "SECRET explanation",
-  takeaway: "SECRET takeaway",
-});
-
 beforeAll(async () => {
   db = await createTestDatabase();
   app = createTestAuth(db);
-  await saveDemoCertification();
+  await saveDemoCertification(db);
 });
 
 beforeEach(async () => {
@@ -100,46 +50,6 @@ beforeEach(async () => {
 afterEach(() => {
   vi.useRealTimers();
 });
-
-const url = `${ORIGIN}/api/study-sessions`;
-const context = (params: object) => ({ params: Promise.resolve(params) });
-
-const send = (method: string, headers: Headers, body: unknown) =>
-  new Request(url, { method, headers, body: JSON.stringify(body) });
-
-const start = (headers: Headers, body: object) =>
-  create(send("POST", headers, { certificationId, ...body }));
-
-const practice = { kind: "practice", length: 3 };
-const exam = { kind: "exam", length: 10 };
-
-async function started(headers: Headers, body: object): Promise<SessionState> {
-  const response = await start(headers, body);
-  expect(response.status).toBe(200);
-  return response.json();
-}
-
-const get = (headers: Headers, id: string) =>
-  readSession(new Request(url, { headers }), context({ id }));
-
-const current = (headers: Headers, query = `?certificationId=${certificationId}`) =>
-  readCurrent(new Request(`${url}/current${query}`, { headers }));
-
-const getQuestion = (headers: Headers, id: string, position: number | string) =>
-  readQuestion(new Request(url, { headers }), context({ id, position: String(position) }));
-
-const update = (headers: Headers, id: string, position: number, body: unknown) =>
-  PATCH(send("PATCH", headers, body), context({ id, position: String(position) }));
-
-const finish = (headers: Headers, id: string, action: string) =>
-  end(send("POST", headers, { action }), context({ id }));
-
-/** Answers as a learner would, looking for the option with that text. */
-async function answer(headers: Headers, id: string, position: number, text: string) {
-  const shown: SessionQuestion = await (await getQuestion(headers, id, position)).json();
-  const { options } = shown.content as { options: { id: string; text: string }[] };
-  return update(headers, id, position, { answer: [options.find(o => o.text === text)!.id] });
-}
 
 const wait = (minutes: number) => {
   vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + minutes * 60_000 });
@@ -206,8 +116,7 @@ describe("questions", () => {
       expect(content.options.map((o: { id: string }) => o.id)).toEqual(["1", "2", "3"]);
       firstIds.add(content.options[0].text);
 
-      const saved = await answer(ada, id, position, position % 2 ? RIGHT : WRONG);
-      expect(await saved.text()).not.toMatch(SECRETS);
+      await answer(ada, id, position, position % 2 ? RIGHT : WRONG);
     }
     // One order for all would make the position give the solution away.
     expect(firstIds.size).toBeGreaterThan(1);
@@ -328,7 +237,6 @@ describe("leaving and coming back", () => {
     const { id } = await started(ada, exam);
     await finish(ada, id, "submit");
     expect((await update(ada, id, 1, { answer: ["1"] })).status).toBe(409);
-    expect((await getQuestion(ada, id, 1)).status).toBe(409);
   });
 });
 
