@@ -26,8 +26,11 @@ Finché nessuna funzione usa il database, l'app parte e si compila anche senza.
 3. Applica le migrazioni con `npm run db:migrate`. Ripeti il comando quando ne
    arrivano di nuove.
 
+4. Se ti servono le domande, importale come descritto in
+   [formato-certificazione.md](formato-certificazione.md#comandi).
+
 Per ripartire da zero elimina il container con `docker rm -f certprep-db` e
-ripeti i passi 1 e 3.
+ripeti i passi 1, 3 e 4.
 
 ## Cambiare le tabelle
 
