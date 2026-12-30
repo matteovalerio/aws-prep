@@ -68,7 +68,9 @@ export function recordSession(
     mode,
     n: o.set.length,
     pct: Math.round((correct / o.set.length) * 100),
-    ...(tasks ? { tasks } : {}),
+    /* an empty breakdown is left out, as sanitizeProgress does: a copy that differs
+       from the server's would sync forever */
+    ...(tasks && Object.keys(tasks).length ? { tasks } : {}),
   };
   return { ...p, hist, logs: [log, ...p.logs].slice(0, MAX_LOGS) };
 }

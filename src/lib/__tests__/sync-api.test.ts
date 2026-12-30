@@ -38,6 +38,19 @@ describe("PUT /api/sync/:cert", () => {
     expect((await (await call("saa-c03", KEY_B, {})).json()).hist).toEqual({});
   });
 
+  it("settles on the detailed copy of a session imported without its breakdown", async () => {
+    const key = "C".repeat(43);
+    const session = { t: 120000, mode: "practice", n: 1, pct: 100 } as const;
+    const imported: Progress = { ...one("s01"), logs: [session] };
+    const original: Progress = {
+      ...one("s01"),
+      logs: [{ ...session, tasks: { "1.1": { seen: 1, correct: 1 } } }],
+    };
+    await call("saa-c03", key, imported);
+    expect(await (await call("saa-c03", key, original)).json()).toEqual(original);
+    expect(await (await call("saa-c03", key, imported)).json()).toEqual(original);
+  });
+
   it("propagates a reset", async () => {
     await call("saa-c03", KEY_A, one("s02"));
     const reset = await (

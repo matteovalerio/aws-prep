@@ -1,4 +1,4 @@
-import type { Progress } from "@/types";
+import type { Progress, SessionLog } from "@/types";
 import { MAX_LOGS, sanitizeProgress } from "./progress";
 
 /* Progress portability: export/import a transfer code. Merge is additive
@@ -97,6 +97,21 @@ export const unpackProgress = (data: unknown, certId: string): Progress => {
   return sanitizeProgress({ hist, srs, logs, exam, gen: d.g });
 };
 
+/* Two copies of a session can differ only in the per-task breakdown, which a
+   transfer code does not carry. The copy that has it wins; if both do, the
+   string order is an arbitrary choice that every device makes the same way. */
+const uniqueSessions = (logs: SessionLog[]): SessionLog[] => {
+  const byKey = new Map<string, SessionLog>();
+  logs.forEach(l => {
+    const key = [l.t, l.n, l.pct, l.mode].join(":");
+    const kept = byKey.get(key);
+    if (!kept || breakdownRank(l) > breakdownRank(kept)) byKey.set(key, l);
+  });
+  return [...byKey.values()];
+};
+
+const breakdownRank = (l: SessionLog): string => (l.tasks ? JSON.stringify(l.tasks) : "");
+
 /* Merging must give the same result whichever side it runs on and
    however often it runs: the browser and the sync server both merge, and
    they have to converge. Hence max() and explicit tie-breaks throughout. */
@@ -129,14 +144,7 @@ export const mergeProgress = (a: Progress, b: Progress): Progress => {
       !p || (v.reps - p.reps || v.due - p.due || v.box - p.box || v.lapses - p.lapses) > 0;
     srs[k] = newer ? v : p;
   });
-  const seenLog = new Set<string>();
-  const logs = [...(a.logs || []), ...(b.logs || [])]
-    .filter(l => {
-      const k = [l.t, l.n, l.pct, l.mode].join(":");
-      if (seenLog.has(k)) return false;
-      seenLog.add(k);
-      return true;
-    })
+  const logs = uniqueSessions([...(a.logs || []), ...(b.logs || [])])
     .sort((x, y) => y.t - x.t || y.n - x.n || y.pct - x.pct || x.mode.localeCompare(y.mode))
     .slice(0, MAX_LOGS);
   const ea = a.exam,
