@@ -53,16 +53,24 @@ async function findProblem(error: unknown, certificationId: string): Promise<Pro
 
 function ProblemDialog({ problem, onClose }: { problem: Problem; onClose: () => void }) {
   const t = useTranslations("StartPractice");
-  const openSession = typeof problem === "string" ? null : problem;
-  const text = openSession?.kind === "exam" ? "openExam" : "openPractice";
+  if (typeof problem === "string") {
+    return (
+      <Dialog title={t("title")} onClose={onClose}>
+        <p className="text-ink-soft">{t(problem)}</p>
+        <div className="flex justify-end">
+          <Button onClick={onClose}>{t("close")}</Button>
+        </div>
+      </Dialog>
+    );
+  }
   return (
-    <Dialog title={openSession ? t("openTitle") : t("title")} onClose={onClose}>
-      <p className="text-ink-soft">{t(typeof problem === "string" ? problem : text)}</p>
+    <Dialog title={t("openTitle")} onClose={onClose}>
+      <p className="text-ink-soft">{t(problem.kind === "exam" ? "openExam" : "openPractice")}</p>
       <div className="flex flex-wrap justify-end gap-2">
         <Button variant="neutral" onClick={onClose}>
           {t("close")}
         </Button>
-        {openSession && <ButtonLink href={runPath(openSession)}>{t("resume")}</ButtonLink>}
+        <ButtonLink href={runPath(problem)}>{t("resume")}</ButtonLink>
       </div>
     </Dialog>
   );
