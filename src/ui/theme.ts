@@ -1,7 +1,7 @@
-/** "auto" follows the device; the other two set data-theme on <html>, read by app.css. */
-export const THEMES = ["auto", "light", "dark"] as const;
+import type { Preferences } from "@/lib/preferences";
 
-export type Theme = (typeof THEMES)[number];
+/** "system" follows the device; the other two set data-theme on <html>, read by app.css. */
+export type Theme = Preferences["theme"];
 
 const STORAGE_KEY = "certprep:theme";
 
@@ -23,11 +23,13 @@ export const applySavedThemeScript = `(() => {
   addEventListener("storage", applySavedTheme);
 })()`;
 
-export const currentTheme = (): Theme =>
-  THEMES.find(theme => theme === document.documentElement.dataset.theme) ?? "auto";
+export function currentTheme(): Theme {
+  const { theme } = document.documentElement.dataset;
+  return theme === "light" || theme === "dark" ? theme : "system";
+}
 
 export function setTheme(theme: Theme) {
-  if (theme === "auto") delete document.documentElement.dataset.theme;
+  if (theme === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);

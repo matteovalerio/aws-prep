@@ -239,9 +239,9 @@ gruppi di route, ciascuno con il proprio layout principale:
   tutti, per controllarli nei due temi.
 - Tailwind legge solo `src/app/(app)/` e `src/ui/`: una classe usata altrove non
   viene generata.
-- La scelta del tema è salvata nel browser (`src/ui/theme.ts`). Con gli account
-  ([#10](https://github.com/matteovalerio/aws-prep/issues/10)) andrà salvata
-  anche lì.
+- La scelta del tema è salvata nel browser (`src/ui/theme.ts`), con gli stessi
+  valori della preferenza dell'account. Va salvata anche lì, con
+  `PATCH /api/preferences`, quando ci sarà la schermata di accesso.
 
 ## Test
 
