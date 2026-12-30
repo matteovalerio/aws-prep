@@ -19,7 +19,7 @@ Scelti da Matte il 30 dicembre 2026.
 
 | Cosa | Dove | Come si prova |
 | --- | --- | --- |
-| Connessione al database (#7) | `src/server/db/` | Test su PGlite |
+| Connessione al database (#7) | `src/server/db/client.ts` | Test su PGlite |
 | Tabelle (#8, #10, #13) | `src/server/db/schema/` | Test su PGlite |
 | Migrazioni generate (#7) | `drizzle/` | I test le applicano da zero |
 | Accesso e ruoli (#10) | `src/server/auth/` | Test su PGlite, con invio email simulato |
@@ -100,11 +100,39 @@ Lo schema è diviso per area, un file ciascuna:
 | `study.ts` | Sessioni di studio, risposte, progressi |
 
 - Le funzioni ricevono il database come parametro, così i test passano il loro.
+  Il parametro ha il tipo generico `Database`, definito in
+  `src/server/db/types.ts`, mai quello di un driver come `NeonDatabase`.
 - Le operazioni che scrivono su più tabelle usano una transazione. Con Neon serve
   il driver WebSocket, perché quello HTTP
   [non gestisce le transazioni interattive](https://orm.drizzle.team/docs/connect-neon).
 - Una migrazione già in `development` non si modifica: se ne aggiunge un'altra.
 - Una migrazione che cancella dati va dichiarata nella PR.
+
+### Cambiare database
+
+Il resto dell'app non deve sapere quale database c'è sotto:
+
+- Il driver si importa solo in `src/server/db/client.ts`, che crea la connessione.
+  L'indirizzo arriva da `DATABASE_URL`.
+- Drizzle si importa solo in `src/server`. Le funzioni restituiscono tipi di
+  `src/types` o `src/lib`, non tipi di Drizzle.
+- Codice, schema e migrazioni non usano funzioni esclusive di Neon. Le copie del
+  database per le anteprime restano nella configurazione, fuori dall'app.
+- Gli errori del database, ad esempio un valore duplicato, si riconoscono solo in
+  `src/server/db/`, perché i codici cambiano da un database all'altro.
+
+| | Altro servizio Postgres | MySQL o SQLite |
+| --- | --- | --- |
+| Interfaccia, API, `src/lib` | Uguali | Uguali |
+| `client.ts` | Da cambiare | Da cambiare |
+| Schema e `types.ts` | Uguali | Da riscrivere |
+| Query in `src/server/<area>/` | Uguali | Da rivedere. In MySQL mancano `returning` e `onConflictDoUpdate` |
+| Migrazioni | Le stesse | Da rigenerare da zero |
+| Better Auth | Uguale | Cambia `provider` e si rigenerano le sue tabelle |
+| Test | Uguali, su PGlite | Stessi casi, su un altro database di prova |
+| Dati esistenti | Esportazione e importazione di Postgres | Conversione con uno script |
+
+Il progetto usa Postgres: non si scrive codice in più per supportare altri motori.
 
 ### Due PR con migrazioni
 
