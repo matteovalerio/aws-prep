@@ -35,7 +35,6 @@
     "purpose": {
       "today": "Qui troverai cosa fare oggi, in base alla data d'esame e alle tue risposte.",
       "study": "Qui troverai tutti i modi per allenarti: domande per argomento, errori da ripassare e flashcard.",
-      "progress": "Qui vedrai il tuo livello di preparazione, argomento per argomento.",
       "profile": "Qui gestirai account, data d'esame e certificazioni."
     },
     "useOld": "Nel frattempo tutto funziona ancora nella versione attuale dell'app.",
@@ -99,9 +98,6 @@
   "PastExams": {
     "title": "Le tue simulazioni",
     "empty": "Qui troverai i risultati delle simulazioni che consegni. Quelle fatte nella versione attuale dell'app per ora restano lì.",
-    "open": "Rivedi",
-    "pending": "In valutazione",
-    "score": "{share, number, percent}",
     "reference": "Riferimento: {share, number, percent} di risposte giuste."
   },
   "SessionResultPage": {
@@ -125,7 +121,8 @@
     "weight": "({share, number, percent})",
     "percent": "{share, number, percent}",
     "count": "{correct} su {total}",
-    "legend": "Arancione: sotto il riferimento del {share, number, percent}, indicato dalla linea verticale. Tra parentesi, il peso nell'esame."
+    "legend": "Arancione: sotto il riferimento del {share, number, percent}, indicato dalla linea verticale. Tra parentesi, il peso nell'esame.",
+    "none": "nessuna risposta"
   },
   "QuestionReview": {
     "title": "Rivedi le domande",
@@ -360,5 +357,97 @@
     "rules": "Apri le regole da ricordare",
     "signedOut": "Qui si aprono con un account, ma l'accesso non è ancora aperto. Nel frattempo le trovi nella versione attuale dell'app.",
     "notReady": "Per questa certificazione non sono ancora disponibili qui. Nel frattempo le trovi nella versione attuale dell'app."
+  },
+  "SessionRow": {
+    "open": "Rivedi",
+    "pending": "In valutazione",
+    "score": "{share, number, percent}"
+  },
+  "ProgressPage": {
+    "title": "Progressi",
+    "intro": "Dove sei forte, dove no, e se sei in linea con la data dell'esame.",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui i progressi si salvano nel tuo account, ma l'accesso non è ancora aperto. Quelli fatti finora sono nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. I tuoi progressi sono nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale"
+  },
+  "ProgressView": {
+    "loading": "Carico i progressi…",
+    "failed": "I progressi non si aprono. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "retry": "Riprova",
+    "empty": {
+      "title": "Ancora nessun dato",
+      "text": "Dopo la prima sessione qui vedi quanto sei preparato, argomento per argomento. I progressi fatti nella versione attuale dell'app per ora restano lì.",
+      "start": "Fai una simulazione"
+    }
+  },
+  "Summary": {
+    "title": "Sintesi",
+    "readiness": "Preparazione",
+    "outOf100": "{readiness}/100",
+    "goal": "obiettivo {goal}",
+    "correct": "Risposte giuste",
+    "percent": "{share, number, percent}",
+    "lastSessions": "media delle ultime 3 sessioni",
+    "pending": "in valutazione",
+    "seen": "Domande viste",
+    "ratio": "{seen} / {questions}",
+    "newPerDay": "{count, plural, one {# nuova} other {# nuove}} al giorno per finire in tempo",
+    "allSeen": "le hai viste tutte",
+    "atLeastOnce": "almeno una volta",
+    "pace": "Ritmo",
+    "onTime": "In linea",
+    "late": "In ritardo",
+    "tasks": "{covered, plural, one {# tema coperto} other {# temi coperti}} su {expected, plural, one {# previsto} other {# previsti}} a oggi",
+    "noExamDate": "serve la data d'esame",
+    "examPassed": "la data d'esame è passata"
+  },
+  "ExamForecast": {
+    "title": "Previsione all'esame",
+    "percent": "{share, number, percent}",
+    "basis": "{days, plural, =0 {L'esame è oggi.} one {Manca # giorno.} other {Mancano # giorni.}} Si basa sulle tue ultime sessioni.",
+    "improving": "Stai migliorando.",
+    "low": "È sotto il riferimento del {share, number, percent}. Così vicino all'esame, spostare la data di solito conviene più che sperare in un salto all'ultimo.",
+    "caution": "È una stima dai punteggi delle sessioni, non una promessa: usala per decidere cosa cambiare."
+  },
+  "TaskList": {
+    "title": "{count, plural, one {Il tema ufficiale} other {I # temi ufficiali}}",
+    "explanation": "Accanto a ogni tema: domande viste sul totale. Un tema è coperto (✓) quando hai visto il {seen, number, percent} delle sue domande con almeno il {correct, number, percent} di risposte giuste.",
+    "covered": "Coperto:",
+    "seen": "{seen}/{questions} · {share, number, percent}",
+    "showAll": "Mostra tutti i {count} temi",
+    "showFewer": "Mostra meno temi"
+  },
+  "TaskChart": {
+    "title": "Visto e giuste, tema per tema",
+    "explanation": "Per ogni tema: quante delle sue domande hai visto e quante risposte erano giuste. La linea tratteggiata è il {share, number, percent} di domande viste che serve per coprirlo.",
+    "seen": "Domande viste",
+    "correct": "Risposte giuste",
+    "percent": "{share, number, percent}",
+    "spoken": "{seen, number, percent} viste, {correct, number, percent} giuste.",
+    "notStarted": "Nessuna risposta.",
+    "covered": "Coperto."
+  },
+  "ActivityChart": {
+    "title": "Attività degli ultimi giorni",
+    "explanation": "Domande a cui hai risposto ogni giorno, divise per argomento d'esame. I giorni senza domande non compaiono.",
+    "rest": "Altri argomenti",
+    "asTable": "Vedi i numeri in una tabella",
+    "day": "Giorno",
+    "total": "Totale"
+  },
+  "RecentSessions": {
+    "title": "Sessioni recenti",
+    "exam": "Simulazione · {size}",
+    "practice": "Allenamento",
+    "questions": "{count, plural, one {# domanda} other {# domande}}",
+    "showMore": "Mostra altre sessioni",
+    "oldApp": "Le sessioni fatte nella versione attuale dell'app per ora restano lì."
   }
 }

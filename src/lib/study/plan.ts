@@ -101,7 +101,8 @@ function recentRate(answers: StudyAnswer[], now: Date): number {
   return ages.length / Math.max(1, oldest);
 }
 
-function currentForm(sessions: SessionSummary[]): number | null {
+/** Mean of the last three sessions. They come from the latest to the oldest. */
+export function currentForm(sessions: SessionSummary[]): number | null {
   const latest = sessions
     .map(s => s.percent)
     .filter(percent => percent !== null)

@@ -7,7 +7,9 @@ import { type StudyAnswer, summarizeSessions } from "./results";
 import { type Tally, tally, toPercent } from "./score";
 
 /** Share of right answers a covered task needs, besides `COVERED_SHARE`. */
-const COVERED_ACCURACY = 0.75;
+export const COVERED_ACCURACY = 0.75;
+/** Readiness to aim for before the exam. */
+export const READINESS_GOAL = 80;
 /** Fewer answers than this say nothing about a domain or a concept. */
 const MIN_ANSWERS = 3;
 const WEAK_CONCEPTS = 6;
@@ -42,6 +44,11 @@ interface GroupProgress {
   percent: number | null;
 }
 
+export interface TaskProgress extends GroupProgress {
+  code: string;
+  covered: boolean;
+}
+
 export interface DayActivity extends Tally {
   /** "2027-01-21" */
   day: string;
@@ -57,7 +64,7 @@ export interface StudyProgress extends GroupProgress {
   dueCards: number;
   domains: (GroupProgress & { key: string })[];
   weakestDomain: string | null;
-  tasks: (GroupProgress & { code: string; covered: boolean })[];
+  tasks: TaskProgress[];
   /** From the weakest. Only those with enough answers. */
   weakestConcepts: (GroupProgress & { id: string })[];
   today: Tally & { sessions: number; tasks: (Tally & { code: string })[] };

@@ -14,13 +14,13 @@ export function RuleList({
   certificationId,
   allRules,
   domains,
-  taskLabels,
+  tasks,
   ruleLocale,
 }: {
   certificationId: string;
   allRules: Rule[];
   domains: { key: string; label: string }[];
-  taskLabels: Record<string, string>;
+  tasks: { code: string; label: string }[];
   /** Language of the rules. */
   ruleLocale: string;
 }) {
@@ -30,6 +30,7 @@ export function RuleList({
     allRules,
   );
   const status = useRef<HTMLParagraphElement>(null);
+  const taskLabels = new Map(tasks.map(({ code, label }) => [code, label]));
   const domainLabels = new Map(domains.map(({ key, label }) => [key, label]));
 
   return (
@@ -89,7 +90,7 @@ export function RuleList({
               title={
                 group.task === null
                   ? t("otherRules")
-                  : `${group.task} ${taskLabels[group.task] ?? ""}`
+                  : `${group.task} ${taskLabels.get(group.task) ?? ""}`
               }
               domainLabel={domainLabels.get(group.domain) ?? group.domain}
               locale={ruleLocale}

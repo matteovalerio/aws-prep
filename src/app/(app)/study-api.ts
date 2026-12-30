@@ -1,4 +1,6 @@
 import type { CardContent, CardRating, CardReview, CardsToStudy } from "@/lib/study/flashcards";
+import type { StudyProgress } from "@/lib/study/progress";
+import type { SessionSummary } from "@/lib/study/results";
 import type { Rule } from "@/lib/study/rules";
 import type {
   EndAction,
@@ -83,3 +85,24 @@ export const readRules = (certificationId: string, search: string, domain: strin
     "GET",
     `/api/rules?${new URLSearchParams({ certificationId, search, ...(domain && { domain }) })}`,
   );
+
+export const readProgress = (certificationId: string) => {
+  const { timeZone } = new Intl.DateTimeFormat().resolvedOptions();
+  return call<StudyProgress>(
+    "GET",
+    `/api/progress?${new URLSearchParams({ certificationId, timeZone })}`,
+  );
+};
+
+/** The completed ones, from the latest. */
+export async function readSessions(certificationId: string): Promise<SessionSummary[]> {
+  const sessions = await call<SessionSummary[]>(
+    "GET",
+    `${SESSIONS}?${new URLSearchParams({ certificationId })}`,
+  );
+  return sessions.map(session => ({
+    ...session,
+    startedAt: new Date(session.startedAt),
+    endedAt: new Date(session.endedAt),
+  }));
+}

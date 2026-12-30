@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getTaskLabels } from "@/server/content/task-labels";
+import { getTasks } from "@/server/content/tasks";
 import { getDatabase } from "@/server/db/client";
 import { listRules } from "@/server/study/rules";
 import { requireStudyAccess } from "../../../../study-access";
@@ -26,7 +26,7 @@ export default async function RulesPage({ params }: { params: Promise<{ cert: st
         certificationId={cert}
         allRules={await listRules(db, user.id, { certificationId: cert, search: "" })}
         domains={info.domains}
-        taskLabels={await getTaskLabels(db, cert, await getLocale())}
+        tasks={await getTasks(db, cert, await getLocale())}
         ruleLocale={info.locale}
       />
     </>
