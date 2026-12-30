@@ -107,6 +107,27 @@ Lo schema è diviso per area, un file ciascuna:
 - Una migrazione già in `development` non si modifica: se ne aggiunge un'altra.
 - Una migrazione che cancella dati va dichiarata nella PR.
 
+### Domande e altri contenuti
+
+- **Lingue.** Ogni tabella ha i testi nella lingua dell'esame,
+  `certification.locale`. Le altre lingue sono righe nelle tabelle
+  `*_translation`: se la riga manca si mostra l'originale. Per le domande si può
+  tradurre anche solo la spiegazione.
+- **Versioni.** `question` contiene ciò che non dipende dal testo: settore, tema,
+  difficoltà, domanda di prova. Testo, opzioni e soluzione stanno in
+  `question_version`. Le risposte degli studenti si collegano alla versione.
+- **Stato.** Ogni versione è una bozza, pubblicata o ritirata. Una domanda ha al
+  massimo una versione pubblicata e una bozza, quindi si può preparare una
+  correzione mentre gli studenti vedono ancora il testo attuale. Pubblicarla
+  ritira la versione precedente. Una domanda senza versione pubblicata non si
+  mostra agli studenti.
+- **Una versione pubblicata non si modifica**, tranne lo stato: anche per un refuso
+  se ne crea un'altra. Il database non lo impedisce, quindi devono rispettarlo
+  l'import e l'editor. Le traduzioni si possono aggiungere e correggere anche dopo.
+- **Controlli.** Il database rifiuta riferimenti e valori sbagliati, il tipo di
+  domanda controlla opzioni e soluzione, `src/lib/validate.ts` ciò che riguarda
+  l'intera certificazione, come la somma dei pesi.
+
 ### Cambiare database
 
 Il resto dell'app non deve sapere quale database c'è sotto:
@@ -153,13 +174,20 @@ da parte prima del passo 2 e riportalo in una nuova migrazione.
 ## Tipi di domanda
 
 Ogni domanda dichiara il proprio tipo. Ogni tipo ha un file in
-`src/lib/question-types/` che definisce:
+`src/lib/question-types/` (scelta singola e multipla condividono `choice.ts`) che
+definisce:
 
-- lo schema di contenuto, soluzione e risposta;
+- lo schema [Zod](https://zod.dev) di contenuto e soluzione, e con
+  [#13](https://github.com/matteovalerio/aws-prep/issues/13) quello della risposta;
 - la **correzione**: da soluzione e risposta a un punteggio, anche parziale, o
   allo stato «da valutare»;
 - la **versione per lo studente**, cioè la domanda senza soluzione né
   spiegazione. Le API delle sessioni inviano solo questa.
+
+La soluzione indica opzioni o elementi tramite il loro `id`, mai la posizione: così
+vale anche con l'ordine mescolato e nelle traduzioni, che usano gli stessi `id`. Ciò
+che lo studente deve sapere prima di rispondere, come il numero di opzioni da
+scegliere, sta nel contenuto.
 
 Il resto del codice passa dall'elenco dei tipi e non controlla mai un tipo
 specifico. Aggiungerne uno richiede un file, una riga nell'elenco e il
