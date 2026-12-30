@@ -63,6 +63,11 @@ Ogni endpoint fa questi passi, in quest'ordine:
 Le stesse regole valgono per le Server Action, che si possono chiamare anche
 dall'esterno.
 
+In `route.ts` questi passi sono `requireUser` o `requireAdmin`, `readJson` e la
+funzione dell'area, dentro `apiRoute`, che prepara anche le risposte di errore. Un
+esempio è `src/app/api/preferences/route.ts`; l'accesso è descritto in
+[accesso.md](accesso.md).
+
 Gli errori hanno sempre questa forma, con un codice stabile che l'interfaccia
 traduce:
 
