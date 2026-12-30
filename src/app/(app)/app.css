@@ -44,7 +44,7 @@
   --color-accent-line: light-dark(#1f55d1, #7da3fa);
   --color-accent-soft: light-dark(#e8eefc, #1b2846);
   --color-on-accent-soft: light-dark(#1f55d1, #8eb1ff);
-  --color-link: light-dark(#1f55d1, #7da3fa);
+  --color-link: light-dark(#1f55d1, #8eb1ff);
   --color-link-hover: light-dark(#163f9e, #b8cdff);
 
   /* Success: right answers, reached goals */
@@ -69,6 +69,7 @@
   --color-chart-3: light-dark(#7a4fd0, #a585f0);
   --color-chart-4: light-dark(#b07400, #e0a526);
   --color-chart-rest: light-dark(#b8bec8, #4a515e);
+  --color-chart-axis: light-dark(#545b66, #8a919c);
 
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Space Grotesk Variable", system-ui, sans-serif;

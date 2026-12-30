@@ -5,27 +5,30 @@ export type Theme = (typeof THEMES)[number];
 
 const STORAGE_KEY = "certprep:theme";
 
-const parseTheme = (value: string | null | undefined): Theme =>
-  THEMES.find(theme => theme === value) ?? "auto";
+/**
+ * Runs in <head>, before the first paint, so that the page never flashes in the other theme.
+ * It also follows a change made in another tab, on every page of the new interface.
+ */
+export const applySavedThemeScript = `(() => {
+  const applySavedTheme = () => {
+    try {
+      const theme = localStorage.getItem("${STORAGE_KEY}");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      else delete document.documentElement.dataset.theme;
+    } catch {
+      /* storage blocked: follow the device */
+    }
+  };
+  applySavedTheme();
+  addEventListener("storage", applySavedTheme);
+})()`;
 
-/** Runs in <head>, before the first paint, so that the page never flashes in the other theme. */
-export const applySavedThemeScript = `try {
-  const theme = localStorage.getItem("${STORAGE_KEY}");
-  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-} catch {}`;
-
-const listeners = new Set<() => void>();
-
-function applyTheme(theme: Theme) {
-  if (theme === "auto") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
-  listeners.forEach(notify => notify());
-}
-
-export const currentTheme = (): Theme => parseTheme(document.documentElement.dataset.theme);
+export const currentTheme = (): Theme =>
+  THEMES.find(theme => theme === document.documentElement.dataset.theme) ?? "auto";
 
 export function setTheme(theme: Theme) {
-  applyTheme(theme);
+  if (theme === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -33,16 +36,8 @@ export function setTheme(theme: Theme) {
   }
 }
 
-function applyThemeFromOtherTab(event: StorageEvent) {
-  const cleared = event.key === null;
-  if (cleared || event.key === STORAGE_KEY) applyTheme(parseTheme(event.newValue));
-}
-
 export function subscribeToTheme(listener: () => void) {
-  if (listeners.size === 0) window.addEventListener("storage", applyThemeFromOtherTab);
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener("storage", applyThemeFromOtherTab);
-  };
+  const observer = new MutationObserver(listener);
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
 }
