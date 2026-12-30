@@ -12,7 +12,12 @@ function ownName(locale: Locale): string {
   return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
 }
 
-export function LanguageSelect() {
+const MESSAGE = "text-small text-on-warning-soft not-empty:mt-1.5";
+/** Over the page, so that it does not move the toolbar around it. */
+const FLOATING_MESSAGE =
+  "absolute top-full right-0 z-10 mt-1 w-56 rounded-nav border border-warning-line-soft bg-warning-soft px-3 py-2 text-small text-on-warning-soft empty:hidden";
+
+export function LanguageSelect({ compact }: { compact?: boolean }) {
   const t = useTranslations("LanguageSelect");
   const locale = useLocale();
   const [selected, setSelected] = useOptimistic(locale);
@@ -32,11 +37,13 @@ export function LanguageSelect() {
   };
 
   return (
-    <div>
+    <div className="relative">
       <SelectField
+        compact={compact}
         label={t("label")}
         value={selected}
         onChange={event => choose(event.target.value as Locale)}
+        onBlur={() => setFailed(false)}
       >
         {LOCALES.map(option => (
           <option key={option} value={option} lang={option}>
@@ -44,7 +51,7 @@ export function LanguageSelect() {
           </option>
         ))}
       </SelectField>
-      <p role="status" className="text-small text-on-warning-soft not-empty:mt-1.5">
+      <p role="status" className={compact ? FLOATING_MESSAGE : MESSAGE}>
         {failed && t("saveFailed")}
       </p>
     </div>

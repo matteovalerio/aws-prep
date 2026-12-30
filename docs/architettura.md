@@ -236,8 +236,45 @@ gruppi di route, ciascuno con il proprio layout principale:
 - Gli indirizzi inesistenti mostrano `src/app/global-not-found.tsx`, che Next.js
   usa fuori da ogni layout. Finché c'è la vecchia interfaccia ne riprende
   l'aspetto. Dipende da `experimental.globalNotFound` in `next.config.ts`.
-- Gli indirizzi nuovi si scelgono in
-  [#22](https://github.com/matteovalerio/aws-prep/issues/22).
+
+### Indirizzi e navigazione
+
+Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
+
+| Sezione | Fino a #15 | Dopo #15 |
+| --- | --- | --- |
+| Oggi | `/app/<certificazione>` | `/<certificazione>` |
+| Studia | `/app/<certificazione>/study` | `/<certificazione>/study` |
+| Simulazione | `/app/<certificazione>/exam` | `/<certificazione>/exam` |
+| Progressi | `/app/<certificazione>/progress` | `/<certificazione>/progress` |
+| Profilo | `/app/<certificazione>/profile` | `/<certificazione>/profile` |
+
+- `/app` apre Oggi con la certificazione dell'account, poi quella scelta in questo
+  browser (cookie `certprep_certification`), poi la prima dell'elenco.
+- La certificazione sta nell'indirizzo: si può ricaricare, condividere o aprirne due
+  in schede diverse. Le parole dell'indirizzo sono in inglese in ogni lingua.
+- Le sezioni sono elencate in `src/app/(app)/app/sections.ts`. I link si creano con
+  `sectionPath`, mai scrivendo l'indirizzo a mano.
+- Una schermata interna, come le flashcard, va sotto la sua sezione
+  (`study/flashcards`), così la barra la evidenzia. Il layout ha già `<main>`.
+- L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
+  vecchia interfaccia. Passerà al database quando le domande saranno importate in
+  produzione.
+
+Passaggio agli indirizzi definitivi, con #15:
+
+1. togliere `src/app/(legacy)/` e spostare il contenuto di `src/app/(app)/app/` in
+   `src/app/(app)/`;
+2. svuotare `BASE_PATH` in `sections.ts` e correggere il link a `/app` in
+   `not-found.tsx`;
+3. in `next.config.ts` reindirizzare `/app` e `/app/...` agli stessi indirizzi senza
+   `/app`, e le vecchie pagine senza un equivalente: `practice`, `flashcards` e `cram`
+   a `study`, `results` a `progress`, `sync` a `profile`, `session` a Oggi;
+4. togliere `robots: { index: false }` da `layout.tsx`.
+
+All'indirizzo `/` andrà la pagina pubblica di
+[#39](https://github.com/matteovalerio/aws-prep/issues/39): la scelta della
+certificazione che oggi fa `/app` (`route.ts`) servirà lì, per chi è già entrato.
 
 ### Stili della nuova interfaccia
 

@@ -52,6 +52,7 @@ src/
         session/ results/   domande e risultato
         flashcards/ cram/ sync/
     (app)/                  interfaccia nuova, con Tailwind CSS
+      app/[cert]/           Oggi, Studia, Simulazione, Progressi, Profilo (sotto /app)
     global-not-found.tsx    pagina 404
   certifications/
     registry.ts             unico punto che elenca le certificazioni
@@ -62,6 +63,7 @@ src/
   app/api/sync/[cert]/      endpoint di sync
   app/api/auth/[...all]/    endpoint di Better Auth: link via email, uscita
   app/api/preferences/      preferenze dell'account
+  app/api/active-certification/  certificazione che apre /app
   app/api/study-sessions/   sessioni di studio: domande una alla volta, senza soluzione
   lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
   server/                   storage del sync (Upstash Redis, o memoria in sviluppo)

@@ -1,4 +1,9 @@
 {
+  "NotFound": {
+    "title": "This page does not exist",
+    "explanation": "The address may be wrong, or the certification may no longer be available.",
+    "openApp": "Open the app"
+  },
   "ThemeSelect": {
     "label": "Theme",
     "system": "Automatic (same as the device)",
@@ -8,6 +13,37 @@
   "LanguageSelect": {
     "label": "App language",
     "saveFailed": "Language not saved. Try again in a moment."
+  },
+  "SectionsLayout": {
+    "skipToContent": "Skip to content"
+  },
+  "SectionNav": {
+    "label": "Sections"
+  },
+  "Sections": {
+    "today": "Today",
+    "study": "Study",
+    "exam": "Mock exam",
+    "progress": "Progress",
+    "profile": "Profile"
+  },
+  "CertificationSelect": {
+    "label": "Certification"
+  },
+  "SectionPlaceholder": {
+    "title": "This section is being built",
+    "purpose": {
+      "today": "Here you will find what to do today, based on your exam date and your answers.",
+      "study": "Here you will find every way to practice: questions by topic, mistakes to review and flashcards.",
+      "exam": "Here you will take timed mock exams, as long as the real one or shorter.",
+      "progress": "Here you will see how prepared you are, topic by topic.",
+      "profile": "Here you will manage your account, exam date and certifications."
+    },
+    "useOld": "In the meantime, everything still works in the current version of the app.",
+    "openOld": "Open the current version"
+  },
+  "ProfilePage": {
+    "appearance": "Appearance"
   },
   "UiPage": {
     "title": "Interface elements",

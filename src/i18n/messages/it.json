@@ -1,4 +1,9 @@
 {
+  "NotFound": {
+    "title": "Questa pagina non esiste",
+    "explanation": "L'indirizzo potrebbe essere sbagliato, oppure la certificazione non è più disponibile.",
+    "openApp": "Apri l'app"
+  },
   "ThemeSelect": {
     "label": "Tema",
     "system": "Automatico (come il dispositivo)",
@@ -8,6 +13,37 @@
   "LanguageSelect": {
     "label": "Lingua dell'app",
     "saveFailed": "Lingua non salvata. Riprova tra poco."
+  },
+  "SectionsLayout": {
+    "skipToContent": "Vai al contenuto"
+  },
+  "SectionNav": {
+    "label": "Sezioni"
+  },
+  "Sections": {
+    "today": "Oggi",
+    "study": "Studia",
+    "exam": "Simulazione",
+    "progress": "Progressi",
+    "profile": "Profilo"
+  },
+  "CertificationSelect": {
+    "label": "Certificazione"
+  },
+  "SectionPlaceholder": {
+    "title": "Questa sezione è in costruzione",
+    "purpose": {
+      "today": "Qui troverai cosa fare oggi, in base alla data d'esame e alle tue risposte.",
+      "study": "Qui troverai tutti i modi per allenarti: domande per argomento, errori da ripassare e flashcard.",
+      "exam": "Qui farai simulazioni a tempo, lunghe come l'esame vero o più brevi.",
+      "progress": "Qui vedrai il tuo livello di preparazione, argomento per argomento.",
+      "profile": "Qui gestirai account, data d'esame e certificazioni."
+    },
+    "useOld": "Nel frattempo tutto funziona ancora nella versione attuale dell'app.",
+    "openOld": "Apri la versione attuale"
+  },
+  "ProfilePage": {
+    "appearance": "Aspetto"
   },
   "UiPage": {
     "title": "Elementi dell'interfaccia",
