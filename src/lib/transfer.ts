@@ -38,7 +38,7 @@ export class WrongCertificationError extends Error {
 /** Reads a transfer code. Unpacked version 1 payloads are still accepted. */
 export const unpackProgress = (data: unknown, certId: string): Progress => {
   if (!data || typeof data !== "object") throw new Error("shape");
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untrusted pasted JSON, validated field by field below
+  // biome-ignore lint/suspicious/noExplicitAny: untrusted pasted JSON, validated field by field below
   const d = data as any;
   if (typeof d.c === "string" && d.c !== certId) throw new WrongCertificationError(d.c);
   if (d.hist) return sanitizeProgress(d);

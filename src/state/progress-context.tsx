@@ -84,7 +84,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       : { ...incoming, gen: nextGen(p, incoming) })),
     reset: () => commit(p => ({ ...EMPTY_PROGRESS, gen: nextGen(p) })),
     sync,
-  }), [progress, loaded, now, deck, stats, sums, wrongIds, due, plan, commit, sync]);
+  }), [bank.cert.tasks, progress, loaded, now, deck, stats, sums, wrongIds, due, plan, commit, sync]);
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
