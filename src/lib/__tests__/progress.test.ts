@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_PROGRESS, canonical, recordSession, sanitizeProgress } from "@/lib/progress";
-import { withShuffledOptions } from "@/lib/session";
+import { outcomeOnQuit, withShuffledOptions } from "@/lib/session";
 import { BOX_DAYS, srsNext } from "@/lib/srs";
 import {
   WrongCertificationError,
@@ -9,7 +9,7 @@ import {
   unpackProgress,
 } from "@/lib/transfer";
 import { DAY_MS, sameAnswer } from "@/lib/utils";
-import type { Progress, Question } from "@/types";
+import type { Progress, Question, Run } from "@/types";
 
 const q = (id: string, a = [0]): Question => ({
   id,
@@ -44,6 +44,25 @@ describe("recordSession", () => {
       seen: 1,
       wrong: true,
     });
+  });
+});
+
+describe("outcomeOnQuit", () => {
+  const practice: Run = { set: [q("a"), q("b")], mode: "practice", secs: 0 };
+  const picked = { a: [0], b: [1] };
+
+  it("keeps only the checked answers of a practice session", () => {
+    const outcome = outcomeOnQuit(practice, { picked, checked: { a: true }, flags: {} });
+    expect(outcome?.set.map(x => x.id)).toEqual(["a"]);
+  });
+
+  it("records nothing when no practice answer was checked", () => {
+    expect(outcomeOnQuit(practice, { picked, checked: {}, flags: {} })).toBeNull();
+  });
+
+  it("records nothing when a mock exam is abandoned", () => {
+    const exam: Run = { ...practice, mode: "exam", secs: 60 };
+    expect(outcomeOnQuit(exam, { picked, checked: {}, flags: {} })).toBeNull();
   });
 });
 

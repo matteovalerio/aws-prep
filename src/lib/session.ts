@@ -1,4 +1,4 @@
-import type { Question, QuestionHistory } from "@/types";
+import type { Question, QuestionHistory, Run, SessionOutcome } from "@/types";
 import type { Bank } from "./bank";
 import { shuffle } from "./utils";
 
@@ -74,4 +74,21 @@ export function availableTasks(bank: Bank, domains: readonly string[]): string[]
     if (domains.includes(q.d) && t) s.add(t);
   });
   return [...s].sort();
+}
+
+interface SessionAnswers extends Omit<SessionOutcome, "set"> {
+  /** Practice questions whose answer was confirmed with "Check". */
+  checked: Record<string, boolean>;
+}
+
+/** What to record when the learner quits mid-session, or null for nothing.
+    Practice is self-paced, so quitting is a normal way to stop and keeps the
+    checked answers; a mock exam counts only once submitted. */
+export function outcomeOnQuit(
+  { set, mode }: Run,
+  { picked, checked, flags }: SessionAnswers,
+): SessionOutcome | null {
+  if (mode === "exam") return null;
+  const answered = set.filter(q => checked[q.id]);
+  return answered.length ? { set: answered, picked, flags } : null;
 }

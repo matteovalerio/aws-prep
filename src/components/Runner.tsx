@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Run, SessionOutcome } from "@/types";
+import { outcomeOnQuit } from "@/lib/session";
 import { fmtTime, optionLetter, sameAnswer } from "@/lib/utils";
 import { useBank } from "@/state/cert-context";
 import { RunBar } from "./RunBar";
@@ -101,21 +102,14 @@ export function Runner({
   const answeredCount = Object.keys(picked).filter(k => (picked[k] || []).length).length;
   const last = i + 1 === set.length;
 
-  /* Practice is untimed and self-paced, so quitting mid-session is a normal
-     way to stop, not an abandoned attempt: save whatever was already
-     answered. A mock exam keeps its current all-or-nothing behaviour. */
   const quit = () => {
-    if (timed || submitted.current) {
-      onQuit();
-      return;
-    }
-    const answered = set.filter(sq => (picked[sq.id] || []).length > 0);
-    if (!answered.length) {
+    const outcome = outcomeOnQuit(run, { picked, checked, flags });
+    if (submitted.current || !outcome) {
       onQuit();
       return;
     }
     submitted.current = true;
-    onFinish({ set: answered, picked, flags });
+    onFinish(outcome);
   };
 
   return (
