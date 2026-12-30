@@ -46,17 +46,24 @@ function databaseName(): string {
   return `${host}${pathname}`;
 }
 
-function describe({ questions, notInFile }: ImportReport): string {
+function describe({ questions, written, deleted, notInFile }: ImportReport): string {
   const { created, changed, unchanged } = questions;
   const lines = [
     `Questions: ${created.length} new, ${changed.length} changed, ${unchanged.length} unchanged`,
   ];
   if (changed.length > 0) lines.push(`Changed: ${changed.join(", ")}`);
-  for (const [list, ids] of Object.entries(notInFile)) {
-    if (ids.length > 0)
-      lines.push(`Not in the file, left as they are (${list}): ${ids.join(", ")}`);
-  }
-  return lines.join("\n");
+  return [
+    ...lines,
+    ...listIds("New or changed", { ...written }),
+    ...listIds("Deleted", deleted),
+    ...listIds("Not in the file, left as they are", notInFile),
+  ].join("\n");
+}
+
+function listIds(title: string, lists: Record<string, string[]>): string[] {
+  return Object.entries(lists)
+    .filter(([, ids]) => ids.length > 0)
+    .map(([list, ids]) => `${title} (${list}): ${ids.join(", ")}`);
 }
 
 function describeError(error: Error): string {

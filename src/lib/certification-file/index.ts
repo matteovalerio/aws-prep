@@ -1,5 +1,4 @@
-import type { z } from "zod";
-import { type CertificationFile, certificationFile } from "./schema";
+import { type CertificationFile, certificationFile, explain } from "./schema";
 
 export type { CertificationFile, CertificationFileInput } from "./schema";
 
@@ -17,13 +16,6 @@ export function parseCertificationFile(input: unknown): ParsedCertificationFile 
     ),
   };
 }
-
-/** Clearer words for two of Zod's own messages. */
-const explain: z.core.$ZodErrorMap = issue => {
-  if (issue.code === "invalid_type" && issue.input === undefined) return "is missing";
-  if (issue.code === "invalid_key") return 'must be under a language tag such as "en" or "pt-BR"';
-  return undefined;
-};
 
 /** Names list items by id, since "questions[s01]" is easier to find than "questions[0]". */
 function describePath(input: unknown, path: PropertyKey[]): string {

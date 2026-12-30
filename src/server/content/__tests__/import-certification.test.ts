@@ -7,6 +7,7 @@ import { demoFile } from "@/lib/certification-file/__tests__/demo-file";
 import { toCertificationFile } from "@/lib/certification-file/from-package";
 import {
   certification,
+  concept,
   domain,
   flashcardTranslation,
   question,
@@ -192,6 +193,55 @@ describe("a question already published", () => {
   });
 });
 
+describe("a draft whose translation a person has edited", () => {
+  const draft = withQ1({ status: "draft" });
+  const byPerson = { explanation: "Rivista", updatedBy: "admin-1" };
+
+  beforeEach(async () => {
+    await importFile(draft);
+    await db.update(questionVersionTranslation).set(byPerson);
+  });
+
+  it.each([
+    ["the same file", draft],
+    ["a new text", withQ1({ status: "draft", prompt: "New text" })],
+    ["a new text without that language", withQ1({ prompt: "New text", translations: {} })],
+  ])("is not overwritten by %s", async (_, file) => {
+    expect(await problemsOf(importFile(file))).toHaveLength(1);
+    expect(await db.select().from(questionVersionTranslation)).toMatchObject([byPerson]);
+  });
+
+  it("does not block a file that agrees with it", async () => {
+    const agreeing = {
+      it: { explanation: byPerson.explanation, takeaway: "Il routing è al livello 3." },
+    };
+    const { questions } = await importFile(withQ1({ status: "draft", translations: agreeing }));
+
+    expect(questions.changed).toEqual([]);
+  });
+});
+
+it("reports what changes besides questions", async () => {
+  await importFile(demoFile);
+  const { written, deleted, questions } = await importFile({
+    ...demoFile,
+    passMark: 60,
+    tasks: [{ code: "N-S", domain: "net", label: "Switching" }],
+    flashcards: [{ ...demoFile.flashcards[0], back: "443/tcp" }],
+    questions: [{ ...q1, task: "N-S" }, q2],
+  });
+
+  expect(written).toEqual({
+    certification: ["demo-01"],
+    domains: [],
+    tasks: ["N-S"],
+    concepts: [],
+    flashcards: ["c0"],
+  });
+  expect(deleted).toEqual({ domains: [], tasks: ["N-R"] });
+  expect(questions.changed).toEqual(["q1"]);
+});
+
 describe("what the file no longer mentions", () => {
   it("is reported and left as it is", async () => {
     const italian = { category: "Porte", front: "HTTPS", back: "443" };
@@ -210,6 +260,21 @@ describe("what the file no longer mentions", () => {
     expect(notInFile).toEqual({ questions: ["q3"], flashcards: ["c0"], concepts: ["ports"] });
     expect(await versionsOf("q3")).toMatchObject([{ status: "published" }]);
     expect(await db.select().from(flashcardTranslation)).toMatchObject([italian]);
+  });
+
+  it("comes after what the file lists", async () => {
+    await importFile(demoFile);
+    await importFile({
+      ...demoFile,
+      concepts: demoFile.concepts.slice(1),
+      questions: [{ ...q1, concepts: [] }, q2],
+    });
+
+    const saved = await db.select().from(concept).orderBy(asc(concept.position));
+    expect(saved).toMatchObject([
+      { id: "ports", position: 0 },
+      { id: "layers", position: 1 },
+    ]);
   });
 
   it("is deleted if it is a domain or a task", async () => {

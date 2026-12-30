@@ -4,11 +4,19 @@ import type { CertificationFile } from "@/lib/certification-file";
 import { concept, flashcard, question } from "../db/schema";
 import type { Database } from "../db/types";
 import { planQuestions, readVersions, writeQuestions } from "./import-questions";
-import { deleteStaleStructure, writeCertification, writeStructure } from "./import-structure";
+import {
+  deleteStaleStructure,
+  type StructureChanges,
+  writeCertification,
+  writeStructure,
+} from "./import-structure";
 
 export interface ImportReport {
   /** Ids of questions. `changed` counts any difference, not only the text. */
   questions: { created: string[]; changed: string[]; unchanged: string[] };
+  /** Ids of everything else that was created or changed. */
+  written: StructureChanges;
+  deleted: { domains: string[]; tasks: string[] };
   /** Ids in the database that the file does not mention. The import leaves them as they are. */
   notInFile: { questions: string[]; flashcards: string[]; concepts: string[] };
 }
@@ -28,7 +36,7 @@ export async function importCertification(
 ): Promise<ImportReport> {
   return db.transaction(async tx => {
     // First, because it locks the row: a second import of the same certification waits here.
-    await writeCertification(tx, file);
+    const certification = await writeCertification(tx, file);
 
     const stored = await readStoredIds(tx, file.id);
     const { planned, problems } = planQuestions(file.questions, await readVersions(tx, file.id));
@@ -37,9 +45,9 @@ export async function importCertification(
     problems.push(...brokenByStructure(file, leftOut));
     if (problems.length > 0) throw new ImportRejectedError(problems);
 
-    await writeStructure(tx, file);
+    const structure = await writeStructure(tx, file);
     const written = await writeQuestions(tx, file.id, planned);
-    await deleteStaleStructure(tx, file);
+    const deleted = await deleteStaleStructure(tx, file);
 
     const alreadyThere = new Set(stored.questions.map(q => q.id));
     const ids = [...inFile];
@@ -49,6 +57,8 @@ export async function importCertification(
         changed: ids.filter(id => alreadyThere.has(id) && written.has(id)),
         unchanged: ids.filter(id => !written.has(id)),
       },
+      written: { certification, ...structure },
+      deleted,
       notInFile: {
         questions: leftOut.map(q => q.id),
         flashcards: missingFrom(file.flashcards, stored.flashcards),

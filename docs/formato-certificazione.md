@@ -142,6 +142,8 @@ Prima controlla tutto il file. Se trova problemi li elenca e non scrive nulla; i
 controlli sui collegamenti tra elementi partono quando i singoli campi sono a
 posto. Poi scrive tutto insieme: se qualcosa fallisce, il database resta com'era.
 
+Alla fine elenca ciò che ha creato, modificato o eliminato.
+
 Rilanciarlo con lo stesso file non cambia nulla. Con un file modificato:
 
 | Modifica nel file | Effetto |
@@ -151,7 +153,8 @@ Rilanciarlo con lo stesso file non cambia nulla. Con un file modificato:
 | Settore, tema, livello, concetti, spiegazione o regola tradotte | Aggiornati senza creare una versione |
 | Domanda con `status: "draft"` | Bozza accanto alla versione pubblicata, che resta visibile |
 | Domanda con `status: "retired"` | La versione pubblicata viene ritirata. Le altre modifiche al testo vengono ignorate |
-| Domanda, flashcard, concetto o traduzione assente | Resta com'è. Domande, flashcard e concetti assenti vengono elencati |
+| Domanda, flashcard, concetto o traduzione assente | Resta com'è. Domande, flashcard e concetti assenti vengono elencati; flashcard e concetti finiscono in fondo all'ordine |
+| `prompt` e `content` tolti da una traduzione che resta nel file | Nuova versione, senza quei testi tradotti |
 | Settore o tema assente | Eliminato. Se serve a una domanda che non è nel file, l'import viene rifiutato |
 
 Per togliere una domanda agli studenti si usa quindi `retired`: cancellarla dal
@@ -161,5 +164,5 @@ Una nuova versione contiene solo le traduzioni presenti nel file, perché quelle
 della versione precedente possono non corrispondere più al testo.
 
 I valori del file sostituiscono quelli del database, comprese le modifiche fatte
-nell'area admin. Fa eccezione una bozza modificata da una persona: se l'import
-dovesse sovrascriverla, viene rifiutato.
+nell'area admin. Fa eccezione una bozza modificata da una persona, anche solo in una
+traduzione: se l'import dovesse sovrascriverla, viene rifiutato.

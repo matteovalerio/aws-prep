@@ -17,17 +17,34 @@ import {
 import type { Database } from "../db/types";
 import { upsert } from "../db/upsert";
 
-/** Everything except questions. Domains and tasks no longer in the file stay until
-    `deleteStaleStructure`, because the questions may still point to them. */
-export async function writeStructure(db: Database, file: CertificationFile): Promise<void> {
-  await writeDomains(db, file);
-  await writeTasks(db, file);
-  await writeConcepts(db, file);
-  await writeFlashcards(db, file);
+/** Ids of what the import wrote, apart from questions. */
+export interface StructureChanges {
+  /** The certification's own fields. */
+  certification: string[];
+  domains: string[];
+  tasks: string[];
+  concepts: string[];
+  flashcards: string[];
 }
 
-export async function writeCertification(db: Database, file: CertificationFile): Promise<void> {
-  await upsert(db, certification, [
+/** Everything except questions. Domains and tasks no longer in the file stay until
+    `deleteStaleStructure`, because the questions may still point to them. */
+export async function writeStructure(
+  db: Database,
+  file: CertificationFile,
+): Promise<Omit<StructureChanges, "certification">> {
+  return {
+    domains: await writeDomains(db, file),
+    tasks: await writeTasks(db, file),
+    concepts: await writeConcepts(db, file),
+    flashcards: await writeFlashcards(db, file),
+  };
+}
+
+const uniqueIds = (...ids: string[]): string[] => [...new Set(ids)];
+
+export async function writeCertification(db: Database, file: CertificationFile): Promise<string[]> {
+  const rows = await upsert(db, certification, [
     {
       id: file.id,
       code: file.code,
@@ -42,7 +59,7 @@ export async function writeCertification(db: Database, file: CertificationFile):
       facts: file.exam.facts,
     },
   ]);
-  await upsert(
+  const translations = await upsert(
     db,
     certificationTranslation,
     Object.entries(file.translations).map(([locale, texts]) => ({
@@ -51,15 +68,16 @@ export async function writeCertification(db: Database, file: CertificationFile):
       ...texts,
     })),
   );
+  return uniqueIds(...rows.map(r => r.id), ...translations.map(t => t.certificationId));
 }
 
 async function writeDomains(db: Database, { id: certificationId, domains }: CertificationFile) {
-  await upsert(
+  const rows = await upsert(
     db,
     domain,
     domains.map(({ translations: _, ...d }, position) => ({ certificationId, position, ...d })),
   );
-  await upsert(
+  const translations = await upsert(
     db,
     domainTranslation,
     domains.flatMap(d =>
@@ -71,11 +89,12 @@ async function writeDomains(db: Database, { id: certificationId, domains }: Cert
       })),
     ),
   );
+  return uniqueIds(...rows.map(r => r.key), ...translations.map(t => t.domainKey));
 }
 
 async function writeTasks(db: Database, { id: certificationId, tasks }: CertificationFile) {
   await detachMovedTasks(db, certificationId, tasks);
-  await upsert(
+  const rows = await upsert(
     db,
     task,
     tasks.map((t, position) => ({
@@ -86,7 +105,7 @@ async function writeTasks(db: Database, { id: certificationId, tasks }: Certific
       label: t.label,
     })),
   );
-  await upsert(
+  const translations = await upsert(
     db,
     taskTranslation,
     tasks.flatMap(t =>
@@ -98,6 +117,7 @@ async function writeTasks(db: Database, { id: certificationId, tasks }: Certific
       })),
     ),
   );
+  return uniqueIds(...rows.map(r => r.code), ...translations.map(t => t.taskCode));
 }
 
 /** A task cannot change domain while questions point to it. They get it back when the
@@ -120,12 +140,25 @@ async function detachMovedTasks(
 }
 
 async function writeConcepts(db: Database, { id: certificationId, concepts }: CertificationFile) {
-  await upsert(
+  // What the file leaves out goes last, or it would share a position with something else.
+  await db
+    .update(concept)
+    .set({ position: concepts.length })
+    .where(
+      and(
+        eq(concept.certificationId, certificationId),
+        notInArray(
+          concept.id,
+          concepts.map(c => c.id),
+        ),
+      ),
+    );
+  const rows = await upsert(
     db,
     concept,
     concepts.map(({ translations: _, ...c }, position) => ({ certificationId, position, ...c })),
   );
-  await upsert(
+  const translations = await upsert(
     db,
     conceptTranslation,
     concepts.flatMap(c =>
@@ -137,18 +170,32 @@ async function writeConcepts(db: Database, { id: certificationId, concepts }: Ce
       })),
     ),
   );
+  return uniqueIds(...rows.map(r => r.id), ...translations.map(t => t.conceptId));
 }
 
 async function writeFlashcards(
   db: Database,
   { id: certificationId, flashcards }: CertificationFile,
 ) {
-  await upsert(
+  // What the file leaves out goes last, or it would share a position with something else.
+  await db
+    .update(flashcard)
+    .set({ position: flashcards.length })
+    .where(
+      and(
+        eq(flashcard.certificationId, certificationId),
+        notInArray(
+          flashcard.id,
+          flashcards.map(c => c.id),
+        ),
+      ),
+    );
+  const rows = await upsert(
     db,
     flashcard,
     flashcards.map(({ translations: _, ...c }, position) => ({ certificationId, position, ...c })),
   );
-  await upsert(
+  const translations = await upsert(
     db,
     flashcardTranslation,
     flashcards.flatMap(c =>
@@ -160,25 +207,24 @@ async function writeFlashcards(
       })),
     ),
   );
+  return uniqueIds(...rows.map(r => r.id), ...translations.map(t => t.flashcardId));
 }
 
-export async function deleteStaleStructure(db: Database, file: CertificationFile): Promise<void> {
-  await db.delete(task).where(
-    and(
-      eq(task.certificationId, file.id),
-      notInArray(
-        task.code,
-        file.tasks.map(t => t.code),
-      ),
-    ),
-  );
-  await db.delete(domain).where(
-    and(
-      eq(domain.certificationId, file.id),
-      notInArray(
-        domain.key,
-        file.domains.map(d => d.key),
-      ),
-    ),
-  );
+/** Returns the ids it deleted. */
+export async function deleteStaleStructure(
+  db: Database,
+  file: CertificationFile,
+): Promise<{ domains: string[]; tasks: string[] }> {
+  const taskCodes = file.tasks.map(t => t.code);
+  const domainKeys = file.domains.map(d => d.key);
+
+  const tasks = await db
+    .delete(task)
+    .where(and(eq(task.certificationId, file.id), notInArray(task.code, taskCodes)))
+    .returning({ code: task.code });
+  const domains = await db
+    .delete(domain)
+    .where(and(eq(domain.certificationId, file.id), notInArray(domain.key, domainKeys)))
+    .returning({ key: domain.key });
+  return { domains: domains.map(d => d.key), tasks: tasks.map(t => t.code) };
 }

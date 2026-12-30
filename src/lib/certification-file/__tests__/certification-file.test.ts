@@ -93,6 +93,7 @@ describe("questions", () => {
     ["unknown task", { task: "N-X" }, 'unknown task "N-X"'],
     ["task of another domain", { domain: "sec" }, 'task "N-R" is not in domain "sec"'],
     ["unknown concept", { concepts: ["dns"] }, 'unknown concept "dns"'],
+    ["no options", { content: {} }, "content.options: is missing"],
     ["unknown type", { type: "essay" }, "must be one of: single-choice, multiple-choice"],
     ["type named like an object method", { type: "toString" }, "must be one of"],
     [

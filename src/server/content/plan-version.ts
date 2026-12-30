@@ -7,6 +7,10 @@ export interface StoredTranslation {
   locale: string;
   prompt: string | null;
   content: unknown;
+  explanation: string;
+  takeaway: string;
+  /** User id, or null when the translation came from an import. */
+  updatedBy: string | null;
 }
 
 export interface StoredVersion {
@@ -35,7 +39,7 @@ export interface VersionPlan {
   retires: number | null;
 }
 
-/** Returns null if writing would overwrite a draft that a person has edited. */
+/** Returns null if the import would overwrite a draft that a person has edited. */
 export function planVersion(question: FileQuestion, stored: StoredVersion[]): VersionPlan | null {
   const published = stored.find(v => v.status === "published");
   const draft = stored.find(v => v.status === "draft");
@@ -46,8 +50,12 @@ export function planVersion(question: FileQuestion, stored: StoredVersion[]): Ve
   }
 
   const current = question.status === "published" ? published : draft;
-  if (current && hasSameText(question, current)) return { ...keep, target: current.version };
-  if (draft && draft.updatedBy !== null) return null;
+  if (current && hasSameText(question, current)) {
+    const overwritesPerson =
+      current === draft && isEditedByPerson(draft) && changesTranslations(question, draft);
+    return overwritesPerson ? null : { ...keep, target: current.version };
+  }
+  if (draft && isEditedByPerson(draft)) return null;
 
   const lastVersion = Math.max(0, ...stored.map(v => v.version));
   return {
@@ -56,6 +64,24 @@ export function planVersion(question: FileQuestion, stored: StoredVersion[]): Ve
     replacesDraft: draft !== undefined,
     retires: question.status === "published" ? (published?.version ?? null) : null,
   };
+}
+
+const isEditedByPerson = (stored: StoredVersion): boolean =>
+  [stored, ...stored.translations].some(row => row.updatedBy !== null);
+
+function changesTranslations(question: FileQuestion, stored: StoredVersion): boolean {
+  return stored.translations.some(({ locale, prompt, content, explanation, takeaway }) => {
+    const translation = question.translations[locale];
+    if (!translation) return false;
+    return (
+      !isDeepStrictEqual(
+        [translation.prompt ?? null, translation.content ?? null],
+        [prompt, content],
+      ) ||
+      translation.explanation !== explanation ||
+      translation.takeaway !== takeaway
+    );
+  });
 }
 
 /** Includes prompts and options already translated: learners answered on those too. */

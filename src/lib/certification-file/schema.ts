@@ -3,6 +3,13 @@ import { z } from "zod";
 import { type QuestionType, questionTypes } from "@/lib/question-types";
 import { domainProblems } from "@/lib/validate";
 
+/** Clearer words for two of Zod's own messages. */
+export const explain: z.core.$ZodErrorMap = issue => {
+  if (issue.code === "invalid_type" && issue.input === undefined) return "is missing";
+  if (issue.code === "invalid_key") return 'must be under a language tag such as "en" or "pt-BR"';
+  return undefined;
+};
+
 const text = z.string().regex(/\S/, "must not be empty");
 const positiveInt = z.int32().positive();
 
@@ -91,7 +98,8 @@ const question = z
       report(["type"], `must be one of: ${Object.keys(questionTypes).join(", ")}`);
       return;
     }
-    for (const issue of type.safeParse(q).error?.issues ?? []) report(issue.path, issue.message);
+    for (const issue of type.safeParse(q, { error: explain }).error?.issues ?? [])
+      report(issue.path, issue.message);
     for (const [language, { content }] of Object.entries(q.translations)) {
       if (content) reportTranslatedContent({ ...q, type, language, translated: content }, report);
     }
@@ -114,7 +122,7 @@ function reportTranslatedContent(question: TranslatedContent, report: Report): v
     report([...at, "content"], "may differ from the original only in texts");
     return;
   }
-  const { error } = type.safeParse({ content: translated, solution });
+  const { error } = type.safeParse({ content: translated, solution }, { error: explain });
   for (const issue of error?.issues ?? []) report([...at, ...issue.path], issue.message);
 }
 
