@@ -118,7 +118,7 @@ it("saves SAA-C03 questions that match their question type", async () => {
   await saveCertification(db, saaC03);
   const versions = await db.select().from(questionVersion);
 
-  const invalid = versions.filter(v => !questionTypes[v.type]?.safeParse(v).success);
+  const invalid = versions.filter(v => !questionTypes[v.type]?.schema.safeParse(v).success);
   expect(invalid).toEqual([]);
 });
 
