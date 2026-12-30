@@ -214,7 +214,7 @@ che lo studente deve sapere prima di rispondere, come il numero di opzioni da
 scegliere, sta nel contenuto.
 
 Il resto del codice passa dall'elenco dei tipi e non controlla mai un tipo
-specifico. Aggiungerne uno richiede un file, una riga nell'elenco e il
+specifico. Aggiungerne uno richiede un file, una riga nell'elenco e
 due componenti, senza modificare le tabelle: quello con cui si risponde, da elencare in
 `src/app/(app)/question/AnswerField.tsx`, e quello che mostra la correzione, in
 `AnswerReview.tsx`.

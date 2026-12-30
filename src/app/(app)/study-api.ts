@@ -22,6 +22,10 @@ export class StudyApiError extends Error {
 export const isConflict = (error: unknown): boolean =>
   error instanceof StudyApiError && error.status === 409;
 
+/** The access expired while the page was open. */
+export const isSignedOut = (error: unknown): boolean =>
+  error instanceof StudyApiError && error.status === 401;
+
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   const response = await fetch(URL + path, {
     method,

@@ -153,6 +153,7 @@
     "positionAndTask": "Question {position} · Task {task}",
     "loading": "Loading the correction…",
     "failed": "The correction does not open. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
     "retry": "Try again",
     "why": "Why",
     "rule": "Rule to remember"

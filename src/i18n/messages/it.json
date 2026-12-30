@@ -153,6 +153,7 @@
     "positionAndTask": "Domanda {position} · Tema {task}",
     "loading": "Carico la correzione…",
     "failed": "La correzione non si apre. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
     "retry": "Riprova",
     "why": "Perché",
     "rule": "Regola da ricordare"

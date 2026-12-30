@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { SessionResult } from "@/lib/study/results";
 import { type Verdict, verdictOf } from "@/lib/study/review";
 import type { SessionQuestion } from "@/lib/study/session";
 import { Button } from "@/ui/Button";
 import { Tag } from "@/ui/Tag";
 import { AnswerReview } from "../question/AnswerReview";
-import { readQuestion } from "../study-api";
+import { isSignedOut, readQuestion } from "../study-api";
 
 const TONES = {
   right: "success",
@@ -27,23 +27,39 @@ export function ReviewedQuestion({
 }) {
   const t = useTranslations("ReviewedQuestion");
   const [details, setDetails] = useState<SessionQuestion | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [request, setRequest] = useState<"idle" | "loading" | "failed" | "signedOut">("idle");
+  const summary = useRef<HTMLElement>(null);
   const { position, prompt, task, flagged } = question;
   const verdict = verdictOf(question);
 
   const load = () => {
-    setFailed(false);
-    readQuestion(sessionId, position).then(setDetails, () => setFailed(true));
+    setRequest("loading");
+    readQuestion(sessionId, position).then(
+      question => {
+        setDetails(question);
+        setRequest("idle");
+      },
+      error => setRequest(isSignedOut(error) ? "signedOut" : "failed"),
+    );
+  };
+
+  const retry = () => {
+    // The button is about to go: without this the keyboard focus would be lost.
+    summary.current?.focus();
+    load();
   };
 
   return (
     <details
       className="group"
       onToggle={event => {
-        if (event.currentTarget.open && !details) load();
+        if (event.currentTarget.open && !details && request !== "loading") load();
       }}
     >
-      <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 py-2">
+      <summary
+        ref={summary}
+        className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 py-2"
+      >
         <span
           aria-hidden="true"
           className="text-heading leading-none text-ink-muted group-open:rotate-90"
@@ -64,11 +80,11 @@ export function ReviewedQuestion({
       </summary>
       <div className="flex flex-col gap-3 pt-2 pb-4">
         {details && <Correction question={details} locale={locale} />}
-        {!details && !failed && <p role="status">{t("loading")}</p>}
-        {failed && (
+        {request === "loading" && <p role="status">{t("loading")}</p>}
+        {(request === "failed" || request === "signedOut") && (
           <div role="alert" className="flex flex-wrap items-center gap-3">
-            <p>{t("failed")}</p>
-            <Button variant="secondary" onClick={load}>
+            <p>{t(request)}</p>
+            <Button variant="secondary" onClick={retry}>
               {t("retry")}
             </Button>
           </div>
