@@ -90,7 +90,8 @@
     },
     "practice": {
       "title": "Hai un allenamento aperto",
-      "text": "Per iniziare una simulazione devi prima concluderlo. Le risposte già date restano salvate.",
+      "text": "Hai risposto a {answered} domande su {total}. Per iniziarne un altro, o una simulazione, devi prima concluderlo: le risposte già date restano salvate.",
+      "resume": "Riprendi l'allenamento",
       "end": "Concludi l'allenamento",
       "failed": "L'allenamento è ancora aperto. Controlla la connessione e riprova."
     }
@@ -152,8 +153,7 @@
     "failed": "La correzione non si apre. Controlla la connessione.",
     "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
     "retry": "Riprova",
-    "why": "Perché",
-    "rule": "Regola da ricordare"
+    "practice": "Allenati su {concept} · {count, plural, one {# domanda} other {# domande}}"
   },
   "ChoiceReview": {
     "yours": "La tua risposta",
@@ -419,7 +419,7 @@
   },
   "TaskList": {
     "title": "{count, plural, one {Il tema ufficiale} other {I # temi ufficiali}}",
-    "explanation": "Accanto a ogni tema: domande viste sul totale. Un tema è coperto (✓) quando hai visto il {seen, number, percent} delle sue domande con almeno il {correct, number, percent} di risposte giuste.",
+    "explanation": "Accanto a ogni tema: domande viste sul totale. Un tema è coperto (✓) quando hai visto il {seen, number, percent} delle sue domande con almeno il {correct, number, percent} di risposte giuste. Tocca un tema per allenarti sulle domande che ti mancano.",
     "covered": "Coperto:",
     "seen": "{seen}/{questions} · {share, number, percent}",
     "showAll": "Mostra tutti i {count} temi",
@@ -451,5 +451,106 @@
     "questions": "{count, plural, one {# domanda} other {# domande}}",
     "showMore": "Mostra altre sessioni",
     "oldApp": "Le sessioni fatte nella versione attuale dell'app per ora restano lì."
+  },
+  "Correction": {
+    "why": "Perché",
+    "rule": "Regola da ricordare"
+  },
+  "ChoiceProposal": {
+    "one": "Secondo te quale opzione è corretta?",
+    "many": "Secondo te quali {pick} opzioni sono corrette?",
+    "unknown": "Non lo so"
+  },
+  "ReportProblem": {
+    "open": "Segnala un problema"
+  },
+  "ReportDialog": {
+    "title": "Segnala un problema",
+    "position": "Domanda {position} · la leggerà un revisore",
+    "positionAndTask": "Domanda {position} · Tema {task} · la leggerà un revisore",
+    "reason": "Qual è il problema?",
+    "reasons": {
+      "ambiguous_question": "La domanda è ambigua o si presta a più risposte",
+      "wrong_solution": "La risposta indicata come corretta è sbagliata",
+      "wrong_explanation": "La spiegazione è inesatta o incompleta",
+      "outdated": "L'informazione è superata: nel frattempo è cambiata",
+      "typo_or_translation": "Errore di battitura o traduzione"
+    },
+    "details": "Dettagli",
+    "detailsHint": "(facoltativo, utile con un link alla documentazione)",
+    "notify": "Avvisami quando la segnalazione è stata valutata",
+    "cancel": "Annulla",
+    "send": "Invia segnalazione",
+    "sending": "Invio…",
+    "noEffect": "Il tuo risultato non cambia.",
+    "problems": {
+      "failed": "La segnalazione non è partita. Controlla la connessione e riprova.",
+      "alreadyReported": "Hai già segnalato questo problema: la tua segnalazione è in attesa di essere valutata.",
+      "tooMany": "Hai inviato molte segnalazioni in poco tempo. Riprova tra un'ora.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    },
+    "sent": {
+      "title": "Segnalazione inviata",
+      "text": "Grazie: un revisore leggerà la tua segnalazione.",
+      "notify": "Grazie: un revisore leggerà la tua segnalazione e riceverai un avviso quando sarà valutata."
+    },
+    "close": "Chiudi"
+  },
+  "StartPractice": {
+    "title": "L'allenamento non è partito",
+    "openTitle": "Hai già una sessione aperta",
+    "openExam": "C'è una simulazione in corso. Per iniziare un allenamento devi prima consegnarla o uscirne.",
+    "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziane un altro.",
+    "failed": "Controlla la connessione e riprova.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "noQuestions": "Queste domande non sono più disponibili.",
+    "resume": "Riprendi",
+    "close": "Chiudi"
+  },
+  "PracticeMistakes": {
+    "start": "{count, plural, one {Allenati su quella sbagliata} other {Allenati sulle # sbagliate}}",
+    "starting": "Preparo le domande…"
+  },
+  "PracticeRunPage": {
+    "title": "Allenamento in corso"
+  },
+  "PracticeRun": {
+    "loading": "Apro l'allenamento…",
+    "failed": "L'allenamento non si apre. Controlla la connessione: le risposte già salvate restano.",
+    "retry": "Riprova"
+  },
+  "PracticeHeader": {
+    "quit": "Salva ed esci",
+    "position": "Domanda {position} di {total} · Allenamento",
+    "progress": "Avanzamento",
+    "right": "{right, plural, one {# giusta} other {# giuste}} su {total}"
+  },
+  "PracticeQuestion": {
+    "label": "Domanda {position} di {total}",
+    "loading": "Carico la domanda…",
+    "task": "Tema {task} · {label}",
+    "level": "Difficoltà: {level, select, easy {facile} medium {media} other {difficile}}",
+    "verdicts": {
+      "right": "Risposta giusta",
+      "wrong": "Risposta sbagliata",
+      "blank": "Senza risposta",
+      "pending": "Risposta in valutazione"
+    },
+    "confirm": "Conferma",
+    "retry": "Riprova",
+    "saving": "Salvo la risposta…",
+    "next": "Domanda successiva",
+    "finish": "Vedi il risultato",
+    "flag": "Segna come dubbia",
+    "flagged": "Dubbia: togli il segno",
+    "keys": "Da tastiera: numeri per rispondere, F per segnare come dubbia, Invio per confermare e andare avanti.",
+    "flashcards": "Troverai questa domanda anche nelle flashcard, quando concludi l'allenamento.",
+    "problems": {
+      "load": "La domanda non si apre. Controlla la connessione.",
+      "answer": "La risposta non è ancora salvata. Resta in questa pagina: non chiuderla e riprova.",
+      "flag": "Il segno non è stato salvato. Controlla la connessione e riprova.",
+      "end": "L'allenamento è ancora aperto. Controlla la connessione e riprova.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    }
   }
 }

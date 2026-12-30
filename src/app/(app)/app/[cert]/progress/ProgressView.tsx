@@ -84,7 +84,7 @@ function LoadedProgress({
       />
       {taskProgress.length > 0 && (
         <>
-          <TaskList tasks={taskProgress} />
+          <TaskList certificationId={certificationId} tasks={taskProgress} />
           <TaskChart tasks={taskProgress} domains={info.domains} />
         </>
       )}

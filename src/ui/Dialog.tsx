@@ -2,6 +2,9 @@
 
 import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
 
+/** Whether the page is covered, so its keyboard shortcuts must not work. */
+export const isBehindDialog = (): boolean => document.querySelector("dialog[open]") !== null;
+
 /** A question that covers the page. It is open as long as it is rendered. Esc closes it. */
 export function Dialog({
   title,
@@ -30,7 +33,7 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="mx-auto mt-24 w-[calc(100%-2rem)] max-w-form rounded-card bg-surface p-7 text-ink shadow-dialog backdrop:bg-scrim"
+      className="mx-auto mt-4 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] sm:mt-16 sm:max-h-[calc(100dvh-6rem)] max-w-form rounded-card bg-surface p-5 sm:p-7 text-ink shadow-dialog backdrop:bg-scrim"
     >
       <div className="flex flex-col gap-4">
         <h2 id={titleId} className="text-title-sm">

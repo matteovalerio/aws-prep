@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { findSession } from "../../../../find-session";
 import { SessionResultPage } from "../../../../result/SessionResultPage";
-import { sectionPath } from "../../../sections";
+import { practiceRunPath, sectionPath } from "../../../sections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SessionResultPage");
@@ -17,6 +17,7 @@ export default async function PracticeResultPage({
 }) {
   const { cert, id } = await params;
   const { user, session } = await findSession({ cert, id }, "study");
-  if (session.status !== "completed") redirect(sectionPath(cert, "study"));
+  if (session.status === "open") redirect(practiceRunPath(cert, id));
+  if (session.status === "abandoned") redirect(sectionPath(cert, "study"));
   return <SessionResultPage certificationId={cert} userId={user.id} sessionId={id} />;
 }

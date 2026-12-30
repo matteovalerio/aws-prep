@@ -1,3 +1,5 @@
+import type { SessionState } from "@/lib/study/session";
+
 /** The segment each section has after the certification: "" is the certification's own address. */
 export const SECTION_SEGMENTS = {
   today: "",
@@ -36,6 +38,18 @@ export const rulesPath = (certificationId: string): string =>
 /** A mock exam in progress. */
 export const examRunPath = (certificationId: string, sessionId: string): string =>
   `${examPath(certificationId, sessionId)}/run`;
+
+/** A practice session in progress. */
+export const practiceRunPath = (certificationId: string, sessionId: string): string =>
+  `${practicePath(certificationId, sessionId)}/run`;
+
+/** Where an open session goes on. */
+export const runPath = ({
+  id,
+  certificationId,
+  kind,
+}: Pick<SessionState, "id" | "certificationId" | "kind">): string =>
+  kind === "exam" ? examRunPath(certificationId, id) : practiceRunPath(certificationId, id);
 
 /** The section that contains a page, from the segment after the certification in its address. */
 export function findSection(segment = ""): Section | undefined {

@@ -167,7 +167,7 @@ describe("questions", () => {
     });
     await update(ada, id, 3, { answer: null });
     const { questions }: SessionState = await (await get(ada, id)).json();
-    expect(questions[2]).toEqual({ answered: false, flagged: true });
+    expect(questions[2]).toEqual({ answered: false, flagged: true, right: null });
   });
 
   it.each([
@@ -231,6 +231,47 @@ describe("leaving and coming back", () => {
     await answer(ada, id, 1, RIGHT);
     await finish(ada, id, "submit");
     expect((await started(ada, { kind: "mistakes" })).questions).toHaveLength(9);
+  });
+
+  it("trains on the mistakes of one session, even if mastered since", async () => {
+    const first = await started(ada, { ...practice, domains: ["sec"] });
+    for (const position of [1, 2, 3]) await answer(ada, first.id, position, WRONG);
+    await finish(ada, first.id, "submit");
+    for (let time = 0; time < 2; time += 1) {
+      const { id } = await started(ada, { kind: "mistakes" });
+      for (const position of [1, 2, 3]) await answer(ada, id, position, RIGHT);
+      await finish(ada, id, "submit");
+    }
+
+    const again = { kind: "mistakes", session: first.id };
+    const { id, questions } = await started(ada, again);
+    expect(questions).toHaveLength(3);
+    await finish(ada, id, "quit");
+    const bob = await signIn(app, "bob@example.com");
+    expect((await start(bob, again)).status).toBe(400);
+  });
+
+  it("tells how each question went as soon as the learner may know it", async () => {
+    const rights = async (response: Promise<Response>) => {
+      const { questions }: SessionState = await (await response).json();
+      return questions.map(q => q.right);
+    };
+    const training = await started(ada, practice);
+    await answer(ada, training.id, 1, RIGHT);
+    await answer(ada, training.id, 2, WRONG);
+    expect(await rights(get(ada, training.id))).toEqual([true, false, null]);
+    await finish(ada, training.id, "submit");
+
+    const mock = await started(ada, { ...exam, length: 5 });
+    await answer(ada, mock.id, 1, RIGHT);
+    expect(await rights(get(ada, mock.id))).toEqual([null, null, null, null, null]);
+    expect(await rights(finish(ada, mock.id, "submit"))).toEqual([
+      true,
+      false,
+      false,
+      false,
+      false,
+    ]);
   });
 
   it("does not accept answers once the session has ended", async () => {

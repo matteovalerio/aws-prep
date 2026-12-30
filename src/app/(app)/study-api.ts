@@ -1,5 +1,6 @@
 import type { CardContent, CardRating, CardReview, CardsToStudy } from "@/lib/study/flashcards";
 import type { StudyProgress } from "@/lib/study/progress";
+import type { QuestionReport } from "@/lib/study/question-reports";
 import type { SessionSummary } from "@/lib/study/results";
 import type { Rule } from "@/lib/study/rules";
 import type {
@@ -17,7 +18,11 @@ const SESSIONS = "/api/study-sessions";
 
 /** The server refused. Without a connection, `fetch` throws its own errors. */
 export class StudyApiError extends Error {
-  constructor(readonly status: number) {
+  constructor(
+    readonly status: number,
+    /** What was wrong with the request, when the server says it. */
+    readonly issues: string[] = [],
+  ) {
     super(`Study API answered ${status}`);
   }
 }
@@ -41,8 +46,13 @@ async function call<T>(method: string, url: string, body?: unknown): Promise<T> 
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!response.ok) throw new StudyApiError(response.status);
+  if (!response.ok) throw new StudyApiError(response.status, await readIssues(response));
   return response.json();
+}
+
+async function readIssues(response: Response): Promise<string[]> {
+  const body = await response.json().catch(() => null);
+  return (body?.issues ?? []).map((issue: { code: string }) => issue.code);
 }
 
 export const startSession = (request: SessionRequest) =>
@@ -62,6 +72,9 @@ export const readQuestion = (id: string, position: number) =>
 
 export const updateQuestion = (id: string, position: number, update: QuestionUpdate) =>
   call<SessionQuestion>("PATCH", `${SESSIONS}/${id}/questions/${position}`, update);
+
+export const reportQuestion = (id: string, position: number, report: QuestionReport) =>
+  call<{ id: string }>("POST", `${SESSIONS}/${id}/questions/${position}/reports`, report);
 
 export const endSession = (id: string, action: EndAction) =>
   call<SessionState>("POST", `${SESSIONS}/${id}/end`, { action });

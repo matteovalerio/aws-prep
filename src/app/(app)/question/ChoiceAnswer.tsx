@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId } from "react";
 import type { LearnerChoice } from "@/lib/question-types/choice";
 import { optionLetter } from "@/lib/utils";
+import { isBehindDialog } from "@/ui/Dialog";
 import type { AnswerProps } from "./AnswerField";
 
 /** Options to choose from: one, or as many as `pick`. The keys 1-9 choose them too. */
@@ -14,19 +15,18 @@ export function ChoiceAnswer({ content, answer, onAnswer, locale }: AnswerProps)
   const chosen = (answer ?? []) as string[];
 
   const choose = (id: string) => {
-    if (!pick) return onAnswer([id]);
+    if (!pick) return onAnswer([id], true);
     const next = chosen.includes(id)
       ? chosen.filter(other => other !== id)
       : // One too many drops the first one chosen.
         [...chosen, id].slice(-pick);
-    onAnswer(next.length > 0 ? next : null);
+    onAnswer(next.length > 0 ? next : null, next.length === pick);
   };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-      const isBehindDialog = document.querySelector("dialog[open]") !== null;
-      if (isBehindDialog) return;
+      if (isBehindDialog()) return;
       const option = /^[1-9]$/.test(event.key) ? options[Number(event.key) - 1] : undefined;
       if (option) choose(option.id);
     };

@@ -3,10 +3,15 @@ import { useRef, useState } from "react";
 import type { SessionResult } from "@/lib/study/results";
 import { type Verdict, verdictOf } from "@/lib/study/review";
 import type { SessionQuestion } from "@/lib/study/session";
+import type { ConceptInfo } from "@/server/content/concepts";
 import { Button } from "@/ui/Button";
 import { Tag } from "@/ui/Tag";
-import { AnswerReview } from "../question/AnswerReview";
+import { Correction } from "../question/Correction";
+import { ReportProblem } from "../question/ReportProblem";
 import { isSignedOut, readQuestion } from "../study-api";
+
+/** Questions to practice a topic. */
+export const CONCEPT_LENGTH = 12;
 
 const TONES = {
   right: "success",
@@ -19,10 +24,16 @@ const TONES = {
 export function ReviewedQuestion({
   sessionId,
   question,
+  concepts,
+  practice,
   locale,
 }: {
   sessionId: string;
   question: SessionResult["questions"][number];
+  /** The topics of this question. */
+  concepts: ConceptInfo[];
+  practice: { starting: boolean; start: (concept: ConceptInfo) => void };
+  /** Language of the question. */
   locale: string;
 }) {
   const t = useTranslations("ReviewedQuestion");
@@ -79,7 +90,27 @@ export function ReviewedQuestion({
         </span>
       </summary>
       <div className="flex flex-col gap-3 pt-2 pb-4">
-        {details && <Correction question={details} locale={locale} />}
+        {details?.outcome && (
+          <>
+            <Correction question={details} outcome={details.outcome} locale={locale} />
+            <div className="flex flex-wrap gap-3">
+              {concepts.map(concept => (
+                <Button
+                  key={concept.id}
+                  variant="secondary"
+                  disabled={practice.starting}
+                  onClick={() => practice.start(concept)}
+                >
+                  {t("practice", {
+                    concept: concept.label,
+                    count: Math.min(concept.questions, CONCEPT_LENGTH),
+                  })}
+                </Button>
+              ))}
+              <ReportProblem sessionId={sessionId} question={details} locale={locale} />
+            </div>
+          </>
+        )}
         {request === "loading" && <p role="status">{t("loading")}</p>}
         {(request === "failed" || request === "signedOut") && (
           <div role="alert" className="flex flex-wrap items-center gap-3">
@@ -91,36 +122,5 @@ export function ReviewedQuestion({
         )}
       </div>
     </details>
-  );
-}
-
-function Correction({ question, locale }: { question: SessionQuestion; locale: string }) {
-  const t = useTranslations("ReviewedQuestion");
-  const { type, content, answer, outcome } = question;
-  if (!outcome) return null;
-  return (
-    <>
-      <AnswerReview
-        type={type}
-        content={content}
-        answer={answer}
-        solution={outcome.solution}
-        locale={locale}
-      />
-      <div className="flex flex-col gap-4 rounded-panel bg-page p-5">
-        <div>
-          <h3 className="mb-2 font-sans text-body">{t("why")}</h3>
-          <p lang={locale} className="text-compact leading-relaxed text-ink-soft">
-            {outcome.explanation}
-          </p>
-        </div>
-        <div>
-          <h3 className="mb-2 font-sans text-body">{t("rule")}</h3>
-          <p lang={locale} className="text-compact font-medium">
-            {outcome.takeaway}
-          </p>
-        </div>
-      </div>
-    </>
   );
 }

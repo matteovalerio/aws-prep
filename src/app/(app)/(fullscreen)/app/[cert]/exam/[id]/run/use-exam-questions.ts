@@ -54,7 +54,11 @@ export function useExamQuestions(session: SessionState, onEnded: () => void) {
     const changed = { ...current, ...update };
     setQuestions(known => ({ ...known, [position]: changed }));
     setMarks(
-      marks.with(position - 1, { answered: changed.answer !== null, flagged: changed.flagged }),
+      marks.with(position - 1, {
+        answered: changed.answer !== null,
+        flagged: changed.flagged,
+        right: null,
+      }),
     );
     queue.save(position, update);
   };

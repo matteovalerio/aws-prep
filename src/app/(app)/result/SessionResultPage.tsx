@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { formatDuration } from "@/i18n/format-duration";
 import { examSize } from "@/lib/study/exam-length";
 import type { SessionResult } from "@/lib/study/results";
+import { getConcepts } from "@/server/content/concepts";
 import { type ExamInfo, getExamInfo } from "@/server/content/exam-info";
 import { getDatabase } from "@/server/db/client";
 import { getSessionResult, listSessions } from "@/server/study/results";
@@ -23,7 +24,8 @@ export async function SessionResultPage({
   sessionId: string;
 }) {
   const db = getDatabase();
-  const info = await getExamInfo(db, certificationId, await getLocale());
+  const locale = await getLocale();
+  const info = await getExamInfo(db, certificationId, locale);
   if (!info) notFound();
   const result = await getSessionResult(db, userId, sessionId);
   const previous =
@@ -36,8 +38,10 @@ export async function SessionResultPage({
         <DomainResults results={result.domains} info={info} />
       </div>
       <QuestionReview
+        certificationId={certificationId}
         sessionId={sessionId}
         questions={result.questions}
+        concepts={await getConcepts(db, certificationId, locale)}
         questionLocale={info.locale}
       />
     </>

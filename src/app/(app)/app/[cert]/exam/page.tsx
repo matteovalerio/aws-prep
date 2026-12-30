@@ -7,11 +7,11 @@ import { listSessions } from "@/server/study/results";
 import { getOpenSession } from "@/server/study/sessions";
 import { ButtonLink } from "@/ui/Button";
 import { Card } from "@/ui/Card";
+import { OpenSession } from "../../../session/OpenSession";
+import { RefreshIfStale } from "../../../session/RefreshIfStale";
 import { sectionMetadata } from "../../SectionPlaceholder";
 import { ExamStart } from "./ExamStart";
-import { OpenSession } from "./OpenSession";
 import { PastExams } from "./PastExams";
-import { RefreshIfStale } from "./RefreshIfStale";
 
 export const generateMetadata = () => sectionMetadata("exam");
 

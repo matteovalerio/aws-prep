@@ -34,6 +34,8 @@ export interface SessionResult extends SessionSummary {
     prompt: string;
     domain: string;
     task: string | null;
+    /** Ids of the topics that cross domains. */
+    concepts: string[];
     answered: boolean;
     flagged: boolean;
     score: number | null;

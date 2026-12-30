@@ -20,8 +20,14 @@ export const sessionRequest = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("coverage"), certificationId, task: key }),
   /** A topic that crosses domains. */
   z.strictObject({ kind: z.literal("concept"), certificationId, concept: key, length }),
-  /** Questions missed before and not yet mastered. No length means all of them. */
-  z.strictObject({ kind: z.literal("mistakes"), certificationId, length: length.optional() }),
+  /** Questions missed before and not yet mastered. No length means all of them. With a
+      session, those missed in it, even if mastered since. */
+  z.strictObject({
+    kind: z.literal("mistakes"),
+    certificationId,
+    session: z.uuid().optional(),
+    length: length.optional(),
+  }),
   /** The first questions of a new learner, to see where to start from. */
   z.strictObject({ kind: z.literal("intro"), certificationId }),
   /** Mock exam. The length must be one the certification offers. */
@@ -68,7 +74,12 @@ export interface SessionState {
   /** Null without a time limit. */
   secondsLeft: number | null;
   /** In the order they are shown: the first is at position 1. */
-  questions: { answered: boolean; flagged: boolean }[];
+  questions: {
+    answered: boolean;
+    flagged: boolean;
+    /** Null until the learner may know it, and while the answer waits to be evaluated. */
+    right: boolean | null;
+  }[];
 }
 
 /** A question as the learner sees it: nothing outside `outcome` may hint at the solution. */

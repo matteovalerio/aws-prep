@@ -4,7 +4,7 @@ Il server sceglie le domande, le manda una alla volta senza soluzione né spiega
 corregge le risposte e ne ricava risultati e progressi. Tutte le richieste valgono solo per chi ha fatto l'accesso e solo per
 le proprie sessioni. Formato degli errori: [regole di architettura](architettura.md#api).
 
-Le usano le schermate nuove, per ora solo la simulazione; dal browser si chiamano con
+Le usano le schermate nuove; dal browser si chiamano con
 `src/app/(app)/study-api.ts`. A parte quello delle segnalazioni, i limiti di richieste
 arrivano con
 [#14](https://github.com/matteovalerio/aws-prep/issues/14).
@@ -29,7 +29,8 @@ arrivano con
 | `GET /api/admin/question-stats?certificationId=saa-c03&questionId=s1` | Solo admin: risposte a una domanda, opzione per opzione |
 
 Lo stato contiene `secondsLeft`, calcolato dal server, e per ogni domanda solo se ha
-una risposta e se è segnata come dubbia. I tipi sono in `src/lib/study/`: `session.ts`,
+una risposta, se è segnata come dubbia e com'è andata (`right`, `null` finché lo studente
+non può saperlo). I tipi sono in `src/lib/study/`: `session.ts`,
 `results.ts`, `progress.ts`, `flashcards.ts`, `rules.ts`, `question-stats.ts` e
 `question-reports.ts`.
 
@@ -42,7 +43,7 @@ Ogni richiesta ha `kind`, `certificationId` e i campi indicati.
 | `practice` | `length`, `domains`, `tasks` | Allenamento libero. Senza settori o temi li comprende tutti |
 | `coverage` | `task` | Quelle che mancano per vedere il 70% di un tema, almeno 5, partendo dalle mai viste |
 | `concept` | `concept`, `length` | Un argomento trasversale |
-| `mistakes` | `length` facoltativo | Quelle sbagliate e non ancora indovinate due volte di fila |
+| `mistakes` | `length` e `session` facoltativi | Quelle sbagliate e non ancora indovinate due volte di fila. Con `session`, l'id di una sessione conclusa, quelle sbagliate lì |
 | `intro` | nessuno | Le 10 del primo accesso, divise tra i settori come nell'esame |
 | `exam` | `length`, tra quelle della certificazione | Simulazione, divisa tra i settori come nell'esame |
 

@@ -6,7 +6,8 @@ export interface AnswerProps {
   content: unknown;
   /** Null while there is none. */
   answer: unknown;
-  onAnswer: (answer: unknown) => void;
+  /** `isComplete` is false while something is still to choose. */
+  onAnswer: (answer: unknown, isComplete: boolean) => void;
   /** Language of the exam. */
   locale: string;
 }
