@@ -17,6 +17,12 @@ interface Content {
   pick?: number;
 }
 
+/** The content the browser receives. `pick` is missing when only one option is right. */
+export interface LearnerChoice {
+  options: { id: string; text: string }[];
+  pick?: number;
+}
+
 interface Solution {
   correct: string[];
 }
@@ -60,11 +66,11 @@ const learnerId = (order: string[], id: string): string => String(order.indexOf(
 const choice = {
   itemIds: ({ options }: Content) => options.map(o => o.id),
 
-  forLearner({ options, pick }: Content, order: string[]) {
+  forLearner({ options, pick }: Content, order: string[]): LearnerChoice {
     const textOf = new Map(options.map(o => [o.id, o.text]));
     return {
       pick,
-      options: order.map(id => ({ id: learnerId(order, id), text: textOf.get(id) })),
+      options: order.map(id => ({ id: learnerId(order, id), text: textOf.get(id)! })),
     };
   },
 

@@ -215,7 +215,8 @@ scegliere, sta nel contenuto.
 
 Il resto del codice passa dall'elenco dei tipi e non controlla mai un tipo
 specifico. Aggiungerne uno richiede un file, una riga nell'elenco e il
-componente che lo mostra, senza modificare le tabelle.
+componente con cui si risponde, da elencare in `src/app/(app)/question/AnswerField.tsx`,
+senza modificare le tabelle.
 
 ## Vecchia e nuova interfaccia
 
@@ -257,6 +258,12 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
   `sectionPath`, mai scrivendo l'indirizzo a mano.
 - Una schermata interna, come le flashcard, va sotto la sua sezione
   (`study/flashcards`), così la barra la evidenzia. Il layout ha già `<main>`.
+- Una schermata senza intestazione, come la simulazione in corso, sta in
+  `src/app/(app)/(fullscreen)/app/`: l'indirizzo è lo stesso, ma non passa dal layout
+  delle sezioni. Deve avere il proprio `<main>` e un modo per uscire.
+- La simulazione usa `exam` per la scelta, `exam/<sessione>/run` per la prova in corso e
+  `exam/<sessione>` per il risultato. Chi apre l'indirizzo sbagliato per lo stato della
+  prova viene portato a quello giusto.
 - L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
   vecchia interfaccia. Passerà al database quando le domande saranno importate in
   produzione.
@@ -264,7 +271,9 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
 Passaggio agli indirizzi definitivi, con #15:
 
 1. togliere `src/app/(legacy)/` e spostare il contenuto di `src/app/(app)/app/` in
-   `src/app/(app)/`;
+   `src/app/(app)/`, e quello di `src/app/(app)/(fullscreen)/app/` in
+   `src/app/(app)/(fullscreen)/`. Se due layout restano allo stesso livello, quello delle
+   sezioni va in un gruppo suo;
 2. svuotare `BASE_PATH` in `sections.ts` e correggere il link a `/app` in
    `not-found.tsx`;
 3. in `next.config.ts` reindirizzare `/app` e `/app/...` agli stessi indirizzi senza
@@ -310,9 +319,9 @@ const t = useTranslations("UiPage"); // in una funzione async: await getTranslat
 - La lingua è la prima disponibile tra: preferenza dell'account, scelta fatta in
   questo browser (cookie `certprep_locale`), lingue del browser, inglese.
   `LanguageSelect` la salva nel browser e, dopo l'accesso, anche nell'account.
-- Il fuso orario è UTC: va bene per i giorni senza ora, come la data d'esame. La
-  prima schermata che mostra un'ora deve usare il fuso dell'utente, che il server
-  non conosce.
+- Il fuso orario è UTC: va bene per i giorni senza ora, come la data d'esame. Il
+  momento in cui è successo qualcosa si mostra con `LocalDate`, che usa il fuso del
+  browser: il server non lo conosce.
 - Le pagine e i layout leggono l'utente con `getPageUser`, gli endpoint e le
   Server Action con `requireUser` o `getCurrentUser`: una pagina non può
   rinnovare il cookie di accesso.

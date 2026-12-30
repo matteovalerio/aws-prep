@@ -19,6 +19,14 @@ export function sectionPath(certificationId: string, section: Section): string {
   return `${BASE_PATH}/${certificationId}${segment && `/${segment}`}`;
 }
 
+/** The result of a mock exam. */
+export const examPath = (certificationId: string, sessionId: string): string =>
+  `${sectionPath(certificationId, "exam")}/${sessionId}`;
+
+/** A mock exam in progress. */
+export const examRunPath = (certificationId: string, sessionId: string): string =>
+  `${examPath(certificationId, sessionId)}/run`;
+
 /** The section that contains a page, from the segment after the certification in its address. */
 export function findSection(segment = ""): Section | undefined {
   return SECTIONS.find(section => SECTION_SEGMENTS[section] === segment);

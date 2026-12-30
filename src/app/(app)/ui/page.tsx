@@ -7,6 +7,7 @@ import { TextField } from "@/ui/Field";
 import { LanguageSelect } from "@/ui/LanguageSelect";
 import { Tag } from "@/ui/Tag";
 import { ThemeSelect } from "@/ui/ThemeSelect";
+import { DialogSample } from "./DialogSample";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("UiPage");
@@ -73,6 +74,10 @@ export default function UiPage() {
             placeholder={t("fields.emailPlaceholder")}
           />
         </div>
+      </Card>
+
+      <Card title={t("dialog.title")}>
+        <DialogSample />
       </Card>
 
       <Card title={t("texts.title")}>

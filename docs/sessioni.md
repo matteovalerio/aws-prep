@@ -4,7 +4,8 @@ Il server sceglie le domande, le manda una alla volta senza soluzione né spiega
 corregge le risposte e ne ricava risultati e progressi. Tutte le richieste valgono solo per chi ha fatto l'accesso e solo per
 le proprie sessioni. Formato degli errori: [regole di architettura](architettura.md#api).
 
-L'app attuale non le usa ancora: lo faranno le schermate nuove. I limiti di richieste
+Le usano le schermate nuove, per ora solo la simulazione; dal browser si chiamano con
+`src/app/(app)/study-api.ts`. I limiti di richieste
 arrivano con
 [#14](https://github.com/matteovalerio/aws-prep/issues/14).
 
