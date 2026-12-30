@@ -67,7 +67,7 @@
       "flags": "Puoi segnare le domande dubbie e tornarci dalla mappa delle domande.",
       "blank": "Le domande senza risposta contano come sbagliate.",
       "quit": "Se esci prima di consegnare, la simulazione non viene registrata. Negli allenamenti invece le risposte date restano salvate.",
-      "result": "Alla fine vedi il risultato, argomento per argomento.",
+      "result": "Alla fine vedi il risultato per argomento e ogni spiegazione.",
       "tip": "Nelle ultime tre settimane, una simulazione completa ogni due o tre giorni allena la resistenza."
     }
   },
@@ -99,21 +99,26 @@
   "PastExams": {
     "title": "Le tue simulazioni",
     "empty": "Qui troverai i risultati delle simulazioni che consegni. Quelle fatte nella versione attuale dell'app per ora restano lì.",
-    "open": "Risultato",
+    "open": "Rivedi",
     "pending": "In valutazione",
     "score": "{share, number, percent}",
     "reference": "Riferimento: {share, number, percent} di risposte giuste."
   },
-  "ExamResultPage": {
-    "title": "Risultato della simulazione",
-    "length": "{count, plural, one {# domanda} other {# domande}} in {time}",
-    "score": "Punteggio",
+  "SessionResultPage": {
+    "exam": "Risultato della simulazione",
+    "practice": "Risultato dell'allenamento",
+    "length": "{count, plural, one {# domanda} other {# domande}} in {time}"
+  },
+  "ScoreCard": {
+    "title": "Punteggio",
     "percent": "{share, number, percent}",
     "pending": "Le tue risposte sono in valutazione.",
     "reached": "Riferimento raggiunto",
     "below": "Sotto il riferimento",
     "summary": "{correct, plural, one {# giusta} other {# giuste}} su {total}. Il riferimento per allenarsi è {share, number, percent}.",
-    "newExam": "Nuova simulazione"
+    "previous": "La simulazione precedente: {share, number, percent}.",
+    "newExam": "Nuova simulazione",
+    "newPractice": "Nuovo allenamento"
   },
   "DomainResults": {
     "title": "Per argomento",
@@ -121,6 +126,41 @@
     "percent": "{share, number, percent}",
     "count": "{correct} su {total}",
     "legend": "Arancione: sotto il riferimento del {share, number, percent}, indicato dalla linea verticale. Tra parentesi, il peso nell'esame."
+  },
+  "QuestionReview": {
+    "title": "Rivedi le domande",
+    "order": "Prima le sbagliate, poi quelle che avevi segnato come dubbie. Apri una domanda per vedere la correzione.",
+    "filters": {
+      "wrong": "Sbagliate · {count}",
+      "flagged": "Dubbie · {count}",
+      "all": "Tutte · {count}"
+    },
+    "empty": {
+      "wrong": "Nessuna risposta sbagliata.",
+      "flagged": "Non avevi segnato domande come dubbie.",
+      "all": "Non ci sono domande da rivedere."
+    }
+  },
+  "ReviewedQuestion": {
+    "verdicts": {
+      "right": "Giusta",
+      "wrong": "Sbagliata",
+      "blank": "Senza risposta",
+      "pending": "In valutazione"
+    },
+    "flagged": "Dubbia",
+    "position": "Domanda {position}",
+    "positionAndTask": "Domanda {position} · Tema {task}",
+    "loading": "Carico la correzione…",
+    "failed": "La correzione non si apre. Controlla la connessione.",
+    "retry": "Riprova",
+    "why": "Perché",
+    "rule": "Regola da ricordare"
+  },
+  "ChoiceReview": {
+    "yours": "La tua risposta",
+    "correct": "Risposta corretta",
+    "yoursAndCorrect": "La tua risposta, corretta"
   },
   "ExamRunPage": {
     "title": "Simulazione in corso"

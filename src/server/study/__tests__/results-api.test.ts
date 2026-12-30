@@ -8,7 +8,7 @@ import type { VersionStats } from "@/lib/study/question-stats";
 import type { SessionResult, SessionSummary } from "@/lib/study/results";
 import type { SessionQuestion } from "@/lib/study/session";
 import { createTestAuth, ORIGIN, signIn } from "../../auth/__tests__/sign-in";
-import { studySessionQuestion, user, userExamDate } from "../../db/schema";
+import { questionVersion, studySessionQuestion, user, userExamDate } from "../../db/schema";
 import { createTestDatabase } from "../../db/test-database";
 import type { Database } from "../../db/types";
 import {
@@ -24,6 +24,7 @@ import {
   saveDemoCertification,
   started,
   update,
+  version,
   WRONG,
 } from "./study-client";
 
@@ -208,6 +209,28 @@ describe("the result of a session", () => {
     expect(await (await getResult(ada, id)).json()).toMatchObject({ total: 1, percent: 100 });
     expect((await getQuestion(ada, id, 1)).status).toBe(200);
     expect((await getQuestion(ada, id, 2)).status).toBe(409);
+  });
+
+  it("shows each question as the learner saw it, even after a new version", async () => {
+    const { id } = await started(ada, { kind: "exam", length: 5 });
+    await finish(ada, id, "submit");
+    const before: SessionResult = await (await getResult(ada, id)).json();
+    const seen = before.questions[0].prompt;
+    const questionId = seen.replace("Prompt of ", "");
+
+    const published = eq(questionVersion.questionId, questionId);
+    await db.update(questionVersion).set({ status: "retired" }).where(published);
+    await db
+      .insert(questionVersion)
+      .values({ ...version(questionId), version: 2, prompt: "A new prompt" });
+
+    const after: SessionResult = await (await getResult(ada, id)).json();
+    const review: SessionQuestion = await (await getQuestion(ada, id, 1)).json();
+    await db.delete(questionVersion).where(and(published, eq(questionVersion.version, 2)));
+    await db.update(questionVersion).set({ status: "published" }).where(published);
+
+    expect(after.questions[0].prompt).toBe(seen);
+    expect(review).toMatchObject({ prompt: seen, outcome: { explanation: EXPLANATION } });
   });
 
   it("leaves an answer not evaluated yet out of the percentage", async () => {

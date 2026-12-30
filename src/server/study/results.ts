@@ -3,7 +3,7 @@ import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { type SessionResult, type SessionSummary, summarizeSessions } from "@/lib/study/results";
 import { tally } from "@/lib/study/score";
 import { ApiError } from "../api";
-import { question, studySessionQuestion } from "../db/schema";
+import { question, questionVersion, studySessionQuestion } from "../db/schema";
 import type { Database } from "../db/types";
 import { finalScore, readAnswers } from "./history";
 import {
@@ -64,6 +64,7 @@ async function readScores(
   const rows = await db
     .select({
       position: studySessionQuestion.position,
+      prompt: questionVersion.prompt,
       domain: question.domainKey,
       task: question.taskCode,
       flagged: studySessionQuestion.flagged,
@@ -76,6 +77,14 @@ async function readScores(
       and(
         eq(question.certificationId, studySessionQuestion.certificationId),
         eq(question.id, studySessionQuestion.questionId),
+      ),
+    )
+    .innerJoin(
+      questionVersion,
+      and(
+        eq(questionVersion.certificationId, studySessionQuestion.certificationId),
+        eq(questionVersion.questionId, studySessionQuestion.questionId),
+        eq(questionVersion.version, studySessionQuestion.version),
       ),
     )
     .where(

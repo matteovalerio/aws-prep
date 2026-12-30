@@ -23,6 +23,10 @@ export function sectionPath(certificationId: string, section: Section): string {
 export const examPath = (certificationId: string, sessionId: string): string =>
   `${sectionPath(certificationId, "exam")}/${sessionId}`;
 
+/** The result of a practice session of any kind. */
+export const practicePath = (certificationId: string, sessionId: string): string =>
+  `${sectionPath(certificationId, "study")}/${sessionId}`;
+
 /** A mock exam in progress. */
 export const examRunPath = (certificationId: string, sessionId: string): string =>
   `${examPath(certificationId, sessionId)}/run`;

@@ -31,6 +31,7 @@ export interface SessionResult extends SessionSummary {
   /** Without those a practice session left halfway never reached. */
   questions: {
     position: number;
+    prompt: string;
     domain: string;
     task: string | null;
     answered: boolean;
