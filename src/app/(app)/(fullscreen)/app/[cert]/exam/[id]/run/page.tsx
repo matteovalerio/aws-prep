@@ -5,7 +5,7 @@ import { examSize } from "@/lib/study/exam-length";
 import { getExamInfo } from "@/server/content/exam-info";
 import { getDatabase } from "@/server/db/client";
 import { examPath } from "../../../../../../app/sections";
-import { findExam } from "../../../../../../find-exam";
+import { findSession } from "../../../../../../find-session";
 import { ExamRun } from "./ExamRun";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,7 +19,7 @@ export default async function ExamRunPage({
   params: Promise<{ cert: string; id: string }>;
 }) {
   const { cert, id } = await params;
-  const { session } = await findExam({ cert, id });
+  const { session } = await findSession({ cert, id }, "exam");
   if (session.status !== "open") redirect(examPath(cert, id));
 
   const info = await getExamInfo(getDatabase(), cert, await getLocale());

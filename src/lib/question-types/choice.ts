@@ -23,6 +23,11 @@ export interface LearnerChoice {
   pick?: number;
 }
 
+/** Ids of `LearnerChoice` options. */
+export interface LearnerSolution {
+  correct: string[];
+}
+
 interface Solution {
   correct: string[];
 }
@@ -85,7 +90,7 @@ const choice = {
 
   answerForLearner: (answer: string[], order: string[]) => answer.map(id => learnerId(order, id)),
 
-  solutionForLearner: ({ correct: expected }: Solution, order: string[]) => ({
+  solutionForLearner: ({ correct: expected }: Solution, order: string[]): LearnerSolution => ({
     correct: expected.map(id => learnerId(order, id)),
   }),
 

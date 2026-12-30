@@ -67,7 +67,7 @@
       "flags": "You can flag the questions you doubt and go back to them from the question map.",
       "blank": "Questions without an answer count as wrong.",
       "quit": "If you quit before submitting, the mock exam is not recorded. In practice, instead, the answers you gave are kept.",
-      "result": "At the end you see your result, topic by topic.",
+      "result": "At the end you see your result by topic and every explanation.",
       "tip": "In the last three weeks, a full mock exam every two or three days builds stamina."
     }
   },
@@ -99,21 +99,26 @@
   "PastExams": {
     "title": "Your mock exams",
     "empty": "Here you will find the results of the mock exams you submit. Those taken in the current version of the app stay there for now.",
-    "open": "Result",
+    "open": "Review",
     "pending": "Being evaluated",
     "score": "{share, number, percent}",
     "reference": "Target: {share, number, percent} of right answers."
   },
-  "ExamResultPage": {
-    "title": "Mock exam result",
-    "length": "{count, plural, one {# question} other {# questions}} in {time}",
-    "score": "Score",
+  "SessionResultPage": {
+    "exam": "Mock exam result",
+    "practice": "Practice result",
+    "length": "{count, plural, one {# question} other {# questions}} in {time}"
+  },
+  "ScoreCard": {
+    "title": "Score",
     "percent": "{share, number, percent}",
     "pending": "Your answers are being evaluated.",
     "reached": "Target reached",
     "below": "Below the target",
     "summary": "{correct, plural, one {# right} other {# right}} out of {total}. The target while practicing is {share, number, percent}.",
-    "newExam": "New mock exam"
+    "previous": "The mock exam before: {share, number, percent}.",
+    "newExam": "New mock exam",
+    "newPractice": "New practice session"
   },
   "DomainResults": {
     "title": "By topic",
@@ -121,6 +126,42 @@
     "percent": "{share, number, percent}",
     "count": "{correct} of {total}",
     "legend": "Orange: below the target of {share, number, percent}, marked by the vertical line. In brackets, the weight in the exam."
+  },
+  "QuestionReview": {
+    "title": "Review the questions",
+    "order": "Wrong ones first, then those you had flagged. Open a question to see its correction.",
+    "filters": {
+      "wrong": "Wrong · {count}",
+      "flagged": "Flagged · {count}",
+      "all": "All · {count}"
+    },
+    "empty": {
+      "wrong": "No wrong answers.",
+      "flagged": "You had not flagged any question.",
+      "all": "There are no questions to review."
+    }
+  },
+  "ReviewedQuestion": {
+    "verdicts": {
+      "right": "Right",
+      "wrong": "Wrong",
+      "blank": "Not answered",
+      "pending": "Being evaluated"
+    },
+    "flagged": "Flagged",
+    "position": "Question {position}",
+    "positionAndTask": "Question {position} · Task {task}",
+    "loading": "Loading the correction…",
+    "failed": "The correction does not open. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
+    "retry": "Try again",
+    "why": "Why",
+    "rule": "Rule to remember"
+  },
+  "ChoiceReview": {
+    "yours": "Your answer",
+    "correct": "Right answer",
+    "yoursAndCorrect": "Your answer, and it is right"
   },
   "ExamRunPage": {
     "title": "Mock exam in progress"

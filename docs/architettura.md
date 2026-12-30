@@ -214,9 +214,10 @@ che lo studente deve sapere prima di rispondere, come il numero di opzioni da
 scegliere, sta nel contenuto.
 
 Il resto del codice passa dall'elenco dei tipi e non controlla mai un tipo
-specifico. Aggiungerne uno richiede un file, una riga nell'elenco e il
-componente con cui si risponde, da elencare in `src/app/(app)/question/AnswerField.tsx`,
-senza modificare le tabelle.
+specifico. Aggiungerne uno richiede un file, una riga nell'elenco e
+due componenti, senza modificare le tabelle: quello con cui si risponde, da elencare in
+`src/app/(app)/question/AnswerField.tsx`, e quello che mostra la correzione, in
+`AnswerReview.tsx`.
 
 ## Vecchia e nuova interfaccia
 
@@ -264,6 +265,7 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
 - La simulazione usa `exam` per la scelta, `exam/<sessione>/run` per la prova in corso e
   `exam/<sessione>` per il risultato. Chi apre l'indirizzo sbagliato per lo stato della
   prova viene portato a quello giusto.
+- Il risultato di un allenamento, di qualunque tipo, è in `study/<sessione>`.
 - L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
   vecchia interfaccia. Passerà al database quando le domande saranno importate in
   produzione.
