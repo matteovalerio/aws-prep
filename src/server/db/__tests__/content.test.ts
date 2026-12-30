@@ -7,6 +7,7 @@ import type { Question } from "@/types";
 import {
   certification,
   domain,
+  flashcard,
   question,
   questionVersion,
   questionVersionTranslation,
@@ -174,9 +175,53 @@ describe("translations", () => {
 
     expect(await violatedBy(write)).toBe("question_version_translation_prompt_with_content");
   });
+
+  it.each(["explanation", "takeaway"])("rejects a blank %s", async field => {
+    await db.insert(questionVersion).values(published);
+    const write = db
+      .insert(questionVersionTranslation)
+      .values({ ...explanationInItalian, [field]: " " });
+
+    expect(await violatedBy(write)).toBe("question_version_translation_complete");
+  });
 });
 
 describe("question versions", () => {
+  it("can publish a correction more than once", async () => {
+    await db.insert(questionVersion).values(published);
+
+    for (const version of [2, 3]) {
+      await db
+        .update(questionVersion)
+        .set({ status: "retired" })
+        .where(eq(questionVersion.status, "published"));
+      await db.insert(questionVersion).values({ ...published, version });
+    }
+
+    const saved = await db
+      .select({ version: questionVersion.version, status: questionVersion.status })
+      .from(questionVersion)
+      .orderBy(questionVersion.version);
+    expect(saved).toEqual([
+      { version: 1, status: "retired" },
+      { version: 2, status: "retired" },
+      { version: 3, status: "published" },
+    ]);
+  });
+
+  it.each([
+    ["version 0", { version: 0 }, "question_version_positive"],
+    ["unknown status", { status: "live" as "draft" }, "question_version_status"],
+    [
+      "blank text once retired",
+      { status: "retired" as const, prompt: "" },
+      "question_version_complete",
+    ],
+  ])("rejects %s", async (_, change, constraint) => {
+    const write = db.insert(questionVersion).values({ ...draft, ...change });
+    expect(await violatedBy(write)).toBe(constraint);
+  });
+
   it("keeps the published text while the next version is a draft", async () => {
     await db.insert(questionVersion).values(published);
     await db.insert(questionVersion).values({ ...draft, version: 2, prompt: "New text" });
@@ -227,6 +272,17 @@ describe("rules of validateCertification", () => {
   ])("rejects a certification with %s", async (_, change, constraint) => {
     const write = db.insert(certification).values({ ...demo, id: "demo-02", ...change });
     expect(await violatedBy(write)).toBe(constraint);
+  });
+
+  it.each([0, 101])("rejects a domain weight of %i", async weight => {
+    const write = db.insert(domain).values({ ...network, key: "ops", weight });
+    expect(await violatedBy(write)).toBe("domain_weight_percentage");
+  });
+
+  it("rejects a flashcard id that would break a transfer code", async () => {
+    const card = { certificationId, position: 0, category: "Ports", front: "HTTPS", back: "443" };
+    const write = db.insert(flashcard).values({ ...card, id: "c:1" });
+    expect(await violatedBy(write)).toBe("flashcard_id_transferable");
   });
 
   it("rejects a repeated domain key", async () => {
