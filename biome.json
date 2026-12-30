@@ -6,6 +6,7 @@
   "javascript": {
     "formatter": { "quoteStyle": "double", "arrowParentheses": "asNeeded" }
   },
+  "css": { "parser": { "tailwindDirectives": true } },
   "markdown": {
     "formatter": { "enabled": false },
     "linter": { "enabled": false }
