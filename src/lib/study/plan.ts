@@ -14,6 +14,14 @@ const COVERAGE_ENDS = PHASES[0].from;
 /** Days before the exam by which every question should have been seen. */
 const REVIEW_DAYS = 10;
 const RATE_DAYS = 14;
+/** Percentage points a day. Less than this is noise. */
+const MIN_IMPROVEMENT = 0.15;
+
+/* A straight line through a few sessions says little about a distant day, so the
+   projection is offered only near the exam and its change is limited. */
+const PROJECTION_DAYS = 21;
+const MAX_TREND_DAYS = 14;
+const MAX_TREND_POINTS = 8;
 
 export interface ExamDay {
   /** "2027-01-21" */
@@ -72,7 +80,7 @@ export function planStudy(input: PlanInput): StudyPlan {
     answersPerDay: recentRate(answers, now),
     currentPercent,
     projectedPercent: project(currentPercent, slope, daysLeft),
-    isImproving: slope === null ? null : slope > 0.15,
+    isImproving: slope === null ? null : slope > MIN_IMPROVEMENT,
     daysSinceMockExam: lastMock ? daysBetween(dayOf(lastMock.endedAt), today) : null,
   };
 }
@@ -110,11 +118,9 @@ function trendOf(sessions: SessionSummary[]): number | null {
   return trend(points)?.slope ?? null;
 }
 
-/** A straight line through a few sessions says little about a distant day: it is offered
-    only in the last three weeks, for at most 14 days and 8 points of change. */
 function project(current: number | null, slope: number | null, daysLeft: number): number | null {
-  if (current === null || daysLeft < 0 || daysLeft > 21) return null;
-  const change = (slope ?? 0) * Math.min(daysLeft, 14);
-  const limited = Math.min(8, Math.max(-8, change));
+  if (current === null || daysLeft < 0 || daysLeft > PROJECTION_DAYS) return null;
+  const change = (slope ?? 0) * Math.min(daysLeft, MAX_TREND_DAYS);
+  const limited = Math.min(MAX_TREND_POINTS, Math.max(-MAX_TREND_POINTS, change));
   return Math.round(Math.min(100, Math.max(0, current + limited)));
 }

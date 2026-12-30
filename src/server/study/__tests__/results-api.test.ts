@@ -114,7 +114,7 @@ describe("the outcome of an answer", () => {
       const text = await response.text();
       expect(text).not.toContain("SECRET");
       expect(text).not.toContain("score");
-      expect(JSON.parse(text).outcome).toBeNull();
+      expect((JSON.parse(text) as SessionQuestion).outcome).toBeNull();
     }
     expect((await getResult(ada, id)).status).toBe(409);
     expect((await progressOf(ada)).answers).toBe(0);

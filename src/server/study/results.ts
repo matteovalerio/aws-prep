@@ -1,12 +1,29 @@
 import "server-only";
 import { and, asc, eq, isNotNull } from "drizzle-orm";
-import type { SessionResult } from "@/lib/study/results";
+import { type SessionResult, type SessionSummary, summarizeSessions } from "@/lib/study/results";
 import { tally } from "@/lib/study/score";
 import { ApiError } from "../api";
 import { question, studySessionQuestion } from "../db/schema";
 import type { Database } from "../db/types";
-import { finalScore } from "./history";
-import { findCertification, findSession, readDomains, type StudySession } from "./sessions";
+import { finalScore, readAnswers } from "./history";
+import {
+  findCertification,
+  findSession,
+  readDomains,
+  type StudySession,
+  submitExpiredExams,
+} from "./sessions";
+
+/** Every completed session, from the latest. */
+export async function listSessions(
+  db: Database,
+  userId: string,
+  certificationId: string,
+  now = new Date(),
+): Promise<SessionSummary[]> {
+  await submitExpiredExams(db, userId, now);
+  return summarizeSessions(await readAnswers(db, userId, certificationId));
+}
 
 /** The score of a completed session. A session still open has none to show, and an
     abandoned one does not count. */

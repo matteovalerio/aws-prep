@@ -43,17 +43,15 @@ export async function saveDemoCertification(db: Database) {
     { certificationId, code: "2.1", domainKey: "sec", position: 1, label: "" },
   ]);
   const ids = Array.from({ length: 20 }, (_, i) => `q${i}`);
-  await db
-    .insert(question)
-    .values(
-      ids.map((id, i) => ({
-        certificationId,
-        id,
-        domainKey: i < 12 ? "net" : "sec",
-        taskCode: i < 12 ? "1.1" : "2.1",
-        level: 1,
-      })),
-    );
+  await db.insert(question).values(
+    ids.map((id, i) => ({
+      certificationId,
+      id,
+      domainKey: i < 12 ? "net" : "sec",
+      taskCode: i < 12 ? "1.1" : "2.1",
+      level: 1,
+    })),
+  );
   await db.insert(questionVersion).values(ids.map(id => version(id)));
 }
 

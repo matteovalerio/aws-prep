@@ -2,7 +2,6 @@ import "server-only";
 import { and, asc, eq } from "drizzle-orm";
 import type { ExamDay } from "@/lib/study/plan";
 import { computeProgress, type StudyProgress } from "@/lib/study/progress";
-import { type SessionSummary, summarizeSessions } from "@/lib/study/results";
 import { task, userExamDate } from "../db/schema";
 import type { Database } from "../db/types";
 import { readAnswers } from "./history";
@@ -27,17 +26,6 @@ export async function getProgress(
     timeZone,
     now,
   });
-}
-
-/** Every completed session, from the latest. */
-export async function listSessions(
-  db: Database,
-  userId: string,
-  certificationId: string,
-  now = new Date(),
-): Promise<SessionSummary[]> {
-  await submitExpiredExams(db, userId, now);
-  return summarizeSessions(await readAnswers(db, userId, certificationId));
 }
 
 async function readTaskCodes(db: Database, certificationId: string): Promise<string[]> {

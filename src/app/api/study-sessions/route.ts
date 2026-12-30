@@ -4,7 +4,7 @@ import { sessionRequest } from "@/lib/study/session";
 import { apiRoute, readJson, readQuery } from "@/server/api";
 import { requireUser } from "@/server/auth/current-user";
 import { getDatabase } from "@/server/db/client";
-import { listSessions } from "@/server/study/progress";
+import { listSessions } from "@/server/study/results";
 import { createSession } from "@/server/study/sessions";
 
 const query = z.object({ certificationId });

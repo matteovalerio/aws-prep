@@ -11,6 +11,11 @@ const COVERED_ACCURACY = 0.75;
 const MIN_ANSWERS = 3;
 const WEAK_CONCEPTS = 6;
 
+/** Accuracy counts in full once the answers are this share of the questions of a domain. */
+const FULL_CREDIT_SHARE = 0.8;
+/** What it counts with hardly any answers. */
+const MIN_CREDIT = 0.55;
+
 export interface ProgressInput {
   domains: { key: string; weight: number }[];
   tasks: string[];
@@ -31,7 +36,7 @@ interface GroupProgress {
   /** Answers with a score, repeated ones included. */
   answers: number;
   correct: number;
-  /** Right answers. Null without any answer. */
+  /** Null without any answer. */
   percent: number | null;
 }
 
@@ -45,7 +50,6 @@ export interface DayActivity extends Tally {
 export interface StudyProgress extends GroupProgress {
   /** 0-100: right answers and questions seen, weighted by domain. */
   readiness: number;
-  /** Questions to review. */
   mistakes: number;
   domains: (GroupProgress & { key: string })[];
   weakestDomain: string | null;
@@ -128,7 +132,6 @@ const isCovered = (group: GroupProgress): boolean =>
 const byAccuracy = <G extends GroupProgress>(groups: G[]): G[] =>
   groups.filter(g => g.answers >= MIN_ANSWERS).sort((a, b) => accuracy(a) - accuracy(b));
 
-/** Accuracy counts in full only after enough answers: 80% of the questions of the domain. */
 function readiness(
   weights: { key: string; weight: number }[],
   domains: (GroupProgress & { key: string })[],
@@ -137,8 +140,8 @@ function readiness(
   const points = weights.map(({ key, weight }) => {
     const group = groups.get(key)!;
     if (group.questions === 0) return 0;
-    const practised = Math.min(group.answers / (group.questions * 0.8), 1);
-    return weight * accuracy(group) * (0.55 + 0.45 * practised);
+    const practised = Math.min(group.answers / (group.questions * FULL_CREDIT_SHARE), 1);
+    return weight * accuracy(group) * (MIN_CREDIT + (1 - MIN_CREDIT) * practised);
   });
   return Math.round(points.reduce((sum, p) => sum + p, 0));
 }
