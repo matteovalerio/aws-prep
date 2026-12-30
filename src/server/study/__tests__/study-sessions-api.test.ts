@@ -274,6 +274,13 @@ describe("questions", () => {
     expect(await response.json()).toMatchObject({ error: "invalid_input", issues: [{ path }] });
   });
 
+  it("reject a deeply nested answer", async () => {
+    const { id } = await started(ada, practice);
+    const body = `{"answer":${"[".repeat(5000)}${"]".repeat(5000)}}`;
+    const request = new Request(url, { method: "PATCH", headers: ada, body });
+    expect((await PATCH(request, context({ id, position: "1" }))).status).toBe(400);
+  });
+
   it("answer 404 past the end and 400 for a position that is not a number", async () => {
     const { id } = await started(ada, exam);
     expect((await getQuestion(ada, id, 11)).status).toBe(404);

@@ -46,9 +46,10 @@ export const SESSION_STATUSES = ["open", "completed", "abandoned"] as const;
 
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
-/** Only what changes. A null answer clears it. Its shape depends on the question type. */
+/** Only what changes. A null answer clears it. Its shape depends on the question type,
+    which checks it before it is saved. */
 export const questionUpdate = z.strictObject({
-  answer: z.json().optional(),
+  answer: z.unknown().optional(),
   flagged: z.boolean().optional(),
 });
 
