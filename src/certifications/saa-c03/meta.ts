@@ -5,4 +5,5 @@ export const meta: CertificationMeta = {
   code: "SAA-C03",
   name: "AWS Certified Solutions Architect · Associate",
   vendor: "AWS",
+  locale: "en",
 };

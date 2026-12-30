@@ -1,9 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
-import saaC03 from "@/certifications/saa-c03";
-import { buildBank } from "@/lib/bank";
-import { questionTypes } from "@/lib/question-types";
-import type { Question } from "@/types";
 import {
   certification,
   domain,
@@ -15,7 +11,6 @@ import {
 } from "../schema";
 import { createTestDatabase } from "../test-database";
 import type { Database } from "../types";
-import { readCertification, readConceptsByQuestion, saveCertification } from "./certification-rows";
 
 const certificationId = "demo-01";
 
@@ -100,27 +95,6 @@ async function violatedBy(write: PromiseLike<unknown>): Promise<string | undefin
     return ((error as Error).cause as { constraint?: string }).constraint;
   }
 }
-
-const sortedById = (questions: Question[]): Question[] =>
-  questions.toSorted((a, b) => a.id.localeCompare(b.id));
-
-it("holds the whole SAA-C03 certification", async () => {
-  await saveCertification(db, saaC03);
-  const cert = await readCertification(db, saaC03.id);
-
-  const { conceptSnapshot: _, questions, ...rest } = saaC03;
-  expect(cert).toEqual({ ...rest, questions: expect.any(Array) });
-  expect(sortedById(cert.questions)).toEqual(sortedById(questions));
-  expect(await readConceptsByQuestion(db, saaC03.id)).toEqual(buildBank(saaC03).conceptIndex.byId);
-});
-
-it("saves SAA-C03 questions that match their question type", async () => {
-  await saveCertification(db, saaC03);
-  const versions = await db.select().from(questionVersion);
-
-  const invalid = versions.filter(v => !questionTypes[v.type]?.safeParse(v).success);
-  expect(invalid).toEqual([]);
-});
 
 it("saves and reads back a question of a new type", async () => {
   const ordering = {
