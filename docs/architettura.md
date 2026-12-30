@@ -126,7 +126,7 @@ Il resto dell'app non deve sapere quale database c'è sotto:
 | | Altro servizio Postgres | MySQL o SQLite |
 | --- | --- | --- |
 | Interfaccia, API, `src/lib` | Uguali | Uguali |
-| `client.ts` e `scripts/migrate.mjs` | Uguali: cambia `DATABASE_URL` | Da cambiare |
+| `client.ts` e `scripts/migrate.mjs` | Uguali: cambia `DATABASE_URL`, e va tolta `DATABASE_URL_UNPOOLED` se il nuovo servizio non la usa | Da cambiare |
 | Schema e `types.ts` | Uguali | Da riscrivere |
 | Query in `src/server/<area>/` | Uguali | Da rivedere. In MySQL mancano `returning` e `onConflictDoUpdate` |
 | Migrazioni | Le stesse | Da rigenerare da zero |
@@ -144,7 +144,8 @@ La seconda PR rigenera la propria dopo il merge della prima:
 2. Riporta `drizzle/` alla versione di `origin/development` e cancella i file che
    la tua migrazione aveva aggiunto.
 3. Rigenera la migrazione, rileggi l'SQL e lancia i test.
-4. Ricrea il database locale, se avevi già applicato la versione precedente.
+4. Ricrea i database che avevano già la versione precedente: quello locale e, se
+   la PR ha un'anteprima, il branch `preview/<branch>` su Neon.
 
 L'SQL scritto a mano, ad esempio per spostare dati, non viene rigenerato: mettilo
 da parte prima del passo 2 e riportalo in una nuova migrazione.
