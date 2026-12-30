@@ -1,5 +1,5 @@
 {
-  "id": "64613f1b-7a06-442b-ab19-1229c19320ca",
+  "id": "286d43b3-6875-42af-8e28-1dd600e691a5",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -510,7 +510,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "flashcard_id_transferable": {
+          "name": "flashcard_id_transferable",
+          "value": "\"flashcard\".\"id\" ~ '^[^:.\\x3b]+$'"
+        }
+      },
       "isRLSEnabled": false
     },
     "public.flashcard_translation": {
@@ -1043,6 +1048,10 @@
         "question_version_translation_prompt_with_content": {
           "name": "question_version_translation_prompt_with_content",
           "value": "(\"question_version_translation\".\"prompt\" is null) = (\"question_version_translation\".\"content\" is null)"
+        },
+        "question_version_translation_complete": {
+          "name": "question_version_translation_complete",
+          "value": "\"question_version_translation\".\"explanation\" ~ '[^[:space:]]' and \"question_version_translation\".\"takeaway\" ~ '[^[:space:]]'"
         }
       },
       "isRLSEnabled": false

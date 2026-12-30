@@ -118,12 +118,17 @@ Lo schema è diviso per area, un file ciascuna:
   `question_version`. Le risposte degli studenti si collegano alla versione.
 - **Stato.** Ogni versione è una bozza, pubblicata o ritirata. Una domanda ha al
   massimo una versione pubblicata e una bozza, quindi si può preparare una
-  correzione mentre gli studenti vedono ancora il testo attuale. Pubblicarla
-  ritira la versione precedente. Una domanda senza versione pubblicata non si
+  correzione mentre gli studenti vedono ancora il testo attuale. Per pubblicarla,
+  nella stessa transazione, prima si ritira la versione precedente e poi si
+  pubblica la nuova. Una domanda senza versione pubblicata non si
   mostra agli studenti.
 - **Una versione pubblicata non si modifica**, tranne lo stato: anche per un refuso
   se ne crea un'altra. Il database non lo impedisce, quindi devono rispettarlo
-  l'import e l'editor. Le traduzioni si possono aggiungere e correggere anche dopo.
+  l'import e l'editor. Dopo si possono aggiungere traduzioni e correggere quelle di
+  spiegazione e regola; cambiare testo o opzioni già tradotti richiede una nuova
+  versione.
+- **Opzioni tradotte.** Prima di salvarle, import ed editor controllano che abbiano
+  gli stessi `id` dell'originale: il database non lo fa.
 - **Controlli.** Il database rifiuta riferimenti e valori sbagliati, il tipo di
   domanda controlla opzioni e soluzione, `src/lib/validate.ts` ciò che riguarda
   l'intera certificazione, come la somma dei pesi.

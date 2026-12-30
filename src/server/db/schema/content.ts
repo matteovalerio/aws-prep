@@ -18,6 +18,10 @@ import {
    The `*_translation` tables hold the other languages, one row each: a missing row
    means "show the original". */
 
+/** Ids are fields of a transfer code, which ":", ";" and "." separate. "\\x3b" is ";",
+    which drizzle-kit would take for the end of the statement. */
+const isTransferable = (id: AnyPgColumn): SQL => sql`${id} ~ '^[^:.\\x3b]+$'`;
+
 const notBlank = (column: AnyPgColumn): SQL => sql`${column} ~ '[^[:space:]]'`;
 
 const lastEdit = {
@@ -177,9 +181,7 @@ export const question = pgTable(
       columns: [t.certificationId, t.domainKey, t.taskCode],
       foreignColumns: [task.certificationId, task.domainKey, task.code],
     }),
-    // ":", ";" and "." separate the fields of a transfer code. "\\x3b" is ";", which
-    // drizzle-kit would take for the end of the statement.
-    check("question_id_transferable", sql`${t.id} ~ '^[^:.\\x3b]+$'`),
+    check("question_id_transferable", isTransferable(t.id)),
     check("question_level_range", sql`${t.level} between 1 and 3`),
   ],
 );
@@ -261,6 +263,10 @@ export const questionVersionTranslation = pgTable(
       "question_version_translation_prompt_with_content",
       sql`(${t.prompt} is null) = (${t.content} is null)`,
     ),
+    check(
+      "question_version_translation_complete",
+      sql`${notBlank(t.explanation)} and ${notBlank(t.takeaway)}`,
+    ),
   ],
 );
 
@@ -277,7 +283,10 @@ export const flashcard = pgTable(
     front: text("front").notNull(),
     back: text("back").notNull(),
   },
-  t => [primaryKey({ columns: [t.certificationId, t.id] })],
+  t => [
+    primaryKey({ columns: [t.certificationId, t.id] }),
+    check("flashcard_id_transferable", isTransferable(t.id)),
+  ],
 );
 
 export const flashcardTranslation = pgTable(
