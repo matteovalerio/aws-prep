@@ -79,18 +79,21 @@ export function Runner({
   };
 
   useEffect(() => {
+    if (nav) return;
     const h = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      /* a clicked option keeps the focus: there Enter still checks, like on the main button */
+      const buttonHandlesEnter = target?.matches("button:not([data-enter-primary])");
       const n = parseInt(e.key, 10);
       if (n >= 1 && n <= q.o.length) {
         toggle(n - 1);
+        /* or the next Enter would repeat the last clicked button, such as Flag */
+        if (buttonHandlesEnter) target?.blur();
         return;
       }
-      /* a clicked option keeps the focus: there Enter still checks, like on the main button */
-      const buttonHandlesEnter = tag === "BUTTON" && !target?.dataset.enterPrimary;
-      if (e.key === "Enter" && !nav && !buttonHandlesEnter) {
+      if (e.key === "Enter" && !buttonHandlesEnter) {
         e.preventDefault();
         primary();
       }
