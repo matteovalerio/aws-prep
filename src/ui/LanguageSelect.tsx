@@ -12,7 +12,7 @@ function ownName(locale: Locale): string {
   return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
 }
 
-export function LanguageSelect() {
+export function LanguageSelect({ compact }: { compact?: boolean }) {
   const t = useTranslations("LanguageSelect");
   const locale = useLocale();
   const [selected, setSelected] = useOptimistic(locale);
@@ -34,6 +34,7 @@ export function LanguageSelect() {
   return (
     <div>
       <SelectField
+        compact={compact}
         label={t("label")}
         value={selected}
         onChange={event => choose(event.target.value as Locale)}
