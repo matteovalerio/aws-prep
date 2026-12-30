@@ -341,6 +341,20 @@ describe("the statistics of a question", () => {
     ]);
   });
 
+  it("include a mock exam that ran out of time with nobody connected", async () => {
+    const { id } = await started(ada, exam);
+    await answer(ada, id, 1, RIGHT);
+    const { questionId } = await savedQuestion(id, 1);
+    const headers = await admin();
+    const answersNow = async () => {
+      const [stats]: VersionStats[] = await (await getStats(headers, questionId)).json();
+      return stats.answers;
+    };
+    expect(await answersNow()).toBe(0);
+    setClock(new Date(Date.now() + 21 * 60_000).toISOString());
+    expect(await answersNow()).toBe(1);
+  });
+
   it("are only for admins", async () => {
     expect((await getStats(new Headers(), "q3")).status).toBe(401);
     expect((await getStats(ada, "q3")).status).toBe(403);

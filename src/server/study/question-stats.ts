@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, count, eq, isNotNull } from "drizzle-orm";
+import { and, asc, count, eq, isNotNull, lte, or } from "drizzle-orm";
 import { countAnswers, type VersionStats } from "@/lib/study/question-stats";
 import { ApiError } from "../api";
 import { questionVersion, studySession, studySessionQuestion } from "../db/schema";
@@ -11,6 +11,7 @@ export async function getQuestionStats(
   db: Database,
   certificationId: string,
   questionId: string,
+  now = new Date(),
 ): Promise<VersionStats[]> {
   const versions = await db
     .select({
@@ -38,7 +39,11 @@ export async function getQuestionStats(
       and(
         eq(studySessionQuestion.certificationId, certificationId),
         eq(studySessionQuestion.questionId, questionId),
-        eq(studySession.status, "completed"),
+        or(
+          eq(studySession.status, "completed"),
+          // Out of time, but its learner has not come back since: it counts as submitted.
+          and(eq(studySession.status, "open"), lte(studySession.expiresAt, now)),
+        ),
         isNotNull(answer),
       ),
     )
