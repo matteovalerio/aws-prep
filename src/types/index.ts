@@ -72,6 +72,8 @@ export interface CertificationMeta {
   /** Full certification name. */
   name: string;
   vendor: string;
+  /** Language of the exam, as a BCP 47 tag such as "en" or "pt-BR". */
+  locale: string;
 }
 
 export interface Certification extends CertificationMeta {
