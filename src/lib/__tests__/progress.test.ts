@@ -140,13 +140,13 @@ describe("transfer code", () => {
     expect(() => unpackProgress({}, "saa-c03")).toThrow();
   });
 
-  it("merging is idempotent and keeps the stronger record", () => {
+  it("merging is idempotent and keeps the higher counters with the latest streak", () => {
     const other: Progress = {
       ...EMPTY_PROGRESS,
       hist: { s01: { seen: 5, correct: 1, lapses: 4, streak: 0, wrong: true } },
     };
     const once = mergeProgress(p, other);
-    expect(once.hist.s01).toEqual({ seen: 5, correct: 2, lapses: 4, streak: 2, wrong: false });
+    expect(once.hist.s01).toEqual({ seen: 5, correct: 2, lapses: 4, streak: 0, wrong: true });
     expect(mergeProgress(once, other)).toEqual(once);
     expect(mergeProgress(p, p)).toEqual(p);
   });
@@ -191,6 +191,27 @@ describe("sync merge", () => {
     expect(canonical(mergeProgress(b, ab))).toBe(canonical(ab));
     expect(ab.srs.c0.due).toBe(950);
     expect(ab.exam).toEqual({ date: 0, setOn: 20 });
+  });
+
+  describe("when a recovered question is missed again", () => {
+    const withS01 = (h: Progress["hist"][string]): Progress => ({
+      ...EMPTY_PROGRESS,
+      hist: { s01: h },
+    });
+    const recovered = withS01({ seen: 3, correct: 2, lapses: 1, streak: 2, wrong: false });
+    const missed = withS01({ seen: 4, correct: 2, lapses: 2, streak: 0, wrong: true });
+
+    it("keeps it in the mastery queue, in either order", () => {
+      expect(mergeProgress(missed, recovered)).toEqual(missed);
+      expect(mergeProgress(recovered, missed)).toEqual(missed);
+    });
+
+    it("keeps it there when another device answered right as many times", () => {
+      const right = withS01({ seen: 4, correct: 3, lapses: 1, streak: 3, wrong: false });
+      const merged = mergeProgress(missed, right);
+      expect(merged.hist.s01).toMatchObject({ streak: 0, wrong: true });
+      expect(canonical(mergeProgress(right, missed))).toBe(canonical(merged));
+    });
   });
 
   describe("when both sides hold the same session", () => {

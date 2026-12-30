@@ -212,9 +212,9 @@ export function Sync({ onHome }: { onHome: () => void }) {
           </button>
         </div>
         <p className="ep-hint">
-          Merge keeps the stronger of the two records per question and the more advanced card
-          schedule, so importing the same code twice changes nothing. Replace discards the current
-          progress{sync.key ? ", on every synced device" : ""}.
+          Merge keeps the higher counts per question, the streak from the copy with more answers and
+          the more advanced card schedule, so importing the same code twice changes nothing. Replace
+          discards the current progress{sync.key ? ", on every synced device" : ""}.
         </p>
       </div>
     </div>
