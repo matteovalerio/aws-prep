@@ -8,9 +8,11 @@ import {
   readQuestion,
   updateQuestion,
 } from "../../../../../../study-api";
+import { findUnsaved, forgetUnsaved, keepUnsaved } from "./unsaved-answers";
 
 type Action = "load" | "answer" | "flag" | "end";
-type Problem = Action | "signedOut";
+/** "earlierAnswer": the question already had another answer, which stays. */
+type Problem = Action | "signedOut" | "earlierAnswer";
 
 /** A chosen answer, final only once the server has it. */
 interface Draft {
@@ -29,7 +31,10 @@ export function usePractice(session: SessionState, onEnded: () => void) {
   const [marks, setMarks] = useState(session.questions);
   const [position, setPosition] = useState(() => firstUnanswered(session));
   const [question, setQuestion] = useState<SessionQuestion | null>(null);
-  const [draft, setDraft] = useState(NO_DRAFT);
+  const [draft, setDraft] = useState(() => {
+    const answer = findUnsaved(id, position);
+    return answer === null ? NO_DRAFT : { answer, isComplete: true, isConfirmed: true };
+  });
   const [busy, setBusy] = useState<Action | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
 
@@ -46,10 +51,9 @@ export function usePractice(session: SessionState, onEnded: () => void) {
     );
   }, []);
 
-  /** A conflict means that the session went on elsewhere, or that it ended. */
   const fail = useCallback(
     (action: Action, error: unknown) => {
-      if (action === "load" && isConflict(error)) onEnded();
+      if (isConflict(error)) onEnded();
       else setProblem(isSignedOut(error) ? "signedOut" : action);
     },
     [onEnded],
@@ -92,14 +96,18 @@ export function usePractice(session: SessionState, onEnded: () => void) {
       show(await updateQuestion(id, position, { answer: draft.answer }));
     } catch (error) {
       if (!isConflict(error)) throw error;
-      // It already has an answer: from another tab, or from a try that seemed to fail.
-      await load();
+      // It has another answer, from another tab or from a try that seemed to fail. If instead
+      // the session has ended, this fails with a conflict too.
+      show(await readQuestion(id, position));
+      setProblem("earlierAnswer");
     }
+    forgetUnsaved(id, position);
   };
 
   const confirm = async () => {
     if (busy || !draft.isComplete || question?.outcome) return;
     setDraft({ ...draft, isConfirmed: true });
+    keepUnsaved(id, position, draft.answer);
     await run("answer", saveAnswer);
   };
 
@@ -110,10 +118,12 @@ export function usePractice(session: SessionState, onEnded: () => void) {
     draft,
     isUnsaved,
     busy,
-    problem,
+    /** An answer still to save matters more than anything else that failed since. */
+    problem: isUnsaved && busy !== "answer" && problem !== "signedOut" ? "answer" : problem,
     choose(answer: unknown, isComplete: boolean) {
       if (busy === "answer") return;
       setDraft({ answer, isComplete, isConfirmed: false });
+      forgetUnsaved(id, position);
       setProblem(null);
     },
     confirm,

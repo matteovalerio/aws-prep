@@ -19,7 +19,7 @@ export function PracticeMistakes({
   return (
     <>
       <Button
-        disabled={starting}
+        aria-disabled={starting}
         onClick={() => start({ kind: "mistakes", certificationId, session: sessionId })}
       >
         {starting ? t("starting") : t("start", { count })}

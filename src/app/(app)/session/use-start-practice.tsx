@@ -27,6 +27,7 @@ export function useStartPractice(): {
   const [problem, setProblem] = useState<Problem | null>(null);
 
   const start = async (request: SessionRequest) => {
+    if (starting) return;
     setStarting(true);
     try {
       router.push(runPath(await startSession(request)));

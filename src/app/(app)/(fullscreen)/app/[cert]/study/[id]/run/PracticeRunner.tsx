@@ -8,6 +8,9 @@ import { PracticeQuestion } from "./PracticeQuestion";
 import type { PracticeRunProps } from "./PracticeRun";
 import { usePractice } from "./use-practice";
 
+/** An Enter pressed twice must not skip the correction: there is no way back to it. */
+const MIN_READING_MS = 600;
+
 export function PracticeRunner({
   certificationId,
   domains,
@@ -40,12 +43,21 @@ export function PracticeRunner({
     if (await practice.end("quit")) router.replace(sectionPath(certificationId, "study"));
   };
 
+  const hasOutcome = Boolean(question?.outcome);
+  const outcomeShownAt = useRef(0);
+  useEffect(() => {
+    if (hasOutcome) outcomeShownAt.current = Date.now();
+  }, [hasOutcome]);
+  const goOnUnlessTooSoon = () => {
+    if (Date.now() - outcomeShownAt.current >= MIN_READING_MS) goOn();
+  };
+
   useQuestionKeys({
-    onEnter: question?.outcome ? goOn : confirm,
+    onEnter: hasOutcome ? goOnUnlessTooSoon : confirm,
     onFlag: practice.toggleFlag,
   });
 
-  const canRetry = isUnsaved && problem === "answer";
+  const canRetry = isUnsaved && problem === "answer" && busy === null;
   useEffect(() => {
     if (!canRetry) return;
     window.addEventListener("online", practice.confirm);
