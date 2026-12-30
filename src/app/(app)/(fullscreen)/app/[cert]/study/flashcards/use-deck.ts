@@ -19,6 +19,8 @@ export function useDeck(certificationId: string) {
   const [loaded, setLoaded] = useState<BrowserCards | null>(null);
   const [ahead, setAhead] = useState(false);
   const [saving, setSaving] = useState(false);
+  /** The next card: the button just used is gone. */
+  const [takesFocus, setTakesFocus] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
 
   const load = useCallback(
@@ -49,12 +51,14 @@ export function useDeck(certificationId: string) {
   };
 
   const rate = async (rating: Rating) => {
-    const [{ source, id }] = run.queue;
+    const [{ source, id, review }] = run.queue;
+    setTakesFocus(true);
     setSaving(true);
     setProblem(null);
     try {
-      const { box } = await rateCard({ certificationId, card: { source, id }, rating });
-      goOn(rateFirst(run, rating, box));
+      const card = { source, id };
+      const reps = review?.reps ?? 0;
+      goOn(rateFirst(run, rating, await rateCard({ certificationId, card, rating, reps })));
     } catch (error) {
       if (isGone(error)) goOn(skipFirst(run));
       else setProblem(isSignedOut(error) ? "signedOut" : "save");
@@ -67,13 +71,15 @@ export function useDeck(certificationId: string) {
     setRun(newRun());
     setLoaded(null);
     setAhead(true);
+    setTakesFocus(true);
     load(true);
   };
 
   const reload = () => {
+    setTakesFocus(true);
     setProblem(null);
     load(ahead);
   };
 
-  return { run, loaded, saving, problem, rate, studyAhead, reload };
+  return { run, loaded, saving, takesFocus, problem, rate, studyAhead, reload };
 }

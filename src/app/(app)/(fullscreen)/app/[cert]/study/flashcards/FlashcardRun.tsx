@@ -19,7 +19,8 @@ export function FlashcardRun({
   cardLocale: string;
 }) {
   const t = useTranslations("FlashcardRun");
-  const { run, loaded, saving, problem, rate, studyAhead, reload } = useDeck(certificationId);
+  const { run, loaded, saving, takesFocus, problem, rate, studyAhead, reload } =
+    useDeck(certificationId);
   const card = run.queue.at(0);
 
   return (
@@ -57,7 +58,7 @@ export function FlashcardRun({
             card={card}
             domains={domains}
             locale={cardLocale}
-            takesFocus={run.turns > 0}
+            takesFocus={takesFocus}
             busy={saving}
             onRate={rate}
           />

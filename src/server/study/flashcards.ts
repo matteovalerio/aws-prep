@@ -20,7 +20,7 @@ import { ApiError } from "../api";
 import { flashcard, flashcardReview, question, questionVersion } from "../db/schema";
 import type { Database } from "../db/types";
 import { readHistory } from "./history";
-import { findCertification, submitExpiredExams } from "./sessions";
+import { findCertification, readQuestionsBeingAsked, submitExpiredExams } from "./sessions";
 
 export async function getCardsToStudy(
   db: Database,
@@ -43,7 +43,7 @@ export async function getCardsToStudy(
 export async function rateCard(
   db: Database,
   userId: string,
-  { certificationId, card, rating }: CardRating,
+  { certificationId, card, rating, reps: repsSeen }: CardRating,
   now = new Date(),
 ): Promise<CardReview> {
   return db.transaction(async tx => {
@@ -54,7 +54,10 @@ export async function rateCard(
       throw new ApiError("not_found");
     }
 
-    const { box, dueAt, reps, lapses } = await lockReview(tx, userId, id, card, now);
+    const review = await lockReview(tx, userId, id, card, now);
+    if (repsSeen !== undefined && review.reps > repsSeen) return review;
+
+    const { box, dueAt, reps, lapses } = review;
     const current = { box, due: dueAt.getTime(), reps, lapses };
     const { due, ...next } = srsNext(current, rating, now.getTime());
     const [saved] = await tx
@@ -67,7 +70,7 @@ export async function rateCard(
 }
 
 /** The cards of the certification, then one for each published question the learner has
-    ever got wrong. */
+    ever got wrong. Those of the open session are left out: they would give the answer. */
 export async function readDeck(
   db: Database,
   userId: string,
@@ -87,6 +90,7 @@ export async function readDeck(
         eq(questionVersion.status, "published"),
       ),
     );
+  const beingAsked = await readQuestionsBeingAsked(db, userId, certificationId);
   const reviews = await db
     .select()
     .from(flashcardReview)
@@ -103,7 +107,7 @@ export async function readDeck(
       review: ofFlashcard.get(id) ?? null,
     })),
     ...questions
-      .filter(({ id }) => (history.get(id)?.lapses ?? 0) > 0)
+      .filter(({ id }) => (history.get(id)?.lapses ?? 0) > 0 && !beingAsked.has(id))
       .map(({ id }) => ({
         source: "question" as const,
         id,

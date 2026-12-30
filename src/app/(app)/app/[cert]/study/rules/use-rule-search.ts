@@ -4,27 +4,35 @@ import { isSignedOut, readRules } from "../../../../study-api";
 
 const TYPING_PAUSE_MS = 300;
 
+/** How a search ended, and which one it was: the learner may have moved on since. */
+interface Outcome {
+  search: string;
+  problem: "failed" | "signedOut" | null;
+}
+
 /** Searches on the server, which also looks in the questions the learner already knows. */
 export function useRuleSearch(certificationId: string, allRules: Rule[]) {
-  const [search, setSearch] = useState("");
+  const [text, setText] = useState("");
   const [domain, setDomain] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [found, setFound] = useState(allRules);
-  const [problem, setProblem] = useState<"failed" | "signedOut" | null>(null);
-  const term = search.trim();
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const term = text.trim();
   const isFiltered = term !== "" || domain !== null;
+  const search = JSON.stringify([term, domain, attempt]);
+  const isOver = outcome?.search === search;
 
-  // `attempt` repeats a search that failed.
   useEffect(() => {
     if (!isFiltered) return;
     let outdated = false;
     const show = (rules: Rule[]) => {
       if (outdated) return;
       setFound(rules);
-      setProblem(null);
+      setOutcome({ search, problem: null });
     };
     const fail = (error: unknown) => {
-      if (!outdated) setProblem(isSignedOut(error) ? "signedOut" : "failed");
+      if (outdated) return;
+      setOutcome({ search, problem: isSignedOut(error) ? "signedOut" : "failed" });
     };
     const timer = setTimeout(
       () => readRules(certificationId, term, domain).then(show, fail),
@@ -34,15 +42,17 @@ export function useRuleSearch(certificationId: string, allRules: Rule[]) {
       outdated = true;
       clearTimeout(timer);
     };
-  }, [certificationId, term, domain, isFiltered, attempt]);
+  }, [certificationId, term, domain, isFiltered, search]);
 
   return {
-    search,
-    setSearch,
+    text,
+    setText,
     domain,
     setDomain,
+    /** Those of the previous search while `searching`. */
     rules: isFiltered ? found : allRules,
-    problem: isFiltered ? problem : null,
+    searching: isFiltered && !isOver,
+    problem: isFiltered && isOver ? outcome.problem : null,
     retry: () => setAttempt(count => count + 1),
   };
 }

@@ -76,7 +76,7 @@ export async function readCards(certificationId: string, ahead: boolean): Promis
 }
 
 export const rateCard = (rating: CardRating) =>
-  call<Pick<CardReview, "box">>("POST", "/api/flashcards/ratings", rating);
+  call<Pick<CardReview, "box" | "reps">>("POST", "/api/flashcards/ratings", rating);
 
 export const readRules = (certificationId: string, search: string, domain: string | null) =>
   call<Rule[]>(

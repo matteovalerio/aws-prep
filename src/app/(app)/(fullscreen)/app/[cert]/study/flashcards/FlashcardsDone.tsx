@@ -1,8 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { formatDay } from "@/i18n/format-day";
-import { type DeckRun, summarize } from "@/lib/study/deck-run";
-import type { CardId } from "@/lib/study/flashcards";
+import { type DeckRun, type RunCard, summarize } from "@/lib/study/deck-run";
 import { Button, ButtonLink } from "@/ui/Button";
 import { sectionPath } from "../../../../../app/sections";
 
@@ -17,7 +16,7 @@ export function FlashcardsDone({
   onStudyAhead,
 }: {
   certificationId: string;
-  run: DeckRun<CardId>;
+  run: DeckRun<RunCard>;
   /** Cards in the whole deck. */
   total: number;
   nextDueAt: Date | null;

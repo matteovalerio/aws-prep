@@ -125,6 +125,15 @@ describe("the deck", () => {
     });
   });
 
+  it("hides the cards of the questions being asked", async () => {
+    await finish(ada, await answerAll(ada, 0), "submit");
+    const { id } = await started(ada, { ...practice, length: 20 });
+    expect((await cardsOf(ada)).total).toBe(2);
+    expect((await rate(ada, { source: "question", id: "q3" }, "good")).status).toBe(404);
+    await finish(ada, id, "quit");
+    expect((await cardsOf(ada)).total).toBe(22);
+  });
+
   it("gets the questions of a mock exam that ran out of time", async () => {
     await started(ada, exam);
     setClock("2027-01-10T10:21:00Z");
@@ -202,6 +211,14 @@ describe("rating a card", () => {
     await Promise.all([rated(ada, c0, "good"), rated(ada, c0, "good")]);
     const reviews = await db.select().from(flashcardReview);
     expect(reviews.map(r => [r.flashcardId, r.box, r.reps])).toEqual([["c0", 2, 2]]);
+  });
+
+  it("counts once when the answer is lost and the rating sent again", async () => {
+    const rateFirstTime = () =>
+      postRating(send("POST", ada, { certificationId, card: c0, rating: "good", reps: 0 }));
+    const first = await (await rateFirstTime()).json();
+    expect(await (await rateFirstTime()).json()).toEqual(first);
+    expect(first).toMatchObject({ box: 1, reps: 1 });
   });
 
   it("works on the card of a missed question, and only once it is in the deck", async () => {

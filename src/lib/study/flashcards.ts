@@ -25,6 +25,8 @@ export const cardRating = z.strictObject({
   certificationId,
   card: cardId,
   rating: z.enum(RATINGS),
+  /** Of the card as shown. If it was rated since then, this rating is a repeat and does not count. */
+  reps: z.int().nonnegative().optional(),
 });
 
 export type CardRating = z.infer<typeof cardRating>;

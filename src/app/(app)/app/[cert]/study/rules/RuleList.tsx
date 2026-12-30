@@ -1,6 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
+import { flushSync } from "react-dom";
 import { groupRules, type Rule, type RuleGroup } from "@/lib/study/rules";
 import { Button } from "@/ui/Button";
 import { TextField } from "@/ui/Field";
@@ -23,10 +25,11 @@ export function RuleList({
   ruleLocale: string;
 }) {
   const t = useTranslations("RuleList");
-  const { search, setSearch, domain, setDomain, rules, problem, retry } = useRuleSearch(
+  const { text, setText, domain, setDomain, rules, searching, problem, retry } = useRuleSearch(
     certificationId,
     allRules,
   );
+  const status = useRef<HTMLParagraphElement>(null);
   const domainLabels = new Map(domains.map(({ key, label }) => [key, label]));
 
   return (
@@ -38,8 +41,8 @@ export function RuleList({
             type="search"
             placeholder={t("placeholder")}
             maxLength={100}
-            value={search}
-            onChange={event => setSearch(event.target.value)}
+            value={text}
+            onChange={event => setText(event.target.value)}
           />
         </div>
         <fieldset className="flex min-w-0 flex-wrap gap-2">
@@ -54,18 +57,31 @@ export function RuleList({
           ))}
         </fieldset>
       </search>
+      <p
+        ref={status}
+        tabIndex={-1}
+        role="status"
+        className="text-small text-ink-muted outline-none empty:hidden"
+      >
+        {searching && t("searching")}
+        {!searching && !problem && t(rules.length > 0 ? "count" : "none", { count: rules.length })}
+      </p>
       {problem ? (
         <div role="alert" className="flex flex-wrap items-center gap-3">
           <p>{t(problem)}</p>
-          <Button variant="secondary" onClick={retry}>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              // This button is about to go. The status is empty until the page updates.
+              flushSync(retry);
+              status.current?.focus();
+            }}
+          >
             {t("retry")}
           </Button>
         </div>
       ) : (
-        <>
-          <p role="status" className="text-small text-ink-muted">
-            {rules.length > 0 ? t("count", { count: rules.length }) : t("none")}
-          </p>
+        <div className={`flex flex-col gap-5 ${searching ? "opacity-50" : ""}`}>
           {groupRules(rules).map(group => (
             <TaskRules
               key={`${group.domain}/${group.task}`}
@@ -79,7 +95,7 @@ export function RuleList({
               locale={ruleLocale}
             />
           ))}
-        </>
+        </div>
       )}
     </>
   );

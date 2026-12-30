@@ -351,11 +351,14 @@
     "otherRules": "Altre regole",
     "failed": "La ricerca non è riuscita. Controlla la connessione.",
     "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "searching": "Cerco…"
   },
   "StudyPage": {
-    "ready": "Già disponibili qui",
-    "flashcards": "Flashcard",
-    "rules": "Regole da ricordare"
+    "title": "Flashcard e regole da ricordare",
+    "flashcards": "Apri le flashcard",
+    "rules": "Apri le regole da ricordare",
+    "signedOut": "Qui si aprono con un account, ma l'accesso non è ancora aperto. Nel frattempo le trovi nella versione attuale dell'app.",
+    "notReady": "Per questa certificazione non sono ancora disponibili qui. Nel frattempo le trovi nella versione attuale dell'app."
   }
 }

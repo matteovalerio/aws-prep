@@ -28,7 +28,6 @@ export function Flashcard({
   domains: { key: string; label: string }[];
   /** Language of the card. */
   locale: string;
-  /** For the cards after the first: the button just used is gone. */
   takesFocus: boolean;
   busy: boolean;
   onRate: (rating: Rating) => void;

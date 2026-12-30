@@ -109,7 +109,8 @@ e un test controlla che i due risultati coincidano.
 Il mazzo contiene le flashcard della certificazione (`source: "flashcard"`) e una carta
 per ogni domanda pubblicata sbagliata almeno una volta (`source: "question"`). La carta
 di una domanda entra nel mazzo quando la sessione è conclusa e ci resta anche dopo
-averla indovinata.
+averla indovinata. Le domande della sessione aperta non hanno la carta: conterrebbe la
+risposta.
 
 `GET /api/flashcards` restituisce al massimo 20 carte: prima quelle scadute, da quella
 che aspetta da più tempo, poi le nuove in ordine casuale, infine quelle ancora al primo
@@ -131,8 +132,10 @@ Per valutare una carta:
 
 `rating` è `again`, `hard`, `good` o `easy`. La risposta contiene il nuovo livello
 (`box`) e la scadenza (`dueAt`), calcolati con `src/lib/srs.ts` come nell'app attuale.
-Ogni richiesta è un ripasso in più: la schermata deve evitare i doppi invii. Una carta
-che non è nel mazzo dà 404.
+Ogni richiesta è un ripasso in più. Per poterla ripetere senza contarla due volte, per
+esempio se la risposta si è persa, si aggiunge `reps`, il numero di ripassi della carta
+mostrata (0 se è nuova): se nel frattempo è aumentato, la carta resta com'è. Una carta che
+non è nel mazzo dà 404.
 
 ## Regole da ricordare
 

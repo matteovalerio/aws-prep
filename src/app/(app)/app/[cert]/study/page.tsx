@@ -10,10 +10,11 @@ export const generateMetadata = () => sectionMetadata("study");
 export default async function StudyPage({ params }: { params: Promise<{ cert: string }> }) {
   const { cert } = await params;
   const t = await getTranslations("StudyPage");
+  const { status } = await findStudyAccess(cert);
   return (
     <SectionPlaceholder section="study" oldPath={`/${cert}/practice`}>
-      {(await findStudyAccess(cert)) && (
-        <Card title={t("ready")}>
+      <Card title={t("title")}>
+        {status === "ready" ? (
           <ul className="flex flex-col gap-1">
             <li>
               <Link href={flashcardsPath(cert)} className="inline-flex min-h-11 items-center">
@@ -26,8 +27,10 @@ export default async function StudyPage({ params }: { params: Promise<{ cert: st
               </Link>
             </li>
           </ul>
-        </Card>
-      )}
+        ) : (
+          <p className="text-ink-soft">{t(status)}</p>
+        )}
+      </Card>
     </SectionPlaceholder>
   );
 }
