@@ -98,7 +98,7 @@ const question = z
       report(["type"], `must be one of: ${Object.keys(questionTypes).join(", ")}`);
       return;
     }
-    for (const issue of type.safeParse(q, { error: explain }).error?.issues ?? [])
+    for (const issue of type.schema.safeParse(q, { error: explain }).error?.issues ?? [])
       report(issue.path, issue.message);
     for (const [language, { content }] of Object.entries(q.translations)) {
       if (content) reportTranslatedContent({ ...q, type, language, translated: content }, report);
@@ -122,7 +122,7 @@ function reportTranslatedContent(question: TranslatedContent, report: Report): v
     report([...at, "content"], "may differ from the original only in texts");
     return;
   }
-  const { error } = type.safeParse({ content: translated, solution }, { error: explain });
+  const { error } = type.schema.safeParse({ content: translated, solution }, { error: explain });
   for (const issue of error?.issues ?? []) report([...at, ...issue.path], issue.message);
 }
 

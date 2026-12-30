@@ -12,24 +12,33 @@ const options = z
 
 const correct = z.array(z.string()).refine(areUnique, "duplicate correct options");
 
-type Choice = {
-  content: { options: { id: string }[] };
-  solution: { correct: string[] };
-};
+interface Content {
+  options: { id: string; text: string }[];
+  pick?: number;
+}
+
+interface Solution {
+  correct: string[];
+}
+
+interface Choice {
+  content: Content;
+  solution: Solution;
+}
 
 const correctOptionsExist = ({ content, solution }: Choice): boolean =>
   solution.correct.every(id => content.options.some(o => o.id === id));
 
 const unknownOption = { path: ["solution", "correct"], error: "unknown option" };
 
-export const singleChoice = z
+const singleChoiceSchema = z
   .object({
     content: z.strictObject({ options }),
     solution: z.strictObject({ correct: correct.length(1, "needs exactly one correct option") }),
   })
   .refine(correctOptionsExist, unknownOption);
 
-export const multipleChoice = z
+const multipleChoiceSchema = z
   .object({
     /** `pick` tells the learner how many options to choose. */
     content: z.strictObject({ options, pick: z.int().min(2) }),
@@ -44,3 +53,35 @@ export const multipleChoice = z
     path: ["solution", "correct"],
     error: "must have as many correct options as `pick`",
   });
+
+/** "1" for the option shown first, "2" for the second and so on. */
+const learnerId = (order: string[], id: string): string => String(order.indexOf(id) + 1);
+
+const choice = {
+  itemIds: ({ options }: Content) => options.map(o => o.id),
+
+  forLearner({ options, pick }: Content, order: string[]) {
+    const textOf = new Map(options.map(o => [o.id, o.text]));
+    return {
+      pick,
+      options: order.map(id => ({ id: learnerId(order, id), text: textOf.get(id) })),
+    };
+  },
+
+  /** Fewer options than `pick` are accepted: the answer is wrong, but it is an answer. */
+  answerSchema: ({ pick = 1 }: Content, order: string[]) =>
+    z
+      .array(z.enum(order.map(id => learnerId(order, id))))
+      .min(1)
+      .max(pick)
+      .refine(areUnique)
+      .transform(chosen => order.filter(id => chosen.includes(learnerId(order, id)))),
+
+  answerForLearner: (answer: string[], order: string[]) => answer.map(id => learnerId(order, id)),
+
+  isCorrect: ({ correct: expected }: Solution, answer: string[]) =>
+    answer.length === expected.length && answer.every(id => expected.includes(id)),
+};
+
+export const singleChoice = { schema: singleChoiceSchema, ...choice };
+export const multipleChoice = { schema: multipleChoiceSchema, ...choice };

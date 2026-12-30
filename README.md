@@ -36,7 +36,8 @@ database, account e API, vedi le
 [regole di architettura](docs/architettura.md). Per il database, vedi
 [docs/database.md](docs/database.md). Per account e ruoli, vedi
 [docs/accesso.md](docs/accesso.md). Per importare domande, vedi il
-[formato di una certificazione](docs/formato-certificazione.md).
+[formato di una certificazione](docs/formato-certificazione.md). Per le sessioni di
+studio, vedi [docs/sessioni.md](docs/sessioni.md).
 
 ## Struttura
 
@@ -60,12 +61,14 @@ src/
   app/api/sync/[cert]/      endpoint di sync
   app/api/auth/[...all]/    endpoint di Better Auth: link via email, uscita
   app/api/preferences/      preferenze dell'account
+  app/api/study-sessions/   sessioni di studio: domande una alla volta, senza soluzione
   lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
   server/                   storage del sync (Upstash Redis, o memoria in sviluppo)
     content/                import di una certificazione nel database
     api.ts                  formato comune di risposte ed errori delle API
     auth/                   accesso, utente corrente e ruoli
     account/                preferenze dell'utente
+    study/                  sessioni di studio e risposte
     db/                     connessione a Postgres, tabelle, database di test
   state/                    context React: certificazione, progressi, sessione, sync remoto
   types/                    modello dei dati

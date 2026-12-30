@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { certificationId } from "./certification-id";
 
 export const THEMES = ["system", "light", "dark"] as const;
 
@@ -11,8 +12,6 @@ function isLanguageTag(value: string): boolean {
 }
 
 const languageTag = z.string().max(35).refine(isLanguageTag);
-
-const certificationId = z.string().regex(/^[a-z0-9-]+$/);
 
 /** From 2000 on: Postgres has no year 0, which ISO dates allow. */
 const examDate = z.iso.date().refine(day => day >= "2000-01-01");

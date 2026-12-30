@@ -1,9 +1,9 @@
 # Formato di una certificazione
 
 Una certificazione si importa nel database da un file JSON, senza toccare il
-codice. L'app legge ancora i contenuti da `src/certifications/`: passerà al
-database con le issue [#12](https://github.com/matteovalerio/aws-prep/issues/12)
-e [#15](https://github.com/matteovalerio/aws-prep/issues/15).
+codice. Le [sessioni di studio](sessioni.md) usano il database; l'app attuale
+legge ancora da `src/certifications/`, fino alla issue
+[#15](https://github.com/matteovalerio/aws-prep/issues/15).
 
 ## Comandi
 

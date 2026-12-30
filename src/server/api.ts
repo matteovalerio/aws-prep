@@ -67,7 +67,11 @@ function parseJson(text: string): unknown {
 }
 
 export async function readJson<T>(request: Request, schema: ZodType<T>): Promise<T> {
-  const result = schema.safeParse(parseJson(await readBody(request)));
+  return parseInput(parseJson(await readBody(request)), schema);
+}
+
+export function parseInput<T>(input: unknown, schema: ZodType<T>): T {
+  const result = schema.safeParse(input);
   if (result.success) return result.data;
   const issues = result.error.issues.map(({ path, code }) => ({ path: path.join("."), code }));
   throw new ApiError("invalid_input", issues);
