@@ -32,8 +32,9 @@ export async function updatePreferences(
         .values({ userId, ...settings })
         .onConflictDoUpdate({ target: userPreference.userId, set: settings });
     }
-    for (const [certificationId, examDate] of Object.entries(examDates)) {
-      await saveExamDate(tx, userId, certificationId, examDate);
+    // Always in the same order, or two devices saving together could deadlock.
+    for (const certificationId of Object.keys(examDates).sort()) {
+      await saveExamDate(tx, userId, certificationId, examDates[certificationId]);
     }
     return getPreferences(tx, userId);
   });
