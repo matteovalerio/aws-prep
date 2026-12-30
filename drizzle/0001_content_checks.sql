@@ -1,0 +1,2 @@
+ALTER TABLE "flashcard" ADD CONSTRAINT "flashcard_id_transferable" CHECK ("flashcard"."id" ~ '^[^:.\x3b]+$');--> statement-breakpoint
+ALTER TABLE "question_version_translation" ADD CONSTRAINT "question_version_translation_complete" CHECK ("question_version_translation"."explanation" ~ '[^[:space:]]' and "question_version_translation"."takeaway" ~ '[^[:space:]]');

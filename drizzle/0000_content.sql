@@ -70,8 +70,7 @@ CREATE TABLE "flashcard" (
 	"category" text NOT NULL,
 	"front" text NOT NULL,
 	"back" text NOT NULL,
-	CONSTRAINT "flashcard_certification_id_id_pk" PRIMARY KEY("certification_id","id"),
-	CONSTRAINT "flashcard_id_transferable" CHECK ("flashcard"."id" ~ '^[^:.\x3b]+$')
+	CONSTRAINT "flashcard_certification_id_id_pk" PRIMARY KEY("certification_id","id")
 );
 --> statement-breakpoint
 CREATE TABLE "flashcard_translation" (
@@ -136,8 +135,7 @@ CREATE TABLE "question_version_translation" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_by" text,
 	CONSTRAINT "question_version_translation_pk" PRIMARY KEY("certification_id","question_id","version","locale"),
-	CONSTRAINT "question_version_translation_prompt_with_content" CHECK (("question_version_translation"."prompt" is null) = ("question_version_translation"."content" is null)),
-	CONSTRAINT "question_version_translation_complete" CHECK ("question_version_translation"."explanation" ~ '[^[:space:]]' and "question_version_translation"."takeaway" ~ '[^[:space:]]')
+	CONSTRAINT "question_version_translation_prompt_with_content" CHECK (("question_version_translation"."prompt" is null) = ("question_version_translation"."content" is null))
 );
 --> statement-breakpoint
 CREATE TABLE "task" (
