@@ -1,26 +1,24 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 import { SelectField } from "./Field";
 import { currentTheme, setTheme, subscribeToTheme, type Theme } from "./theme";
 
-const LABELS: Record<Theme, string> = {
-  system: "Automatico (come il dispositivo)",
-  light: "Chiaro",
-  dark: "Scuro",
-};
+const OPTIONS: Theme[] = ["system", "light", "dark"];
 
 export function ThemeSelect() {
+  const t = useTranslations("ThemeSelect");
   const theme = useSyncExternalStore(subscribeToTheme, currentTheme, () => "system");
   return (
     <SelectField
-      label="Tema"
+      label={t("label")}
       value={theme}
       onChange={event => setTheme(event.target.value as Theme)}
     >
-      {Object.entries(LABELS).map(([option, label]) => (
+      {OPTIONS.map(option => (
         <option key={option} value={option}>
-          {label}
+          {t(option)}
         </option>
       ))}
     </SelectField>

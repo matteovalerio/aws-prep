@@ -41,6 +41,7 @@ Sul server si usano le funzioni di `src/server/auth/current-user.ts`:
 | Funzione | Senza accesso | Studente | Admin |
 | --- | --- | --- | --- |
 | `getCurrentUser` | `null` | utente | utente |
+| `getPageUser`, per pagine e layout | `null` | utente | utente |
 | `requireUser` | 401 | utente | utente |
 | `requireAdmin` | 401 | 403 | utente |
 

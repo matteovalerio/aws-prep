@@ -1,0 +1,50 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { startTransition, useOptimistic, useState } from "react";
+import { chooseLocale } from "@/i18n/actions";
+import { LOCALES, type Locale } from "@/i18n/locales";
+import { SelectField } from "./Field";
+
+/** The language's name in that language, so that anyone can find their own. */
+function ownName(locale: Locale): string {
+  const name = new Intl.DisplayNames(locale, { type: "language" }).of(locale) ?? locale;
+  return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+}
+
+export function LanguageSelect() {
+  const t = useTranslations("LanguageSelect");
+  const locale = useLocale();
+  const [selected, setSelected] = useOptimistic(locale);
+  const [failed, setFailed] = useState(false);
+
+  const choose = (choice: Locale) =>
+    startTransition(async () => {
+      setSelected(choice);
+      setFailed(false);
+      try {
+        await chooseLocale(choice);
+      } catch {
+        setFailed(true);
+      }
+    });
+
+  return (
+    <div>
+      <SelectField
+        label={t("label")}
+        value={selected}
+        onChange={event => choose(event.target.value as Locale)}
+      >
+        {LOCALES.map(option => (
+          <option key={option} value={option} lang={option}>
+            {ownName(option)}
+          </option>
+        ))}
+      </SelectField>
+      <p role="status" className="text-small text-on-warning-soft not-empty:mt-1.5">
+        {failed && t("saveFailed")}
+      </p>
+    </div>
+  );
+}
