@@ -17,6 +17,8 @@ export interface QuestionType {
   answerForLearner(answer: unknown, order: string[]): unknown;
   /** The solution, with the learner's ids. */
   solutionForLearner(solution: unknown, order: string[]): unknown;
+  /** The right answer in words, one line each, for the back of a flashcard. */
+  solutionTexts(content: unknown, solution: unknown): string[];
   /** From 0 (wrong) to 1 (right), or null if someone has to evaluate the answer later. */
   grade(solution: unknown, answer: unknown): number | null;
   /** Ids of the items a saved answer uses, to count how often each one is chosen. */
