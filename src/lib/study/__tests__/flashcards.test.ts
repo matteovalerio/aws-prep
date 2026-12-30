@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CARDS_PER_REQUEST, chooseCards, countDue, type DeckCard, nextDueAt } from "../flashcards";
+import {
+  CARDS_PER_REQUEST,
+  chooseCards,
+  countDue,
+  type DeckCard,
+  daysUntilBack,
+  nextDueAt,
+  RATINGS,
+} from "../flashcards";
 
 const day = (n: number) => new Date(Date.UTC(2027, 0, n));
 const NOW = day(10);
@@ -49,4 +57,12 @@ describe("the cards to study", () => {
 
 it("has no next date when every card is due", () => {
   expect(nextDueAt([fresh("new"), rated("late", day(5))], NOW)).toBeNull();
+});
+
+it("tells in how many days a card comes back for each rating", () => {
+  const days = (box: number | null) =>
+    RATINGS.map(rating => daysUntilBack(box === null ? null : { box }, rating));
+  expect(days(null)).toEqual([0, 0, 1, 3]);
+  expect(days(2)).toEqual([0, 3, 7, 21]);
+  expect(days(4)).toEqual([0, 21, 21, 21]);
 });

@@ -1,17 +1,10 @@
 import "server-only";
 import { and, asc, eq } from "drizzle-orm";
 import { findRules, type Rule, type RulesQuery } from "@/lib/study/rules";
-import {
-  domain,
-  question,
-  questionVersion,
-  studySession,
-  studySessionQuestion,
-  task,
-} from "../db/schema";
+import { domain, question, questionVersion, task } from "../db/schema";
 import type { Database } from "../db/types";
 import { readHistory } from "./history";
-import { findCertification, submitExpiredExams } from "./sessions";
+import { findCertification, readQuestionsBeingAsked, submitExpiredExams } from "./sessions";
 
 /** Rules of the published questions, in the order of domains and tasks. */
 export async function listRules(
@@ -66,16 +59,7 @@ async function readKnownQuestions(
   certificationId: string,
 ): Promise<Set<string>> {
   const history = await readHistory(db, userId, certificationId);
-  const beingAsked = await db
-    .select({ id: studySessionQuestion.questionId })
-    .from(studySessionQuestion)
-    .innerJoin(studySession, eq(studySession.id, studySessionQuestion.sessionId))
-    .where(
-      and(
-        eq(studySession.userId, userId),
-        eq(studySession.certificationId, certificationId),
-        eq(studySession.status, "open"),
-      ),
-    );
-  return new Set(history.keys()).difference(new Set(beingAsked.map(q => q.id)));
+  return new Set(history.keys()).difference(
+    await readQuestionsBeingAsked(db, userId, certificationId),
+  );
 }

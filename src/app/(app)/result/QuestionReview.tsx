@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { SessionResult } from "@/lib/study/results";
 import { questionsToReview, REVIEW_FILTERS } from "@/lib/study/review";
 import { Card } from "@/ui/Card";
+import { FilterButton } from "@/ui/FilterButton";
 import { ReviewedQuestion } from "./ReviewedQuestion";
 
 /** The questions of a completed session, to open one by one. */
@@ -31,15 +32,9 @@ export function QuestionReview({
         <p className="text-compact text-ink-muted">{t("order")}</p>
         <div className="flex flex-wrap gap-2">
           {lists.map(({ name, list }) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={name === filter}
-              onClick={() => setFilter(name)}
-              className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-3.5 text-small text-ink-soft aria-pressed:border-accent-line aria-pressed:bg-accent-soft aria-pressed:font-semibold aria-pressed:text-on-accent-soft"
-            >
+            <FilterButton key={name} selected={name === filter} onSelect={() => setFilter(name)}>
               {t(`filters.${name}`, { count: list.length })}
-            </button>
+            </FilterButton>
           ))}
         </div>
       </div>

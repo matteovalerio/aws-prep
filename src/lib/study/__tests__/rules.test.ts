@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { findRules } from "../rules";
+import { findRules, groupRules } from "../rules";
 
 const questions = [
   { takeaway: "Decouple with SQS.", domain: "net", task: "1.1", prompt: "A queue" },
@@ -36,4 +36,23 @@ it("keeps to one domain, even for a shared rule", () => {
 
 it("never returns the prompt", () => {
   expect(JSON.stringify(findRules(questions, { search: "" }))).not.toContain("queue");
+});
+
+it("groups the rules by task, keeping the order", () => {
+  const rule = (takeaway: string, domain: string, task: string | null) => ({
+    takeaway,
+    domain,
+    task,
+  });
+  const rules = [
+    rule("a", "net", "1.1"),
+    rule("b", "net", null),
+    rule("c", "net", "1.1"),
+    rule("d", "sec", null),
+  ];
+  expect(groupRules(rules)).toEqual([
+    { domain: "net", task: "1.1", takeaways: ["a", "c"] },
+    { domain: "net", task: null, takeaways: ["b"] },
+    { domain: "sec", task: null, takeaways: ["d"] },
+  ]);
 });

@@ -217,3 +217,23 @@ function secondsLeft({ status, expiresAt }: StudySession, now: Date): number | n
   if (status !== "open") return 0;
   return Math.ceil((expiresAt.getTime() - now.getTime()) / 1000);
 }
+
+/** Ids of the questions of the open session: elsewhere nothing may help to answer them. */
+export async function readQuestionsBeingAsked(
+  db: Database,
+  userId: string,
+  certificationId: string,
+): Promise<Set<string>> {
+  const rows = await db
+    .select({ id: studySessionQuestion.questionId })
+    .from(studySessionQuestion)
+    .innerJoin(studySession, eq(studySession.id, studySessionQuestion.sessionId))
+    .where(
+      and(
+        eq(studySession.userId, userId),
+        eq(studySession.certificationId, certificationId),
+        eq(studySession.status, "open"),
+      ),
+    );
+  return new Set(rows.map(({ id }) => id));
+}

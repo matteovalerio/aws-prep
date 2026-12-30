@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import type { ExamSize } from "@/lib/study/exam-length";
 import { formatClock } from "@/lib/utils";
 import { Button } from "@/ui/Button";
+import { ProgressBar } from "@/ui/ProgressBar";
 
 const LAST_MINUTES = 5;
 
@@ -33,12 +34,7 @@ export function ExamHeader({
           <h1 className="font-sans text-small font-semibold">
             {t("position", { position, total })} · {t("exam")} · {tSize(size)}
           </h1>
-          <progress
-            aria-label={t("progress")}
-            value={position}
-            max={total}
-            className="mt-1.5 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-surface-muted [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-surface-muted [&::-webkit-progress-value]:bg-accent"
-          />
+          <ProgressBar label={t("progress")} value={position} max={total} />
         </div>
         <div className={`ml-auto text-right ${isEnding ? "text-on-warning-soft" : ""}`}>
           <span

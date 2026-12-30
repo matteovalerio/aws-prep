@@ -36,3 +36,22 @@ export function findRules(
   }
   return [...rules.values()];
 }
+
+export interface RuleGroup {
+  domain: string;
+  /** Null for the rules outside the official tasks. */
+  task: string | null;
+  takeaways: string[];
+}
+
+/** The rules of each official task, in the order in which the tasks come up. */
+export function groupRules(rules: Rule[]): RuleGroup[] {
+  const groups = new Map<string, RuleGroup>();
+  for (const { domain, task, takeaway } of rules) {
+    const key = JSON.stringify([domain, task]);
+    const group = groups.get(key) ?? { domain, task, takeaways: [] };
+    group.takeaways.push(takeaway);
+    groups.set(key, group);
+  }
+  return [...groups.values()];
+}
