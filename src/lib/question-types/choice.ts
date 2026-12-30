@@ -3,7 +3,9 @@ import { z } from "zod";
 const areUnique = (values: string[]): boolean => new Set(values).size === values.length;
 
 const options = z
-  .array(z.object({ id: z.string().min(1), text: z.string().trim().min(1) }))
+  .array(
+    z.strictObject({ id: z.string().min(1), text: z.string().trim().min(1, "must not be empty") }),
+  )
   .min(2, "needs at least two options")
   .refine(list => areUnique(list.map(o => o.id)), "duplicate option ids")
   .refine(list => areUnique(list.map(o => o.text)), "duplicate options");
@@ -31,16 +33,16 @@ const unknownOption = { path: ["solution", "correct"], error: "unknown option" }
 
 const singleChoiceSchema = z
   .object({
-    content: z.object({ options }),
-    solution: z.object({ correct: correct.length(1, "needs exactly one correct option") }),
+    content: z.strictObject({ options }),
+    solution: z.strictObject({ correct: correct.length(1, "needs exactly one correct option") }),
   })
   .refine(correctOptionsExist, unknownOption);
 
 const multipleChoiceSchema = z
   .object({
     /** `pick` tells the learner how many options to choose. */
-    content: z.object({ options, pick: z.int().min(2) }),
-    solution: z.object({ correct }),
+    content: z.strictObject({ options, pick: z.int().min(2) }),
+    solution: z.strictObject({ correct }),
   })
   .refine(correctOptionsExist, unknownOption)
   .refine(({ content }) => content.pick < content.options.length, {

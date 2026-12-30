@@ -14,7 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs"
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
+    "content:export": "tsx scripts/export-certification.ts",
+    "content:import": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/import-certification.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
@@ -43,6 +45,7 @@
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"
   }

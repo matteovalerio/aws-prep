@@ -26,6 +26,8 @@ npm run format     # formatta i file
 npm run typecheck
 npm run db:generate   # crea una migrazione dalle modifiche allo schema
 npm run db:migrate    # applica le migrazioni al database in DATABASE_URL
+npm run content:export  # scrive una certificazione in JSON
+npm run content:import  # importa una certificazione da JSON nel database
 ```
 
 Per proporre modifiche, vedi il flusso dei branch in
@@ -33,8 +35,9 @@ Per proporre modifiche, vedi il flusso dei branch in
 database, account e API, vedi le
 [regole di architettura](docs/architettura.md). Per il database, vedi
 [docs/database.md](docs/database.md). Per account e ruoli, vedi
-[docs/accesso.md](docs/accesso.md). Per le sessioni di studio, vedi
-[docs/sessioni.md](docs/sessioni.md).
+[docs/accesso.md](docs/accesso.md). Per importare domande, vedi il
+[formato di una certificazione](docs/formato-certificazione.md). Per le sessioni di
+studio, vedi [docs/sessioni.md](docs/sessioni.md).
 
 ## Struttura
 
@@ -61,6 +64,7 @@ src/
   app/api/study-sessions/   sessioni di studio: domande una alla volta, senza soluzione
   lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
   server/                   storage del sync (Upstash Redis, o memoria in sviluppo)
+    content/                import di una certificazione nel database
     api.ts                  formato comune di risposte ed errori delle API
     auth/                   accesso, utente corrente e ruoli
     account/                preferenze dell'utente
@@ -77,7 +81,7 @@ costruisce gli indici) → `ProgressProvider` (progressi salvati + valori deriva
 ## Aggiungere una certificazione
 
 1. Crea `src/certifications/<id>/` con:
-   - `meta.ts`: `id` (slug usato in URL e storage: non cambiarlo più), `code`, `name`, `vendor`;
+   - `meta.ts`: `id` (slug usato in URL e storage: non cambiarlo più), `code`, `name`, `vendor`, `locale` (lingua dell'esame);
    - `index.ts`: `export default` di un oggetto `Certification` (vedi `src/types`).
 2. Aggiungi una riga in `src/certifications/registry.ts`:
    ```ts

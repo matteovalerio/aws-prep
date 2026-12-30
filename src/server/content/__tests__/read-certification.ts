@@ -1,5 +1,4 @@
 import { and, asc, eq } from "drizzle-orm";
-import { buildBank } from "@/lib/bank";
 import type { Certification, Question } from "@/types";
 import {
   certification,
@@ -10,10 +9,8 @@ import {
   questionConcept,
   questionVersion,
   task,
-} from "../schema";
-import type { Database } from "../types";
-
-const OPTION_IDS = "abcdefghij";
+} from "@/server/db/schema";
+import type { Database } from "@/server/db/types";
 
 interface ChoiceContent {
   options: { id: string; text: string }[];
@@ -23,101 +20,7 @@ interface ChoiceSolution {
   correct: string[];
 }
 
-/** Saves a certification in today's format, every question as a published version 1. */
-export async function saveCertification(db: Database, cert: Certification): Promise<void> {
-  const { byId } = buildBank(cert).conceptIndex;
-  const certificationId = cert.id;
-
-  await db.insert(certification).values({
-    id: cert.id,
-    code: cert.code,
-    vendor: cert.vendor,
-    locale: "en",
-    name: cert.name,
-    passMark: cert.passMark,
-    examQuestions: cert.exam.questions,
-    examMinutes: cert.exam.minutes,
-    mockLengths: cert.exam.mockLengths,
-    scoringNote: cert.exam.scoringNote,
-    facts: cert.exam.facts,
-  });
-  await db.insert(domain).values(
-    cert.domains.map(({ full, ...rest }, position) => ({
-      ...rest,
-      certificationId,
-      position,
-      fullName: full,
-    })),
-  );
-  await db.insert(task).values(
-    Object.entries(cert.taskLabels).map(([code, label], position) => ({
-      certificationId,
-      code,
-      position,
-      label,
-      domainKey: cert.questions.find(q => cert.tasks[q.id] === code)!.d,
-    })),
-  );
-  await db.insert(concept).values(
-    cert.concepts.map((c, position) => ({
-      certificationId,
-      id: String(position),
-      position,
-      label: c.l,
-      keywords: c.w,
-    })),
-  );
-  await db.insert(flashcard).values(
-    cert.cards.map((c, position) => ({
-      certificationId,
-      id: `c${position}`,
-      position,
-      category: c.c,
-      front: c.f,
-      back: c.b,
-    })),
-  );
-  await db.insert(question).values(
-    cert.questions.map(q => ({
-      certificationId,
-      id: q.id,
-      domainKey: q.d,
-      taskCode: cert.tasks[q.id],
-      level: q.lvl,
-    })),
-  );
-  await db.insert(questionVersion).values(
-    cert.questions.map(q => ({
-      certificationId,
-      questionId: q.id,
-      version: 1,
-      status: "published" as const,
-      prompt: q.q,
-      explanation: q.e,
-      takeaway: q.k,
-      ...toChoice(q),
-    })),
-  );
-  await db.insert(questionConcept).values(
-    cert.questions.flatMap(q =>
-      byId[q.id].map(label => ({
-        certificationId,
-        questionId: q.id,
-        conceptId: String(cert.concepts.findIndex(c => c.l === label)),
-      })),
-    ),
-  );
-}
-
-function toChoice(q: Question) {
-  const options = q.o.map((text, i) => ({ id: OPTION_IDS[i], text }));
-  const solution = { correct: q.a.map(i => OPTION_IDS[i]) };
-  return q.multi
-    ? { type: "multiple-choice", content: { options, pick: q.a.length }, solution }
-    : { type: "single-choice", content: { options }, solution };
-}
-
-/** Rebuilds what `saveCertification` saved, except the concept snapshot: the database
+/** Rebuilds the package that was imported, except the concept snapshot: the database
     has explicit links instead, see `readConceptsByQuestion`. */
 export async function readCertification(db: Database, id: string): Promise<Certification> {
   const [row] = await db.select().from(certification).where(eq(certification.id, id));
@@ -157,6 +60,7 @@ export async function readCertification(db: Database, id: string): Promise<Certi
     code: row.code,
     name: row.name,
     vendor: row.vendor,
+    locale: row.locale,
     passMark: row.passMark,
     exam: {
       questions: row.examQuestions,

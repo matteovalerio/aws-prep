@@ -26,6 +26,8 @@ Scelti da Matte il 30 dicembre 2026.
 | Query e operazioni di un'area (#12, #13) | `src/server/<area>/` | Test su PGlite |
 | Endpoint | `src/app/api/` | Test che chiamano direttamente `GET`, `POST`… |
 | Calcoli e regole senza database | `src/lib/` | Test unitari |
+| Formato JSON di una certificazione (#9) | `src/lib/certification-file/` | Test unitari |
+| Import dei contenuti (#9) | `src/server/content/` | Test su PGlite |
 | Componenti della nuova interfaccia (#20) | `src/ui/` | Nel browser, dalla pagina `/ui` |
 | Tipi di domanda (#8, #13) | `src/lib/question-types/` | Test unitari |
 
@@ -133,6 +135,11 @@ Lo schema è diviso per area, un file ciascuna:
   l'import e l'editor. Dopo si possono aggiungere traduzioni e correggere quelle di
   spiegazione e regola; cambiare testo o opzioni già tradotti richiede una nuova
   versione.
+- **Import.** Passa da `parseCertificationFile` e `importCertification`, usate dal
+  comando e in futuro dall'area admin. Formato ed effetti sono in
+  [formato-certificazione.md](formato-certificazione.md). `updated_by` vuoto indica
+  una modifica dell'import: l'editor deve sempre scrivere l'utente, altrimenti
+  l'import può sovrascrivere la sua bozza.
 - **Opzioni tradotte.** Prima di salvarle, import ed editor controllano che abbiano
   gli stessi `id` dell'originale: il database non lo fa.
 - **Controlli.** Il database rifiuta riferimenti e valori sbagliati, il tipo di
@@ -199,7 +206,9 @@ definisce:
   mostra le opzioni.
 
 La soluzione indica opzioni o elementi tramite il loro `id`, mai la posizione: così
-vale anche con l'ordine mescolato e nelle traduzioni, che usano gli stessi `id`. Ciò
+vale anche con l'ordine mescolato e nelle traduzioni, che usano gli stessi `id`. Nel
+contenuto i testi da tradurre stanno sempre in un campo `text`: tutto il resto deve
+essere uguale in ogni lingua. Ciò
 che lo studente deve sapere prima di rispondere, come il numero di opzioni da
 scegliere, sta nel contenuto.
 
