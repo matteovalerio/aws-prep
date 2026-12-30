@@ -39,7 +39,7 @@ export function Result({
     })
     .filter(x => x.seen);
   const wrong = rows.filter(r => !r.ok);
-  const anyFlag = Object.values(flags).some(Boolean);
+  const anyFlag = rows.some(r => flags[r.q.id]);
   const ordered = [...rows].sort((a, b) =>
     a.ok === b.ok ? (flags[b.q.id] ? 1 : 0) - (flags[a.q.id] ? 1 : 0) : a.ok ? 1 : -1,
   );
