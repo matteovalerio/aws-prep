@@ -17,7 +17,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return meta ? { title: `${meta.code} · ${meta.name}` } : {};
 }
 
-export default async function CertLayout({ children, params }: { children: ReactNode, params: Params }) {
+export default async function CertLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Params;
+}) {
   const { cert } = await params;
   if (!getCertificationMeta(cert)) notFound();
   return (

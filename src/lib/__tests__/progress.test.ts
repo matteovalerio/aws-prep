@@ -2,12 +2,26 @@ import { describe, expect, it } from "vitest";
 import { EMPTY_PROGRESS, canonical, recordSession, sanitizeProgress } from "@/lib/progress";
 import { withShuffledOptions } from "@/lib/session";
 import { BOX_DAYS, srsNext } from "@/lib/srs";
-import { WrongCertificationError, mergeProgress, packProgress, unpackProgress } from "@/lib/transfer";
+import {
+  WrongCertificationError,
+  mergeProgress,
+  packProgress,
+  unpackProgress,
+} from "@/lib/transfer";
 import { DAY_MS, sameAnswer } from "@/lib/utils";
 import type { Progress, Question } from "@/types";
 
-const q = (id: string, a = [0]): Question =>
-  ({ id, d: "x", lvl: 1, q: "q", o: ["a", "b", "c", "d"], a, e: "e", k: "k", multi: a.length > 1 || undefined });
+const q = (id: string, a = [0]): Question => ({
+  id,
+  d: "x",
+  lvl: 1,
+  q: "q",
+  o: ["a", "b", "c", "d"],
+  a,
+  e: "e",
+  k: "k",
+  multi: a.length > 1 || undefined,
+});
 
 const NOW = 1_800_000_000_000;
 
@@ -26,7 +40,10 @@ describe("recordSession", () => {
   it("skips unanswered questions in practice but counts them wrong in a mock exam", () => {
     const outcome = { set: [q("a")], picked: {}, flags: {} };
     expect(recordSession(EMPTY_PROGRESS, "practice", outcome, NOW).hist.a).toBeUndefined();
-    expect(recordSession(EMPTY_PROGRESS, "exam", outcome, NOW).hist.a).toMatchObject({ seen: 1, wrong: true });
+    expect(recordSession(EMPTY_PROGRESS, "exam", outcome, NOW).hist.a).toMatchObject({
+      seen: 1,
+      wrong: true,
+    });
   });
 });
 
@@ -55,9 +72,18 @@ describe("srsNext", () => {
 describe("transfer code", () => {
   const minute = 60_000;
   const p: Progress = {
-    hist: { s01: { seen: 3, correct: 2, lapses: 1, streak: 2, wrong: false }, r02: { seen: 1, correct: 0, lapses: 1, streak: 0, wrong: true } },
-    srs: { c0: { box: 2, due: 500 * minute, reps: 3, lapses: 1 }, qs01: { box: 0, due: 20 * minute, reps: 1, lapses: 0 } },
-    logs: [{ t: 900 * minute, mode: "exam", n: 65, pct: 74 }, { t: 100 * minute, mode: "practice", n: 20, pct: 60 }],
+    hist: {
+      s01: { seen: 3, correct: 2, lapses: 1, streak: 2, wrong: false },
+      r02: { seen: 1, correct: 0, lapses: 1, streak: 0, wrong: true },
+    },
+    srs: {
+      c0: { box: 2, due: 500 * minute, reps: 3, lapses: 1 },
+      qs01: { box: 0, due: 20 * minute, reps: 1, lapses: 0 },
+    },
+    logs: [
+      { t: 900 * minute, mode: "exam", n: 65, pct: 74 },
+      { t: 100 * minute, mode: "practice", n: 20, pct: 60 },
+    ],
     exam: { date: 5000 * minute, setOn: 50 * minute },
   };
 
@@ -74,13 +100,18 @@ describe("transfer code", () => {
   });
 
   it("rejects a code from another certification and garbage", () => {
-    expect(() => unpackProgress(packProgress("other", p), "saa-c03")).toThrow(WrongCertificationError);
+    expect(() => unpackProgress(packProgress("other", p), "saa-c03")).toThrow(
+      WrongCertificationError,
+    );
     expect(() => unpackProgress("nope", "saa-c03")).toThrow();
     expect(() => unpackProgress({}, "saa-c03")).toThrow();
   });
 
   it("merging is idempotent and keeps the stronger record", () => {
-    const other: Progress = { ...EMPTY_PROGRESS, hist: { s01: { seen: 5, correct: 1, lapses: 4, streak: 0, wrong: true } } };
+    const other: Progress = {
+      ...EMPTY_PROGRESS,
+      hist: { s01: { seen: 5, correct: 1, lapses: 4, streak: 0, wrong: true } },
+    };
     const once = mergeProgress(p, other);
     expect(once.hist.s01).toEqual({ seen: 5, correct: 2, lapses: 4, streak: 2, wrong: false });
     expect(mergeProgress(once, other)).toEqual(once);
@@ -96,19 +127,32 @@ it("sameAnswer ignores order", () => {
 describe("sync merge", () => {
   const a: Progress = {
     hist: { s01: { seen: 3, correct: 2, lapses: 1, streak: 2, wrong: false } },
-    srs: { c0: { box: 2, due: 900, reps: 3, lapses: 0 }, c1: { box: 1, due: 100, reps: 1, lapses: 0 } },
+    srs: {
+      c0: { box: 2, due: 900, reps: 3, lapses: 0 },
+      c1: { box: 1, due: 100, reps: 1, lapses: 0 },
+    },
     logs: [{ t: 120000, mode: "exam", n: 65, pct: 70 }],
     exam: { date: 5000, setOn: 10 },
   };
   const b: Progress = {
-    hist: { s01: { seen: 2, correct: 2, lapses: 0, streak: 2, wrong: false }, r01: { seen: 1, correct: 1, lapses: 0, streak: 1, wrong: false } },
-    srs: { c0: { box: 1, due: 950, reps: 3, lapses: 1 }, c2: { box: 0, due: 5, reps: 1, lapses: 1 } },
-    logs: [{ t: 120000, mode: "practice", n: 65, pct: 70 }, { t: 60000, mode: "practice", n: 10, pct: 50 }],
+    hist: {
+      s01: { seen: 2, correct: 2, lapses: 0, streak: 2, wrong: false },
+      r01: { seen: 1, correct: 1, lapses: 0, streak: 1, wrong: false },
+    },
+    srs: {
+      c0: { box: 1, due: 950, reps: 3, lapses: 1 },
+      c2: { box: 0, due: 5, reps: 1, lapses: 1 },
+    },
+    logs: [
+      { t: 120000, mode: "practice", n: 65, pct: 70 },
+      { t: 60000, mode: "practice", n: 10, pct: 50 },
+    ],
     exam: { date: 0, setOn: 20 },
   };
 
   it("gives the same result on both sides, however often it runs", () => {
-    const ab = mergeProgress(a, b), ba = mergeProgress(b, a);
+    const ab = mergeProgress(a, b),
+      ba = mergeProgress(b, a);
     expect(canonical(ab)).toBe(canonical(ba));
     expect(canonical(mergeProgress(ab, a))).toBe(canonical(ab));
     expect(canonical(mergeProgress(b, ab))).toBe(canonical(ab));
@@ -126,7 +170,11 @@ describe("sync merge", () => {
 
   it("sanitizes hostile payloads into well-formed progress", () => {
     const out = sanitizeProgress({
-      hist: { s01: { seen: "9", correct: -4, lapses: 2.7, streak: Infinity }, bad: null, ["x".repeat(200)]: { seen: 1 } },
+      hist: {
+        s01: { seen: "9", correct: -4, lapses: 2.7, streak: Infinity },
+        bad: null,
+        ["x".repeat(200)]: { seen: 1 },
+      },
       srs: { c0: { box: 99, due: 5, reps: 1, lapses: 0 }, c1: "nope" },
       logs: [{ t: 1, mode: "weird", n: 5, pct: 900 }, 7, null],
       exam: "tomorrow",

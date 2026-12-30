@@ -8,11 +8,15 @@ const STORAGE_KEY = "certprep:sync-key";
 /** 32 random bytes, base64url: 43 characters. */
 export const SYNC_KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
-export const isSyncKey = (v: unknown): v is string => typeof v === "string" && SYNC_KEY_PATTERN.test(v);
+export const isSyncKey = (v: unknown): v is string =>
+  typeof v === "string" && SYNC_KEY_PATTERN.test(v);
 
 export function generateSyncKey(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 }
 
 const listeners = new Set<() => void>();
@@ -22,7 +26,9 @@ const read = (): string | null => {
   try {
     const v = window.localStorage.getItem(STORAGE_KEY);
     return isSyncKey(v) ? v : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 };
 
 const onStorage = (e: StorageEvent) => {
@@ -39,7 +45,9 @@ export const syncKeyStore = {
     try {
       if (key) window.localStorage.setItem(STORAGE_KEY, key);
       else window.localStorage.removeItem(STORAGE_KEY);
-    } catch { /* the key then lasts for this visit only */ }
+    } catch {
+      /* the key then lasts for this visit only */
+    }
     listeners.forEach(l => l());
   },
   subscribe: (listener: () => void): (() => void) => {

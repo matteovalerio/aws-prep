@@ -16,14 +16,19 @@ export const withShuffledOptions = (q: Question): Question => {
 };
 
 /* past mistakes first, then least seen, then random */
-const byPriority = (hist: Hist) => (a: Question, b: Question): number => {
-  const ha = hist[a.id], hb = hist[b.id];
-  const wa = !!ha?.wrong, wb = !!hb?.wrong;
-  if (wa !== wb) return wa ? -1 : 1;
-  const sa = ha?.seen || 0, sb = hb?.seen || 0;
-  if (sa !== sb) return sa - sb;
-  return Math.random() - 0.5;
-};
+const byPriority =
+  (hist: Hist) =>
+  (a: Question, b: Question): number => {
+    const ha = hist[a.id],
+      hb = hist[b.id];
+    const wa = !!ha?.wrong,
+      wb = !!hb?.wrong;
+    if (wa !== wb) return wa ? -1 : 1;
+    const sa = ha?.seen || 0,
+      sb = hb?.seen || 0;
+    if (sa !== sb) return sa - sb;
+    return Math.random() - 0.5;
+  };
 
 /** Builds a domain-weighted set, prioritizing past mistakes and least-seen questions. */
 export function buildExam(bank: Bank, n: number, hist: Hist): Question[] {
@@ -37,10 +42,10 @@ export function buildExam(bank: Bank, n: number, hist: Hist): Question[] {
 }
 
 export interface PracticeFilter {
-  domains: string[],
+  domains: string[];
   /** Task statement codes; empty means all. */
-  tasks: string[],
-  length: number,
+  tasks: string[];
+  length: number;
 }
 
 export function buildPracticeSet(bank: Bank, f: PracticeFilter, hist: Hist): Question[] {

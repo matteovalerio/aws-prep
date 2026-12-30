@@ -25,8 +25,10 @@ export function validateCertification(cert: Certification): string[] {
     if (new Set(q.o).size !== q.o.length) errs.push(`${at}: duplicate options`);
     if (!q.a.length || q.a.length >= q.o.length) errs.push(`${at}: bad number of answers`);
     if (new Set(q.a).size !== q.a.length) errs.push(`${at}: duplicate answer indexes`);
-    if (q.a.some(i => !Number.isInteger(i) || i < 0 || i >= q.o.length)) errs.push(`${at}: answer index out of range`);
-    if (!!q.multi !== q.a.length > 1) errs.push(`${at}: "multi" must be set exactly when there are several answers`);
+    if (q.a.some(i => !Number.isInteger(i) || i < 0 || i >= q.o.length))
+      errs.push(`${at}: answer index out of range`);
+    if (!!q.multi !== q.a.length > 1)
+      errs.push(`${at}: "multi" must be set exactly when there are several answers`);
     if (!q.q.trim() || !q.e.trim() || !q.k.trim()) errs.push(`${at}: empty text`);
   });
   cert.domains.forEach(d => {
@@ -34,14 +36,19 @@ export function validateCertification(cert: Certification): string[] {
   });
   Object.entries(cert.tasks).forEach(([id, task]) => {
     if (!ids.has(id)) errs.push(`tasks: unknown question id "${id}"`);
-    if (!cert.taskLabels[task]) errs.push(`tasks: question ${id} maps to unlabelled task "${task}"`);
+    if (!cert.taskLabels[task])
+      errs.push(`tasks: question ${id} maps to unlabelled task "${task}"`);
   });
-  (cert.conceptSnapshot || "").split(";").filter(Boolean).forEach(row => {
-    const [id, v] = row.split(":");
-    if (!ids.has(id)) errs.push(`conceptSnapshot: unknown question id "${id}"`);
-    (v ? v.split(",") : []).forEach(n => {
-      if (!cert.concepts[Number(n)]) errs.push(`conceptSnapshot: ${id} points to missing concept ${n}`);
+  (cert.conceptSnapshot || "")
+    .split(";")
+    .filter(Boolean)
+    .forEach(row => {
+      const [id, v] = row.split(":");
+      if (!ids.has(id)) errs.push(`conceptSnapshot: unknown question id "${id}"`);
+      (v ? v.split(",") : []).forEach(n => {
+        if (!cert.concepts[Number(n)])
+          errs.push(`conceptSnapshot: ${id} points to missing concept ${n}`);
+      });
     });
-  });
   return errs;
 }

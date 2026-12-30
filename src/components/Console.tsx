@@ -23,44 +23,84 @@ export function Console() {
   const { cert, domains } = bank;
   const router = useRouter();
   const path = useCertPath();
-  const { progress: { hist, logs }, loaded, now, deck, stats, totals, wrongIds, due, reset, sync } = useProgress();
+  const {
+    progress: { hist, logs },
+    loaded,
+    now,
+    deck,
+    stats,
+    totals,
+    wrongIds,
+    due,
+    reset,
+    sync,
+  } = useProgress();
   const { start } = useSession();
 
   const mastery = () => start(drillSet(bank, wrongIds), "practice");
-  const fullMock = () => start(buildExam(bank, cert.exam.questions, hist), "exam", cert.exam.questions * secondsPerQuestion(cert));
+  const fullMock = () =>
+    start(
+      buildExam(bank, cert.exam.questions, hist),
+      "exam",
+      cert.exam.questions * secondsPerQuestion(cert),
+    );
   const go = (p: string) => () => router.push(path(p));
   const confirmReset = () => {
     const where = sync.key ? " on every synced device" : "";
-    if (window.confirm(`Delete all saved progress for ${cert.code}${where}? This cannot be undone.`)) reset();
+    if (
+      window.confirm(`Delete all saved progress for ${cert.code}${where}? This cannot be undone.`)
+    )
+      reset();
   };
 
   return (
     <>
       <header className="ep-head">
         <div>
-          <div className="ep-eyebrow">{cert.name} · {cert.code}</div>
-          <h1 className="ep-title">Exam readiness <span>console</span></h1>
+          <div className="ep-eyebrow">
+            {cert.name} · {cert.code}
+          </div>
+          <h1 className="ep-title">
+            Exam readiness <span>console</span>
+          </h1>
           <p className="ep-sub">
-            {cert.questions.length} scenario questions weighted like the real exam, timed mock exams and guided
-            error review, mapped to every official task statement. {sync.key
+            {cert.questions.length} scenario questions weighted like the real exam, timed mock exams
+            and guided error review, mapped to every official task statement.{" "}
+            {sync.key
               ? "Progress syncs across your devices."
               : "Progress is saved in this browser: turn on sync to use it on other devices."}
           </p>
         </div>
         <div className="ep-headnums">
-          <div className="ep-headnum"><b className="ep-mono">{totals.touched}</b><span>seen</span></div>
-          <div className="ep-headnum"><b className="ep-mono">{totals.seen ? `${Math.round((totals.correct / totals.seen) * 100)  }%` : "—"}</b><span>accuracy</span></div>
-          <div className="ep-headnum"><b className="ep-mono">{wrongIds.length}</b><span>to master</span></div>
-          <div className="ep-headnum"><b className="ep-mono">{due}</b><span>cards due</span></div>
+          <div className="ep-headnum">
+            <b className="ep-mono">{totals.touched}</b>
+            <span>seen</span>
+          </div>
+          <div className="ep-headnum">
+            <b className="ep-mono">
+              {totals.seen ? `${Math.round((totals.correct / totals.seen) * 100)}%` : "—"}
+            </b>
+            <span>accuracy</span>
+          </div>
+          <div className="ep-headnum">
+            <b className="ep-mono">{wrongIds.length}</b>
+            <span>to master</span>
+          </div>
+          <div className="ep-headnum">
+            <b className="ep-mono">{due}</b>
+            <span>cards due</span>
+          </div>
         </div>
       </header>
 
-      <ExamPlan actions={{
-        task: (k, n) => start(taskSet(bank, k, n), "practice"),
-        mock: fullMock,
-        deck: go("/flashcards"),
-        mastery,
-      }} />
+      <ExamPlan
+        actions={{
+          task: (k, n) => start(taskSet(bank, k, n), "practice"),
+          mock: fullMock,
+          deck: go("/flashcards"),
+          mastery,
+        }}
+      />
 
       <div className="ep-cols">
         <div className="ep-card">
@@ -68,8 +108,13 @@ export function Console() {
           <DomainDial domains={cert.domains} stats={stats} />
           <div className="ep-ready">
             <div>
-              <div className="ep-eyebrow" style={{ marginBottom: 2 }}>Readiness index</div>
-              <b className="ep-mono">{loaded ? totals.readiness : "··"}<span style={{ fontSize: 16, color: "var(--dim)" }}>/100</span></b>
+              <div className="ep-eyebrow" style={{ marginBottom: 2 }}>
+                Readiness index
+              </div>
+              <b className="ep-mono">
+                {loaded ? totals.readiness : "··"}
+                <span style={{ fontSize: 16, color: "var(--dim)" }}>/100</span>
+              </b>
             </div>
             <p>Blends accuracy and coverage, weighted by the official domain weightings.</p>
           </div>
@@ -77,14 +122,26 @@ export function Console() {
 
         <div>
           <div className="ep-card">
-            <div className="ep-eyebrow">Exam domains · the line is a personal target, not a requirement: scoring is compensatory</div>
+            <div className="ep-eyebrow">
+              Exam domains · the line is a personal target, not a requirement: scoring is
+              compensatory
+            </div>
             {cert.domains.map(d => (
-              <DomainBar key={d.key} domain={d} correct={stats[d.key].correct} seen={stats[d.key].seen} passMark={cert.passMark} />
+              <DomainBar
+                key={d.key}
+                domain={d}
+                correct={stats[d.key].correct}
+                seen={stats[d.key].seen}
+                passMark={cert.passMark}
+              />
             ))}
             {totals.weak && (
               <p className="ep-sub" style={{ marginTop: 16 }}>
-                Current weak spot: <strong style={{ color: domains[totals.weak].tint }}>{domains[totals.weak].full}</strong>.
-                Targeted practice on this domain is the fastest way to lift the readiness index.
+                Current weak spot:{" "}
+                <strong style={{ color: domains[totals.weak].tint }}>
+                  {domains[totals.weak].full}
+                </strong>
+                . Targeted practice on this domain is the fastest way to lift the readiness index.
               </p>
             )}
           </div>
@@ -92,7 +149,10 @@ export function Console() {
           <div className="ep-modes">
             <button className="ep-mode" onClick={go("/practice")}>
               <h3>Practice</h3>
-              <p>Immediate feedback with a full explanation. Pick domains, task statements and length.</p>
+              <p>
+                Immediate feedback with a full explanation. Pick domains, task statements and
+                length.
+              </p>
             </button>
             <button className="ep-mode" onClick={go("/exam")}>
               <h3>Mock exam</h3>
@@ -100,15 +160,24 @@ export function Console() {
             </button>
             <button className="ep-mode" disabled={!wrongIds.length} onClick={mastery}>
               <h3>Mastery queue</h3>
-              <p>{wrongIds.length ? `${wrongIds.length} questions not yet mastered. A question leaves the queue after two correct answers in a row.` : "Nothing pending: every question you have missed has been answered right twice since."}</p>
+              <p>
+                {wrongIds.length
+                  ? `${wrongIds.length} questions not yet mastered. A question leaves the queue after two correct answers in a row.`
+                  : "Nothing pending: every question you have missed has been answered right twice since."}
+              </p>
             </button>
             <button className="ep-mode" onClick={go("/flashcards")}>
               <h3>Spaced repetition</h3>
-              <p>{due} card{due === 1 ? "" : "s"} due of {deck.length}, including cards built from every question you missed.</p>
+              <p>
+                {due} card{due === 1 ? "" : "s"} due of {deck.length}, including cards built from
+                every question you missed.
+              </p>
             </button>
             <button className="ep-mode" onClick={go("/cram")}>
               <h3>Cram sheet</h3>
-              <p>Every rule of thumb in the bank on one searchable page, grouped by task statement.</p>
+              <p>
+                Every rule of thumb in the bank on one searchable page, grouped by task statement.
+              </p>
             </button>
           </div>
 
@@ -121,8 +190,18 @@ export function Console() {
               <div className="ep-eyebrow">Recent sessions</div>
               {logs.map((l, idx) => (
                 <div key={idx} className="ep-log ep-mono">
-                  <span>{new Date(l.t).toLocaleDateString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} · {l.mode === "exam" ? "mock exam" : "practice"} · {l.n} questions</span>
-                  <strong style={{ color: l.pct >= cert.passMark ? "var(--ok)" : "var(--no)" }}>{l.pct}%</strong>
+                  <span>
+                    {new Date(l.t).toLocaleDateString("en-GB", {
+                      day: "2-digit",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}{" "}
+                    · {l.mode === "exam" ? "mock exam" : "practice"} · {l.n} questions
+                  </span>
+                  <strong style={{ color: l.pct >= cert.passMark ? "var(--ok)" : "var(--no)" }}>
+                    {l.pct}%
+                  </strong>
                 </div>
               ))}
             </div>
@@ -131,12 +210,32 @@ export function Console() {
           <div className="ep-foot">
             <span className="ep-hint ep-mono">{cert.exam.facts}</span>
             <div className="ep-actions" style={{ marginTop: 0 }}>
-              {certifications.length > 1 && <Link className="ep-ghost ep-mono" href="/">Certifications</Link>}
-              <button className="ep-ghost ep-mono" onClick={go("/sync")}
-                style={sync.status === "offline" || sync.status === "unavailable" || sync.status === "rejected" ? { color: "var(--no)" } : undefined}>
-                Sync {sync.status === "off" ? "off" : sync.status === "synced" || sync.status === "syncing" || sync.status === "idle" ? "on" : "problem"}
+              {certifications.length > 1 && (
+                <Link className="ep-ghost ep-mono" href="/">
+                  Certifications
+                </Link>
+              )}
+              <button
+                className="ep-ghost ep-mono"
+                onClick={go("/sync")}
+                style={
+                  sync.status === "offline" ||
+                  sync.status === "unavailable" ||
+                  sync.status === "rejected"
+                    ? { color: "var(--no)" }
+                    : undefined
+                }
+              >
+                Sync{" "}
+                {sync.status === "off"
+                  ? "off"
+                  : sync.status === "synced" || sync.status === "syncing" || sync.status === "idle"
+                    ? "on"
+                    : "problem"}
               </button>
-              <button className="ep-ghost ep-mono" onClick={confirmReset}>Reset progress</button>
+              <button className="ep-ghost ep-mono" onClick={confirmReset}>
+                Reset progress
+              </button>
             </div>
           </div>
         </div>

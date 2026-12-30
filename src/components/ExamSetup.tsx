@@ -18,23 +18,34 @@ export function ExamSetup({ onHome }: { onHome: () => void }) {
 
   return (
     <div className="ep-runner">
-      <RunBar onBack={onHome} backLabel="← Console">mock exam</RunBar>
+      <RunBar onBack={onHome} backLabel="← Console">
+        mock exam
+      </RunBar>
       <div className="ep-card ep-qcard">
         <div className="ep-eyebrow">Format</div>
         <div className="ep-chips">
           {cert.exam.mockLengths.map(n => (
-            <button key={n} className={`ep-chip ${len === n ? "ep-chip-on" : ""}`} onClick={() => setLen(n)}>
+            <button
+              key={n}
+              className={`ep-chip ${len === n ? "ep-chip-on" : ""}`}
+              onClick={() => setLen(n)}
+            >
               {n} questions · {Math.round((n * perQuestion) / 60)} min
             </button>
           ))}
         </div>
         <p className="ep-sub">
           No feedback until you submit, exactly like the real exam. Flag uncertain questions with F,
-          move back and forth freely, and review everything from the question map. You get {perQuestion} seconds
-          per question, the same ratio as the real test.
+          move back and forth freely, and review everything from the question map. You get{" "}
+          {perQuestion} seconds per question, the same ratio as the real test.
         </p>
         <div className="ep-actions">
-          <button className="ep-btn" onClick={() => start(buildExam(bank, len, hist), "exam", len * perQuestion)}>Start mock exam</button>
+          <button
+            className="ep-btn"
+            onClick={() => start(buildExam(bank, len, hist), "exam", len * perQuestion)}
+          >
+            Start mock exam
+          </button>
         </div>
       </div>
     </div>

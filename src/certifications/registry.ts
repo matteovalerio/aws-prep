@@ -7,13 +7,11 @@ import { meta as saaC03 } from "./saa-c03/meta";
    opened. To add a certification, create a folder next to this file and
    add one entry here: see README. */
 interface RegistryEntry {
-  meta: CertificationMeta,
-  load: () => Promise<{ default: Certification }>,
+  meta: CertificationMeta;
+  load: () => Promise<{ default: Certification }>;
 }
 
-const REGISTRY: RegistryEntry[] = [
-  { meta: saaC03, load: () => import("./saa-c03") },
-];
+const REGISTRY: RegistryEntry[] = [{ meta: saaC03, load: () => import("./saa-c03") }];
 
 export const certifications: CertificationMeta[] = REGISTRY.map(e => e.meta);
 

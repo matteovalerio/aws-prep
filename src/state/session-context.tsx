@@ -9,13 +9,13 @@ import { useProgress } from "./progress-context";
 
 interface SessionValue {
   /** The session being answered, if any. */
-  run: Run | null,
+  run: Run | null;
   /** The last finished session, shown on the results page. */
-  result: SessionResult | null,
+  result: SessionResult | null;
   /** Starts a session and navigates to it. Empty sets are ignored. */
-  start: (set: Question[], mode: SessionMode, secs?: number) => void,
+  start: (set: Question[], mode: SessionMode, secs?: number) => void;
   /** Records the outcome and navigates to the results. */
-  finish: (outcome: SessionOutcome) => void,
+  finish: (outcome: SessionOutcome) => void;
 }
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -29,18 +29,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [run, setRun] = useState<Run | null>(null);
   const [result, setResult] = useState<SessionResult | null>(null);
 
-  const start = useCallback<SessionValue["start"]>((set, mode, secs = 0) => {
-    if (!set.length) return;
-    setRun({ set: set.map(withShuffledOptions), mode, secs });
-    router.push(path("/session"));
-  }, [router, path]);
+  const start = useCallback<SessionValue["start"]>(
+    (set, mode, secs = 0) => {
+      if (!set.length) return;
+      setRun({ set: set.map(withShuffledOptions), mode, secs });
+      router.push(path("/session"));
+    },
+    [router, path],
+  );
 
-  const finish = useCallback<SessionValue["finish"]>(outcome => {
-    const mode = run?.mode ?? "practice";
-    recordSession(mode, outcome);
-    setResult({ ...outcome, mode });
-    router.replace(path("/results"));
-  }, [run, recordSession, router, path]);
+  const finish = useCallback<SessionValue["finish"]>(
+    outcome => {
+      const mode = run?.mode ?? "practice";
+      recordSession(mode, outcome);
+      setResult({ ...outcome, mode });
+      router.replace(path("/results"));
+    },
+    [run, recordSession, router, path],
+  );
 
   const value = useMemo(() => ({ run, result, start, finish }), [run, result, start, finish]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
