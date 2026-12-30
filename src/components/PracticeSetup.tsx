@@ -27,13 +27,18 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
 
   return (
     <div className="ep-runner">
-      <RunBar onBack={onHome} backLabel="← Console">practice</RunBar>
+      <RunBar onBack={onHome} backLabel="← Console">
+        practice
+      </RunBar>
       <div className="ep-card ep-qcard">
         <div className="ep-eyebrow">Domains to practice</div>
         <div className="ep-chips">
           {cert.domains.map(d => (
-            <button key={d.key} className={`ep-chip ${doms.includes(d.key) ? "ep-chip-on" : ""}`}
-              onClick={() => setDoms(v => toggleIn(v, d.key))}>
+            <button
+              key={d.key}
+              className={`ep-chip ${doms.includes(d.key) ? "ep-chip-on" : ""}`}
+              onClick={() => setDoms(v => toggleIn(v, d.key))}
+            >
               {d.label} · {d.weight}%
             </button>
           ))}
@@ -43,8 +48,12 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
             <div className="ep-eyebrow">Task statements · leave empty to cover them all</div>
             <div className="ep-chips">
               {avail.map(t => (
-                <button key={t} className={`ep-chip ${tasks.includes(t) ? "ep-chip-on" : ""}`}
-                  onClick={() => setPicked(toggleIn(tasks, t))} title={cert.taskLabels[t]}>
+                <button
+                  key={t}
+                  className={`ep-chip ${tasks.includes(t) ? "ep-chip-on" : ""}`}
+                  onClick={() => setPicked(toggleIn(tasks, t))}
+                  title={cert.taskLabels[t]}
+                >
                   {t} · {cert.taskLabels[t]}
                 </button>
               ))}
@@ -54,7 +63,11 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
         <div className="ep-eyebrow">Number of questions</div>
         <div className="ep-chips">
           {lengths.map(n => (
-            <button key={n} className={`ep-chip ${len === n ? "ep-chip-on" : ""}`} onClick={() => setLen(n)}>
+            <button
+              key={n}
+              className={`ep-chip ${len === n ? "ep-chip-on" : ""}`}
+              onClick={() => setLen(n)}
+            >
               {n === all ? "all" : n}
             </button>
           ))}
@@ -64,8 +77,13 @@ export function PracticeSetup({ onHome }: { onHome: () => void }) {
           Questions you have missed and questions you have never seen come up first.
         </p>
         <div className="ep-actions">
-          <button className="ep-btn" disabled={!doms.length}
-            onClick={() => start(buildPracticeSet(bank, { domains: doms, tasks, length: len }, hist), "practice")}>
+          <button
+            className="ep-btn"
+            disabled={!doms.length}
+            onClick={() =>
+              start(buildPracticeSet(bank, { domains: doms, tasks, length: len }, hist), "practice")
+            }
+          >
             Start practice
           </button>
         </div>

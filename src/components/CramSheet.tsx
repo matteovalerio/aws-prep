@@ -16,7 +16,7 @@ export function CramSheet({ onHome }: { onHome: () => void }) {
     const out: Record<string, Question[]> = {};
     cert.questions.forEach(q => {
       if (dom !== "all" && q.d !== dom) return;
-      if (t && !(`${q.k  } ${  q.q}`).toLowerCase().includes(t)) return;
+      if (t && !`${q.k} ${q.q}`.toLowerCase().includes(t)) return;
       if (seen.has(q.k)) return;
       seen.add(q.k);
       const key = cert.tasks[q.id] || "other";
@@ -29,31 +29,59 @@ export function CramSheet({ onHome }: { onHome: () => void }) {
 
   return (
     <div className="ep-cram">
-      <RunBar onBack={onHome} right={<span className="ep-mono ep-clock">cram sheet</span>}>{total} rules</RunBar>
+      <RunBar onBack={onHome} right={<span className="ep-mono ep-clock">cram sheet</span>}>
+        {total} rules
+      </RunBar>
       <div className="ep-card">
         <div className="ep-eyebrow">Filter</div>
-        <input className="ep-search ep-mono" value={term} placeholder="search a service or keyword…"
-          onChange={e => setTerm(e.target.value)} />
+        <input
+          className="ep-search ep-mono"
+          value={term}
+          placeholder="search a service or keyword…"
+          onChange={e => setTerm(e.target.value)}
+        />
         <div className="ep-chips">
-          <button className={`ep-chip ${dom === "all" ? "ep-chip-on" : ""}`} onClick={() => setDom("all")}>all domains</button>
+          <button
+            className={`ep-chip ${dom === "all" ? "ep-chip-on" : ""}`}
+            onClick={() => setDom("all")}
+          >
+            all domains
+          </button>
           {cert.domains.map(d => (
-            <button key={d.key} className={`ep-chip ${dom === d.key ? "ep-chip-on" : ""}`} onClick={() => setDom(d.key)}>{d.label}</button>
+            <button
+              key={d.key}
+              className={`ep-chip ${dom === d.key ? "ep-chip-on" : ""}`}
+              onClick={() => setDom(d.key)}
+            >
+              {d.label}
+            </button>
           ))}
         </div>
-        <p className="ep-hint">One line per distinct rule, grouped by task statement. This is the page to read the evening before.</p>
+        <p className="ep-hint">
+          One line per distinct rule, grouped by task statement. This is the page to read the
+          evening before.
+        </p>
       </div>
       {keys.map(k => (
         <div key={k} className="ep-card ep-cramgroup">
-          <div className="ep-eyebrow">{k === "other" ? "Unmapped" : `${k} · ${cert.taskLabels[k] || ""}`}</div>
+          <div className="ep-eyebrow">
+            {k === "other" ? "Unmapped" : `${k} · ${cert.taskLabels[k] || ""}`}
+          </div>
           {groups[k].map(q => (
             <div key={q.id} className="ep-cramrow">
-              <span className="ep-mono ep-cramdot" style={{ color: domains[q.d]?.tint }}>■</span>
+              <span className="ep-mono ep-cramdot" style={{ color: domains[q.d]?.tint }}>
+                ■
+              </span>
               <span>{q.k}</span>
             </div>
           ))}
         </div>
       ))}
-      {!total && <div className="ep-card"><p className="ep-sub">No rule matches that search.</p></div>}
+      {!total && (
+        <div className="ep-card">
+          <p className="ep-sub">No rule matches that search.</p>
+        </div>
+      )}
     </div>
   );
 }

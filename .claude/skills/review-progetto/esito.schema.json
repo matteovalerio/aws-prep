@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["problemi", "prove", "giaPresenti", "nonControllato"],
+  "properties": {
+    "problemi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gravita", "file", "riga", "regola", "problema", "correzione"],
+        "properties": {
+          "gravita": {
+            "enum": ["grave", "suggerimento"]
+          },
+          "file": {
+            "type": "string"
+          },
+          "riga": {
+            "type": "integer"
+          },
+          "regola": {
+            "type": "string"
+          },
+          "problema": {
+            "type": "string"
+          },
+          "correzione": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nonControllato": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prove": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["azione", "atteso", "osservato", "esito", "screenshotPrima", "screenshotDopo"],
+        "properties": {
+          "azione": {
+            "type": "string"
+          },
+          "atteso": {
+            "type": "string"
+          },
+          "osservato": {
+            "type": "string"
+          },
+          "esito": {
+            "enum": ["riuscita", "fallita"]
+          },
+          "screenshotPrima": {
+            "type": "string"
+          },
+          "screenshotDopo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "giaPresenti": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "riga", "problema"],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "riga": {
+            "type": "integer"
+          },
+          "problema": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

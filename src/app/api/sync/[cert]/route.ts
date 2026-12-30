@@ -30,11 +30,18 @@ export async function PUT(req: Request, { params }: { params: Promise<{ cert: st
   const raw = await req.text();
   if (raw.length > MAX_BODY) return error(413, "payload too large");
   let body: unknown;
-  try { body = JSON.parse(raw); } catch { return error(400, "invalid JSON"); }
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return error(400, "invalid JSON");
+  }
 
   const id = `certprep:v1:${createHash("sha256").update(key).digest("hex")}:${cert}`;
   const stored = await store.get(id);
-  const merged = mergeProgress(stored ? sanitizeProgress(stored) : EMPTY_PROGRESS, sanitizeProgress(body));
+  const merged = mergeProgress(
+    stored ? sanitizeProgress(stored) : EMPTY_PROGRESS,
+    sanitizeProgress(body),
+  );
   await store.set(id, merged);
   return Response.json(merged, { headers: { "cache-control": "no-store" } });
 }

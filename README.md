@@ -14,35 +14,62 @@ sync, senza account (storage: Upstash Redis).
 
 ## Comandi
 
-Richiede Node >= 22 (vedi `.nvmrc`).
+Richiede Node >= 22.9 (vedi `.nvmrc`).
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
 npm test           # test unitari + validazione di ogni certificazione
-npm run lint
+npm run lint       # regole e formattazione (Biome), senza modificare i file
+npm run format     # formatta i file
 npm run typecheck
+npm run db:generate   # crea una migrazione dalle modifiche allo schema
+npm run db:migrate    # applica le migrazioni al database in DATABASE_URL
+npm run content:export  # scrive una certificazione in JSON
+npm run content:import  # importa una certificazione da JSON nel database
 ```
+
+Per proporre modifiche, vedi il flusso dei branch in
+[CONTRIBUTING.md](CONTRIBUTING.md). Per sapere dove mettere il codice di
+database, account e API, vedi le
+[regole di architettura](docs/architettura.md). Per il database, vedi
+[docs/database.md](docs/database.md). Per account e ruoli, vedi
+[docs/accesso.md](docs/accesso.md). Per importare domande, vedi il
+[formato di una certificazione](docs/formato-certificazione.md). Per le sessioni di
+studio, vedi [docs/sessioni.md](docs/sessioni.md).
 
 ## Struttura
 
 ```
 src/
   app/                      route (App Router)
-    page.tsx                elenco delle certificazioni
-    [cert]/                 console di una certificazione
-      page.tsx              home: piano, prontezza, modalità
-      practice/ exam/       configurazione di pratica e simulazione
-      session/ results/     domande e risultato
-      flashcards/ cram/ sync/
+    (legacy)/               interfaccia attuale
+      page.tsx              elenco delle certificazioni
+      [cert]/               console di una certificazione
+        page.tsx            home: piano, prontezza, modalità
+        practice/ exam/     configurazione di pratica e simulazione
+        session/ results/   domande e risultato
+        flashcards/ cram/ sync/
+    (app)/                  interfaccia nuova, con Tailwind CSS
+    global-not-found.tsx    pagina 404
   certifications/
     registry.ts             unico punto che elenca le certificazioni
     saa-c03/                meta, domini, formato d'esame, domande, task, card, concetti
-  components/               UI (nessun dato di certificazione cablato)
+  ui/                       componenti e tema dell'interfaccia nuova
+  components/               UI attuale (nessun dato di certificazione cablato)
   app/api/sync/[cert]/      endpoint di sync
+  app/api/auth/[...all]/    endpoint di Better Auth: link via email, uscita
+  app/api/preferences/      preferenze dell'account
+  app/api/study-sessions/   sessioni di studio: domande una alla volta, senza soluzione
   lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
   server/                   storage del sync (Upstash Redis, o memoria in sviluppo)
+    content/                import di una certificazione nel database
+    api.ts                  formato comune di risposte ed errori delle API
+    auth/                   accesso, utente corrente e ruoli
+    account/                preferenze dell'utente
+    study/                  sessioni di studio e risposte
+    db/                     connessione a Postgres, tabelle, database di test
   state/                    context React: certificazione, progressi, sessione, sync remoto
   types/                    modello dei dati
 ```
@@ -54,7 +81,7 @@ costruisce gli indici) → `ProgressProvider` (progressi salvati + valori deriva
 ## Aggiungere una certificazione
 
 1. Crea `src/certifications/<id>/` con:
-   - `meta.ts`: `id` (slug usato in URL e storage: non cambiarlo più), `code`, `name`, `vendor`;
+   - `meta.ts`: `id` (slug usato in URL e storage: non cambiarlo più), `code`, `name`, `vendor`, `locale` (lingua dell'esame);
    - `index.ts`: `export default` di un oggetto `Certification` (vedi `src/types`).
 2. Aggiungi una riga in `src/certifications/registry.ts`:
    ```ts

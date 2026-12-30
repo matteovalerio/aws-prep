@@ -1,4 +1,4 @@
-import type { Question, QuestionHistory } from "@/types";
+import type { Question, QuestionHistory, Run, SessionOutcome } from "@/types";
 import type { Bank } from "./bank";
 import { shuffle } from "./utils";
 
@@ -16,14 +16,19 @@ export const withShuffledOptions = (q: Question): Question => {
 };
 
 /* past mistakes first, then least seen, then random */
-const byPriority = (hist: Hist) => (a: Question, b: Question): number => {
-  const ha = hist[a.id], hb = hist[b.id];
-  const wa = !!ha?.wrong, wb = !!hb?.wrong;
-  if (wa !== wb) return wa ? -1 : 1;
-  const sa = ha?.seen || 0, sb = hb?.seen || 0;
-  if (sa !== sb) return sa - sb;
-  return Math.random() - 0.5;
-};
+const byPriority =
+  (hist: Hist) =>
+  (a: Question, b: Question): number => {
+    const ha = hist[a.id],
+      hb = hist[b.id];
+    const wa = !!ha?.wrong,
+      wb = !!hb?.wrong;
+    if (wa !== wb) return wa ? -1 : 1;
+    const sa = ha?.seen || 0,
+      sb = hb?.seen || 0;
+    if (sa !== sb) return sa - sb;
+    return Math.random() - 0.5;
+  };
 
 /** Builds a domain-weighted set, prioritizing past mistakes and least-seen questions. */
 export function buildExam(bank: Bank, n: number, hist: Hist): Question[] {
@@ -37,10 +42,10 @@ export function buildExam(bank: Bank, n: number, hist: Hist): Question[] {
 }
 
 export interface PracticeFilter {
-  domains: string[],
+  domains: string[];
   /** Task statement codes; empty means all. */
-  tasks: string[],
-  length: number,
+  tasks: string[];
+  length: number;
 }
 
 export function buildPracticeSet(bank: Bank, f: PracticeFilter, hist: Hist): Question[] {
@@ -69,4 +74,21 @@ export function availableTasks(bank: Bank, domains: readonly string[]): string[]
     if (domains.includes(q.d) && t) s.add(t);
   });
   return [...s].sort();
+}
+
+interface SessionAnswers extends Omit<SessionOutcome, "set"> {
+  /** Practice questions whose answer was confirmed with "Check". */
+  checked: Record<string, boolean>;
+}
+
+/** What to record when the learner quits mid-session, or null for nothing.
+    Practice is self-paced, so quitting is a normal way to stop and keeps the
+    checked answers; a mock exam counts only once submitted. */
+export function outcomeOnQuit(
+  { set, mode }: Run,
+  { picked, checked, flags }: SessionAnswers,
+): SessionOutcome | null {
+  if (mode === "exam") return null;
+  const answered = set.filter(q => checked[q.id]);
+  return answered.length ? { set: answered, picked, flags } : null;
 }
