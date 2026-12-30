@@ -1,0 +1,63 @@
+{
+  "ThemeSelect": {
+    "label": "Tema",
+    "system": "Automatico (come il dispositivo)",
+    "light": "Chiaro",
+    "dark": "Scuro"
+  },
+  "LanguageSelect": {
+    "label": "Lingua dell'app",
+    "saveFailed": "Lingua non salvata. Riprova tra poco."
+  },
+  "UiPage": {
+    "title": "Elementi dell'interfaccia",
+    "intro": "Colori, testi e componenti delle schermate nuove, per chi le costruisce.",
+    "preferences": "Tema e lingua",
+    "buttons": {
+      "title": "Pulsanti",
+      "primary": "Principale",
+      "secondary": "Secondario",
+      "neutral": "Neutro",
+      "danger": "Azione irreversibile",
+      "disabled": "Non disponibile",
+      "link": "Link come pulsante"
+    },
+    "tags": {
+      "title": "Etichette",
+      "neutral": "Difficoltà: facile",
+      "accent": "In corso",
+      "success": "Giusta",
+      "warning": "Sbagliata"
+    },
+    "fields": {
+      "title": "Campi",
+      "email": "La tua email",
+      "emailPlaceholder": "nome@esempio.it"
+    },
+    "texts": {
+      "title": "Testi",
+      "body": "Testo normale con un <link>link ai campi</link>.",
+      "small": "Testo piccolo, per i dettagli.",
+      "caption": "Nota, per ciò che si può saltare."
+    },
+    "formats": {
+      "title": "Date e numeri",
+      "examDate": "Data dell'esame: {date, date, long}",
+      "passMark": "Soglia: {share, number, percent}",
+      "questions": "{count, plural, one {# domanda} other {# domande}}"
+    },
+    "colors": {
+      "title": "Colori",
+      "page": "Sfondo",
+      "surface": "Superficie",
+      "accent": "Accento",
+      "success": "Successo",
+      "warning": "Avviso",
+      "chart1": "Grafico 1",
+      "chart2": "Grafico 2",
+      "chart3": "Grafico 3",
+      "chart4": "Grafico 4",
+      "chartRest": "Grafico, resto"
+    }
+  }
+}

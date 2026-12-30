@@ -57,6 +57,7 @@ src/
     registry.ts             unico punto che elenca le certificazioni
     saa-c03/                meta, domini, formato d'esame, domande, task, card, concetti
   ui/                       componenti e tema dell'interfaccia nuova
+  i18n/                     lingue e testi dell'interfaccia nuova (next-intl)
   components/               UI attuale (nessun dato di certificazione cablato)
   app/api/sync/[cert]/      endpoint di sync
   app/api/auth/[...all]/    endpoint di Better Auth: link via email, uscita

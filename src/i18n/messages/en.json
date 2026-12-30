@@ -1,0 +1,63 @@
+{
+  "ThemeSelect": {
+    "label": "Theme",
+    "system": "Automatic (same as the device)",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "LanguageSelect": {
+    "label": "App language",
+    "saveFailed": "Language not saved. Try again in a moment."
+  },
+  "UiPage": {
+    "title": "Interface elements",
+    "intro": "Colors, text styles and components of the new screens, for the people building them.",
+    "preferences": "Theme and language",
+    "buttons": {
+      "title": "Buttons",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "neutral": "Neutral",
+      "danger": "Irreversible action",
+      "disabled": "Unavailable",
+      "link": "Link as a button"
+    },
+    "tags": {
+      "title": "Tags",
+      "neutral": "Difficulty: easy",
+      "accent": "In progress",
+      "success": "Correct",
+      "warning": "Wrong"
+    },
+    "fields": {
+      "title": "Fields",
+      "email": "Your email",
+      "emailPlaceholder": "name@example.com"
+    },
+    "texts": {
+      "title": "Text",
+      "body": "Normal text with a <link>link to the fields</link>.",
+      "small": "Small text, for details.",
+      "caption": "A note, for what can be skipped."
+    },
+    "formats": {
+      "title": "Dates and numbers",
+      "examDate": "Exam date: {date, date, long}",
+      "passMark": "Pass mark: {share, number, percent}",
+      "questions": "{count, plural, one {# question} other {# questions}}"
+    },
+    "colors": {
+      "title": "Colors",
+      "page": "Background",
+      "surface": "Surface",
+      "accent": "Accent",
+      "success": "Success",
+      "warning": "Warning",
+      "chart1": "Chart 1",
+      "chart2": "Chart 2",
+      "chart3": "Chart 3",
+      "chart4": "Chart 4",
+      "chartRest": "Chart, rest"
+    }
+  }
+}
