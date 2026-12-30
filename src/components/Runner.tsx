@@ -1,11 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Run, SessionOutcome } from "@/types";
 import { outcomeOnQuit } from "@/lib/session";
 import { fmtTime, optionLetter, sameAnswer } from "@/lib/utils";
 import { useBank } from "@/state/cert-context";
 import { RunBar } from "./RunBar";
+
+/* Buttons that run their own action on Enter. On the options and the main button
+   Enter checks or goes on, because focus stays on an option after a click. */
+const OWN_ENTER = "button:not([data-enter-primary])";
 
 /* Question screen. Practice checks each answer immediately; a mock exam
    runs on the clock with no feedback until it is submitted. */
@@ -84,12 +88,11 @@ export function Runner({
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
-      /* a clicked option keeps the focus: there Enter still checks, like on the main button */
-      const buttonHandlesEnter = target?.matches("button:not([data-enter-primary])");
+      const buttonHandlesEnter = target?.matches(OWN_ENTER);
       const n = parseInt(e.key, 10);
       if (n >= 1 && n <= q.o.length) {
         toggle(n - 1);
-        /* or the next Enter would repeat the last clicked button, such as Flag */
+        /* or the next Enter would repeat that button instead of checking */
         if (buttonHandlesEnter) target?.blur();
         return;
       }
@@ -108,6 +111,13 @@ export function Runner({
   const answeredCount = Object.keys(picked).filter(k => (picked[k] || []).length).length;
   const last = i + 1 === set.length;
 
+  /* after a mouse click (detail > 0) Enter must check or go on, not repeat the clicked button */
+  const releaseClickedButton = (e: MouseEvent<HTMLDivElement>) => {
+    const focused = document.activeElement;
+    if (e.detail > 0 && focused instanceof HTMLElement && focused.matches(OWN_ENTER))
+      focused.blur();
+  };
+
   const quit = () => {
     const outcome = outcomeOnQuit(run, { picked, checked, flags });
     if (submitted.current || !outcome) {
@@ -119,7 +129,7 @@ export function Runner({
   };
 
   return (
-    <div className="ep-runner">
+    <div className="ep-runner" onClick={releaseClickedButton}>
       <RunBar
         onBack={quit}
         right={
