@@ -32,7 +32,8 @@ Per proporre modifiche, vedi il flusso dei branch in
 [CONTRIBUTING.md](CONTRIBUTING.md). Per sapere dove mettere il codice di
 database, account e API, vedi le
 [regole di architettura](docs/architettura.md). Per il database, vedi
-[docs/database.md](docs/database.md).
+[docs/database.md](docs/database.md). Per account e ruoli, vedi
+[docs/accesso.md](docs/accesso.md).
 
 ## Struttura
 
@@ -50,8 +51,13 @@ src/
     saa-c03/                meta, domini, formato d'esame, domande, task, card, concetti
   components/               UI (nessun dato di certificazione cablato)
   app/api/sync/[cert]/      endpoint di sync
+  app/api/auth/[...all]/    endpoint di Better Auth: link via email, uscita
+  app/api/preferences/      preferenze dell'account
   lib/                      logica pura e testata: sessioni, SRS, piano, progressi, unione, codice di trasferimento
   server/                   storage del sync (Upstash Redis, o memoria in sviluppo)
+    api.ts                  formato comune di risposte ed errori delle API
+    auth/                   accesso, utente corrente e ruoli
+    account/                preferenze dell'utente
     db/                     connessione a Postgres, tabelle, database di test
   state/                    context React: certificazione, progressi, sessione, sync remoto
   types/                    modello dei dati
