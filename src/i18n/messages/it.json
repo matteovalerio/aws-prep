@@ -85,12 +85,12 @@
   "OpenSession": {
     "exam": {
       "title": "Hai una simulazione in corso",
-      "text": "Hai risposto a {answered} domande su {total}. Tempo rimasto: {time}. Il timer continua anche mentre sei qui.",
+      "text": "Hai risposto a {answered, plural, one {# domanda} other {# domande}} su {total}. Tempo rimasto: {time}. Il timer continua anche mentre sei qui.",
       "resume": "Riprendi la simulazione"
     },
     "practice": {
       "title": "Hai un allenamento aperto",
-      "text": "Hai risposto a {answered} domande su {total}. Per iniziarne un altro, o una simulazione, devi prima concluderlo: le risposte già date restano salvate.",
+      "text": "Hai risposto a {answered, plural, one {# domanda} other {# domande}} su {total}. Per iniziarne un altro, o una simulazione, devi prima concluderlo: le risposte già date restano salvate.",
       "resume": "Riprendi l'allenamento",
       "end": "Concludi l'allenamento",
       "failed": "L'allenamento è ancora aperto. Controlla la connessione e riprova."
@@ -550,7 +550,8 @@
       "answer": "La risposta non è ancora salvata. Resta in questa pagina: non chiuderla e riprova.",
       "flag": "Il segno non è stato salvato. Controlla la connessione e riprova.",
       "end": "L'allenamento è ancora aperto. Controlla la connessione e riprova.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+      "earlierAnswer": "Avevi già risposto a questa domanda, forse da un'altra scheda o prima che cadesse la connessione: vale la prima risposta."
     }
   }
 }

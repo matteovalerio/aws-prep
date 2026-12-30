@@ -29,7 +29,7 @@ export function TaskList({
           <TaskTile
             key={task.code}
             task={task}
-            disabled={starting}
+            starting={starting}
             onStart={() => start({ kind: "coverage", certificationId, task: task.code })}
           />
         ))}
@@ -53,11 +53,11 @@ export function TaskList({
 /** Starts a practice session on the task. */
 function TaskTile({
   task,
-  disabled,
+  starting,
   onStart,
 }: {
   task: TaskProgress & TaskInfo;
-  disabled: boolean;
+  starting: boolean;
   onStart: () => void;
 }) {
   const t = useTranslations("TaskList");
@@ -68,9 +68,10 @@ function TaskTile({
     <li className="flex">
       <button
         type="button"
-        disabled={disabled || questions === 0}
+        aria-disabled={starting}
+        disabled={questions === 0}
         onClick={onStart}
-        className={`flex min-h-12 w-full cursor-pointer items-center text-left hover:border-accent-line disabled:cursor-not-allowed gap-2.5 rounded-control border px-3 py-2 text-small ${covered ? "border-success-line-soft bg-success-soft" : started}`}
+        className={`flex min-h-12 w-full cursor-pointer items-center text-left hover:border-accent-line disabled:cursor-not-allowed aria-disabled:cursor-not-allowed aria-disabled:opacity-60 gap-2.5 rounded-control border px-3 py-2 text-small ${covered ? "border-success-line-soft bg-success-soft" : started}`}
       >
         <span
           className={`shrink-0 text-caption font-semibold ${covered ? "text-on-success-soft" : "text-ink-soft"}`}

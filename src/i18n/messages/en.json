@@ -550,7 +550,8 @@
       "answer": "The answer is not saved yet. It stays on this page: do not close it, and try again.",
       "flag": "The flag was not saved. Check your connection and try again.",
       "end": "The practice session is still open. Check your connection and try again.",
-      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+      "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+      "earlierAnswer": "You had already answered this question, perhaps in another tab or before the connection dropped: the first answer counts."
     }
   }
 }

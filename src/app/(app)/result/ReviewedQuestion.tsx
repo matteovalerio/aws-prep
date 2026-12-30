@@ -98,7 +98,7 @@ export function ReviewedQuestion({
                 <Button
                   key={concept.id}
                   variant="secondary"
-                  disabled={practice.starting}
+                  aria-disabled={practice.starting}
                   onClick={() => practice.start(concept)}
                 >
                   {t("practice", {

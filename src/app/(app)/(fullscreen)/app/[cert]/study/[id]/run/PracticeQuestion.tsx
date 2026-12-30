@@ -98,7 +98,7 @@ export function PracticeQuestion({
               <Button
                 variant="neutral"
                 aria-pressed={question.flagged}
-                disabled={busy !== null}
+                aria-disabled={busy !== null}
                 onClick={event => {
                   practice.toggleFlag();
                   // After a mouse click Enter must go on, not press this button again.

@@ -11,10 +11,11 @@ const VARIANTS = {
 type Variant = keyof typeof VARIANTS;
 
 const buttonClasses = (variant: Variant) =>
-  `inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border px-5 font-semibold no-underline disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]}`;
+  `inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border px-5 font-semibold no-underline disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 ${VARIANTS[variant]}`;
 
 type ButtonProps = Omit<ComponentProps<"button">, "className"> & { variant?: Variant };
 
+/** While it works, prefer `aria-disabled` to `disabled`, which drops the keyboard focus. */
 export function Button({ variant = "primary", type = "button", ...props }: ButtonProps) {
   return <button type={type} className={buttonClasses(variant)} {...props} />;
 }
