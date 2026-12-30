@@ -266,6 +266,8 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
   `exam/<sessione>` per il risultato. Chi apre l'indirizzo sbagliato per lo stato della
   prova viene portato a quello giusto.
 - Il risultato di un allenamento, di qualunque tipo, è in `study/<sessione>`.
+- Le flashcard sono in `study/flashcards`, senza intestazione, e le regole da ricordare in
+  `study/rules`. Senza accesso, o se la certificazione non è nel database, portano a Studia.
 - L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
   vecchia interfaccia. Passerà al database quando le domande saranno importate in
   produzione.

@@ -27,6 +27,12 @@ export const examPath = (certificationId: string, sessionId: string): string =>
 export const practicePath = (certificationId: string, sessionId: string): string =>
   `${sectionPath(certificationId, "study")}/${sessionId}`;
 
+export const flashcardsPath = (certificationId: string): string =>
+  `${sectionPath(certificationId, "study")}/flashcards`;
+
+export const rulesPath = (certificationId: string): string =>
+  `${sectionPath(certificationId, "study")}/rules`;
+
 /** A mock exam in progress. */
 export const examRunPath = (certificationId: string, sessionId: string): string =>
   `${examPath(certificationId, sessionId)}/run`;

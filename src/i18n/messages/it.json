@@ -286,5 +286,76 @@
       "chart4": "Grafico 4",
       "chartRest": "Grafico, resto"
     }
+  },
+  "FlashcardsPage": {
+    "title": "Flashcard"
+  },
+  "FlashcardRun": {
+    "loading": "Preparo le carte…",
+    "retry": "Riprova",
+    "quit": "Esci",
+    "remaining": "{count, plural, one {Resta # carta} other {Restano # carte}}",
+    "progress": "Avanzamento",
+    "reviewed": "{count, plural, one {# ripassata} other {# ripassate}}",
+    "problems": {
+      "load": "Le carte non si aprono. Controlla la connessione.",
+      "save": "Valutazione non salvata. Controlla la connessione e scegli di nuovo.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    }
+  },
+  "Flashcard": {
+    "label": "Carta",
+    "fromMistake": "Da una domanda sbagliata",
+    "new": "Nuova",
+    "seen": "{count, plural, one {Vista # volta} other {Vista # volte}} · livello {level} di {levels}",
+    "think": "Prova a rispondere a mente, poi gira la carta.",
+    "flip": "Gira la carta",
+    "flipBack": "Rivedi solo la domanda",
+    "rule": "Regola da ricordare",
+    "why": "Perché",
+    "rate": "Quanto la sapevi?",
+    "ratings": {
+      "again": "Non la sapevo",
+      "hard": "A fatica",
+      "good": "La sapevo",
+      "easy": "Facile"
+    },
+    "back": "{key} · {days, plural, =0 {torna tra poco} one {torna tra # giorno} other {torna tra # giorni}}",
+    "keys": "Da tastiera: spazio per girare la carta, 1-4 per rispondere."
+  },
+  "FlashcardsDone": {
+    "finished": "Finito per oggi",
+    "nothingDue": "Niente da ripassare adesso",
+    "empty": "Ancora nessuna flashcard",
+    "emptyText": "Questa certificazione non ha ancora flashcard. Se ne aggiunge una per ogni domanda che sbagli.",
+    "reviewed": "{count, plural, one {Hai ripassato # carta.} other {Hai ripassato # carte.}}",
+    "next": "La prossima torna {day}: distanziare i ripassi aiuta a ricordare più a lungo.",
+    "known": "Le sapevi",
+    "hard": "A fatica",
+    "again": "Non le sapevi",
+    "firstTry": "Conta la prima risposta data a ogni carta.",
+    "today": "Torna a Oggi",
+    "ahead": "Studia in anticipo"
+  },
+  "RulesPage": {
+    "title": "Regole da ricordare",
+    "intro": "Una riga per ogni regola pratica, divise per tema ufficiale. Da rileggere la sera prima dell'esame."
+  },
+  "RuleList": {
+    "search": "Cerca nelle regole",
+    "placeholder": "Un servizio o una parola",
+    "domains": "Argomento",
+    "allDomains": "Tutti",
+    "count": "{count, plural, one {# regola} other {# regole}}",
+    "none": "Nessuna regola trovata. Prova con un'altra parola o con tutti gli argomenti.",
+    "otherRules": "Altre regole",
+    "failed": "La ricerca non è riuscita. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "retry": "Riprova"
+  },
+  "StudyPage": {
+    "ready": "Già disponibili qui",
+    "flashcards": "Flashcard",
+    "rules": "Regole da ricordare"
   }
 }

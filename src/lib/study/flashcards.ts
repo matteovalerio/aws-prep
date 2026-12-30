@@ -1,12 +1,14 @@
 import { z } from "zod";
 import { certificationId } from "@/lib/certification-id";
+import { BOX_DAYS, srsNext } from "@/lib/srs";
 import { shuffle } from "@/lib/utils";
 import type { Rating } from "@/types";
 
 /** Cards sent at a time: a whole deck would be an easy copy of the questions. */
 export const CARDS_PER_REQUEST = 20;
 
-const RATINGS = ["again", "hard", "good", "easy"] as const satisfies Rating[];
+/** From the worst to the best. */
+export const RATINGS = ["again", "hard", "good", "easy"] as const satisfies Rating[];
 
 /** Ids are unique only within a source. */
 const cardId = z.strictObject({
@@ -66,6 +68,12 @@ export interface CardsToStudy {
   nextDueAt: Date | null;
   /** The first ones to study. */
   cards: StudyCard[];
+}
+
+/** Days until the card comes back if it is rated so: 0 means at once. */
+export function daysUntilBack(review: Pick<CardReview, "box"> | null, rating: Rating): number {
+  const current = { box: review?.box ?? 0, due: 0, reps: 0, lapses: 0 };
+  return BOX_DAYS[srsNext(current, rating).box];
 }
 
 type RatedCard = DeckCard & { review: CardReview };

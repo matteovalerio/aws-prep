@@ -286,5 +286,76 @@
       "chart4": "Chart 4",
       "chartRest": "Chart, rest"
     }
+  },
+  "FlashcardsPage": {
+    "title": "Flashcards"
+  },
+  "FlashcardRun": {
+    "loading": "Preparing the cards…",
+    "retry": "Try again",
+    "quit": "Exit",
+    "remaining": "{count, plural, one {# card left} other {# cards left}}",
+    "progress": "Progress",
+    "reviewed": "{count, plural, one {# reviewed} other {# reviewed}}",
+    "problems": {
+      "load": "The cards do not open. Check your connection.",
+      "save": "Rating not saved. Check your connection and choose again.",
+      "signedOut": "You are signed out. Sign in again, then retry."
+    }
+  },
+  "Flashcard": {
+    "label": "Card",
+    "fromMistake": "From a wrong answer",
+    "new": "New",
+    "seen": "{count, plural, one {Seen # time} other {Seen # times}} · level {level} of {levels}",
+    "think": "Try to answer in your head, then flip the card.",
+    "flip": "Flip the card",
+    "flipBack": "Show only the question",
+    "rule": "Rule to remember",
+    "why": "Why",
+    "rate": "How well did you know it?",
+    "ratings": {
+      "again": "I didn't know it",
+      "hard": "With effort",
+      "good": "I knew it",
+      "easy": "Easy"
+    },
+    "back": "{key} · {days, plural, =0 {back shortly} one {back in # day} other {back in # days}}",
+    "keys": "Keyboard: space to flip the card, 1-4 to rate it."
+  },
+  "FlashcardsDone": {
+    "finished": "Done for today",
+    "nothingDue": "Nothing to review now",
+    "empty": "No flashcards yet",
+    "emptyText": "This certification has no flashcards yet. One is added for each question you get wrong.",
+    "reviewed": "{count, plural, one {You reviewed # card.} other {You reviewed # cards.}}",
+    "next": "The next one is back {day}: spacing the reviews helps you remember for longer.",
+    "known": "You knew",
+    "hard": "With effort",
+    "again": "You didn't know",
+    "firstTry": "The first rating of each card counts.",
+    "today": "Back to Today",
+    "ahead": "Study ahead"
+  },
+  "RulesPage": {
+    "title": "Rules to remember",
+    "intro": "One line for each practical rule, grouped by official task. To read again the evening before the exam."
+  },
+  "RuleList": {
+    "search": "Search the rules",
+    "placeholder": "A service or a word",
+    "domains": "Topic",
+    "allDomains": "All",
+    "count": "{count, plural, one {# rule} other {# rules}}",
+    "none": "No rule found. Try another word or all topics.",
+    "otherRules": "Other rules",
+    "failed": "The search did not work. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
+    "retry": "Try again"
+  },
+  "StudyPage": {
+    "ready": "Already available here",
+    "flashcards": "Flashcards",
+    "rules": "Rules to remember"
   }
 }
