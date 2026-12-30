@@ -5,7 +5,7 @@ corregge le risposte e ne ricava risultati e progressi. Tutte le richieste valgo
 le proprie sessioni. Formato degli errori: [regole di architettura](architettura.md#api).
 
 Le usano le schermate nuove, per ora solo la simulazione; dal browser si chiamano con
-`src/app/(app)/study-api.ts`. I limiti di richieste
+`src/app/(app)/study-api.ts`. A parte quello delle segnalazioni, i limiti di richieste
 arrivano con
 [#14](https://github.com/matteovalerio/aws-prep/issues/14).
 
@@ -19,6 +19,7 @@ arrivano con
 | `GET /api/study-sessions/{id}` | Stato della sessione |
 | `GET /api/study-sessions/{id}/questions/{position}` | Una domanda; la prima è la 1 |
 | `PATCH /api/study-sessions/{id}/questions/{position}` | Salva `answer`, `flagged` o entrambi |
+| `POST /api/study-sessions/{id}/questions/{position}/reports` | Segnala un problema nella domanda |
 | `POST /api/study-sessions/{id}/end` | Conclude: `{ "action": "submit" }` o `"quit"` |
 | `GET /api/study-sessions/{id}/result` | Punteggio di una sessione conclusa, per settore e domanda per domanda |
 | `GET /api/progress?certificationId=saa-c03&timeZone=Europe/Rome` | Preparazione, temi, attività e piano |
@@ -29,7 +30,8 @@ arrivano con
 
 Lo stato contiene `secondsLeft`, calcolato dal server, e per ogni domanda solo se ha
 una risposta e se è segnata come dubbia. I tipi sono in `src/lib/study/`: `session.ts`,
-`results.ts`, `progress.ts`, `flashcards.ts`, `rules.ts` e `question-stats.ts`.
+`results.ts`, `progress.ts`, `flashcards.ts`, `rules.ts`, `question-stats.ts` e
+`question-reports.ts`.
 
 ## Tipi di sessione
 
@@ -86,6 +88,43 @@ resta tra gli errori da ripassare.
 Di ogni risposta si salvano anche data e ora e i secondi passati da quando la domanda è
 stata aperta. Li misura il server: ricaricare la pagina fa ripartire il conto, e in una
 simulazione si sommano le volte in cui si cambia risposta.
+
+## Segnalazioni
+
+Lo studente può segnalare ogni domanda che può aprire, prima o dopo aver risposto e anche
+rivedendo una sessione conclusa:
+
+```json
+{
+  "reason": "wrong_solution",
+  "proposedAnswer": ["2"],
+  "details": "Vedi https://docs.example.com",
+  "notify": true
+}
+```
+
+| `reason` | Problema |
+| --- | --- |
+| `ambiguous_question` | La domanda è ambigua o si presta a più risposte |
+| `wrong_solution` | La risposta indicata come corretta è sbagliata |
+| `wrong_explanation` | La spiegazione è inesatta o incompleta |
+| `outdated` | L'informazione è superata |
+| `typo_or_translation` | Errore di battitura o traduzione |
+
+- `proposedAnswer`, facoltativo, è la risposta giusta secondo lo studente, nella stessa
+  forma di `answer`: vale quindi per ogni tipo di domanda.
+- `details`, facoltativo, ha al massimo 2000 caratteri.
+- `notify` chiede di essere avvisati quando la segnalazione è stata valutata.
+- La segnalazione resta legata alla versione della domanda vista. Risposta, risultato e
+  progressi non cambiano.
+- Ripetere una segnalazione con lo stesso motivo, finché la prima non è chiusa, dà 409 con
+  `already_reported` in `issues`: se succede dopo un errore di rete, la prima era
+  arrivata. Il 409 senza `issues` indica invece una domanda che non si può aprire.
+- Ogni studente può inviarne 10 in un'ora, poi riceve 429.
+
+Una segnalazione nasce `open`; gli stati `in_review` e `closed` e la risposta allo studente
+li scriverà l'area admin
+([#18](https://github.com/matteovalerio/aws-prep/issues/18)).
 
 ## Progressi
 
