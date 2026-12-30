@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { DEFAULT_PREFERENCES, type Preferences, type PreferencesUpdate } from "@/lib/preferences";
 import { ApiError, type ApiIssue } from "../api";
 import { certification, userExamDate, userPreference } from "../db/schema";
@@ -81,6 +81,8 @@ async function saveExamDate(
     .values({ userId, certificationId, examDate })
     .onConflictDoUpdate({
       target: [userExamDate.userId, userExamDate.certificationId],
-      set: { examDate },
+      set: { examDate, setAt: new Date() },
+      // Saving the same date again must not restart the study plan.
+      setWhere: ne(userExamDate.examDate, examDate),
     });
 }

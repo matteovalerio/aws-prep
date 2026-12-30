@@ -71,7 +71,7 @@ export interface SessionState {
   questions: { answered: boolean; flagged: boolean }[];
 }
 
-/** A question as the learner sees it: nothing here may hint at the solution. */
+/** A question as the learner sees it: nothing outside `outcome` may hint at the solution. */
 export interface SessionQuestion {
   position: number;
   type: string;
@@ -83,4 +83,23 @@ export interface SessionQuestion {
   content: unknown;
   answer: unknown;
   flagged: boolean;
+  /** Null until the learner may know it: after the answer in practice, after the
+      submission in a mock exam. */
+  outcome: Outcome | null;
+}
+
+/** Whether an answer has its score, or waits for someone to evaluate it. */
+export const GRADINGS = ["graded", "pending"] as const;
+
+export type Grading = (typeof GRADINGS)[number];
+
+export interface Outcome {
+  grading: Grading;
+  /** From 0 (wrong) to 1 (right). Null while pending. */
+  score: number | null;
+  /** Its shape depends on the question type. */
+  solution: unknown;
+  explanation: string;
+  /** Rule of thumb to remember. */
+  takeaway: string;
 }

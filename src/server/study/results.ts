@@ -1,0 +1,94 @@
+import "server-only";
+import { and, asc, eq, isNotNull } from "drizzle-orm";
+import { type SessionResult, type SessionSummary, summarizeSessions } from "@/lib/study/results";
+import { tally } from "@/lib/study/score";
+import { ApiError } from "../api";
+import { question, studySessionQuestion } from "../db/schema";
+import type { Database } from "../db/types";
+import { finalScore, readAnswers } from "./history";
+import {
+  findCertification,
+  findSession,
+  readDomains,
+  type StudySession,
+  submitExpiredExams,
+} from "./sessions";
+
+/** Every completed session, from the latest. */
+export async function listSessions(
+  db: Database,
+  userId: string,
+  certificationId: string,
+  now = new Date(),
+): Promise<SessionSummary[]> {
+  await submitExpiredExams(db, userId, now);
+  return summarizeSessions(await readAnswers(db, userId, certificationId));
+}
+
+/** The score of a completed session. A session still open has none to show, and an
+    abandoned one does not count. */
+export async function getSessionResult(
+  db: Database,
+  userId: string,
+  sessionId: string,
+  now = new Date(),
+): Promise<SessionResult> {
+  const session = await findSession(db, userId, sessionId, now);
+  const { id, certificationId, kind, status, startedAt, endedAt } = session;
+  if (status !== "completed" || endedAt === null) throw new ApiError("conflict");
+
+  const { passMark } = await findCertification(db, certificationId);
+  const questions = await readScores(db, session);
+  const byDomain = Map.groupBy(questions, q => q.domain);
+  const domains = (await readDomains(db, certificationId)).flatMap(({ key }) => {
+    const ofDomain = byDomain.get(key);
+    return ofDomain ? [{ key, ...tally(ofDomain) }] : [];
+  });
+  return {
+    id,
+    certificationId,
+    kind,
+    startedAt,
+    endedAt,
+    passMark,
+    ...tally(questions),
+    domains,
+    questions,
+  };
+}
+
+async function readScores(
+  db: Database,
+  { id, kind }: StudySession,
+): Promise<SessionResult["questions"]> {
+  const rows = await db
+    .select({
+      position: studySessionQuestion.position,
+      domain: question.domainKey,
+      task: question.taskCode,
+      flagged: studySessionQuestion.flagged,
+      grading: studySessionQuestion.grading,
+      score: studySessionQuestion.score,
+    })
+    .from(studySessionQuestion)
+    .innerJoin(
+      question,
+      and(
+        eq(question.certificationId, studySessionQuestion.certificationId),
+        eq(question.id, studySessionQuestion.questionId),
+      ),
+    )
+    .where(
+      and(
+        eq(studySessionQuestion.sessionId, id),
+        kind === "exam" ? undefined : isNotNull(studySessionQuestion.answer),
+      ),
+    )
+    .orderBy(asc(studySessionQuestion.position));
+
+  return rows.map(({ grading, score, ...row }) => ({
+    ...row,
+    answered: grading !== null,
+    score: finalScore({ grading, score }),
+  }));
+}

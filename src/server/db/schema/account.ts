@@ -137,6 +137,8 @@ export const userExamDate = pgTable(
       .notNull()
       .references(() => certification.id, { onDelete: "cascade" }),
     examDate: date("exam_date", { mode: "string" }).notNull(),
+    /** When the learner chose this date: the study plan starts here. */
+    setAt: instant("set_at").notNull().defaultNow(),
   },
   t => [primaryKey({ columns: [t.userId, t.certificationId] })],
 );

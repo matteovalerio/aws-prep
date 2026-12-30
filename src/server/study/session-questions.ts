@@ -2,14 +2,14 @@ import "server-only";
 import { isDeepStrictEqual } from "node:util";
 import { and, eq, isNull, lt } from "drizzle-orm";
 import { getQuestionType } from "@/lib/question-types";
-import type { QuestionUpdate, SessionQuestion } from "@/lib/study/session";
+import type { Grading, Outcome, QuestionUpdate, SessionQuestion } from "@/lib/study/session";
 import { ApiError } from "../api";
 import { question, questionVersion, studySessionQuestion } from "../db/schema";
 import type { Database } from "../db/types";
+import { finalScore } from "./history";
 import { findSession, lockSession, type StudySession } from "./sessions";
 
-/** A question of an open session. In practice, one is served only after the answers to
-    those before it; in a mock exam the learner moves freely. */
+/** A question of an open session, or one to review in a completed session. */
 export async function getSessionQuestion(
   db: Database,
   userId: string,
@@ -18,7 +18,11 @@ export async function getSessionQuestion(
   now = new Date(),
 ): Promise<SessionQuestion> {
   const session = await findSession(db, userId, sessionId, now);
-  return forLearner(await readQuestion(db, session, position));
+  const found = await readQuestion(db, session, position);
+  if (session.status === "open" && (found.answer === null || session.kind === "exam")) {
+    await db.update(studySessionQuestion).set({ openedAt: now }).where(at(sessionId, position));
+  }
+  return forLearner(session, found);
 }
 
 /** Saves an answer, a flag or both. In practice an answer is final, while a mock exam
@@ -33,6 +37,7 @@ export async function updateSessionQuestion(
 ): Promise<SessionQuestion> {
   return db.transaction(async tx => {
     const session = await lockSession(tx, userId, sessionId, now);
+    if (session.status !== "open") throw new ApiError("conflict");
     const current = await readQuestion(tx, session, position);
 
     const answer =
@@ -43,12 +48,9 @@ export async function updateSessionQuestion(
       throw new ApiError("conflict");
     }
 
-    const answeredAt = answer === null ? null : now;
-    await tx
-      .update(studySessionQuestion)
-      .set({ flagged, ...(isNewAnswer && { answer, answeredAt }) })
-      .where(at(sessionId, position));
-    return forLearner({ ...current, answer, flagged });
+    const changes = { flagged, ...(isNewAnswer && toSavedAnswer(current, answer, now)) };
+    await tx.update(studySessionQuestion).set(changes).where(at(sessionId, position));
+    return forLearner(session, { ...current, ...changes });
   });
 }
 
@@ -56,8 +58,6 @@ const at = (sessionId: string, position: number) =>
   and(eq(studySessionQuestion.sessionId, sessionId), eq(studySessionQuestion.position, position));
 
 async function readQuestion(db: Database, session: StudySession, position: number) {
-  if (session.status !== "open") throw new ApiError("conflict");
-
   const [found] = await db
     .select({
       position: studySessionQuestion.position,
@@ -67,9 +67,16 @@ async function readQuestion(db: Database, session: StudySession, position: numbe
       level: question.level,
       prompt: questionVersion.prompt,
       content: questionVersion.content,
+      solution: questionVersion.solution,
+      explanation: questionVersion.explanation,
+      takeaway: questionVersion.takeaway,
       itemOrder: studySessionQuestion.itemOrder,
       answer: studySessionQuestion.answer,
       flagged: studySessionQuestion.flagged,
+      grading: studySessionQuestion.grading,
+      score: studySessionQuestion.score,
+      openedAt: studySessionQuestion.openedAt,
+      secondsSpent: studySessionQuestion.secondsSpent,
     })
     .from(studySessionQuestion)
     .innerJoin(
@@ -90,13 +97,23 @@ async function readQuestion(db: Database, session: StudySession, position: numbe
     .where(at(session.id, position));
   if (!found) throw new ApiError("not_found");
 
-  if (session.kind !== "exam" && (await hasUnansweredBefore(db, session.id, position))) {
-    throw new ApiError("conflict");
-  }
+  if (!(await mayOpen(db, session, found))) throw new ApiError("conflict");
   return found;
 }
 
 type StoredQuestion = Awaited<ReturnType<typeof readQuestion>>;
+
+/** An open mock exam can be browsed freely, while practice goes one question at a time.
+    What practice never reached stays hidden after its end. */
+async function mayOpen(
+  db: Database,
+  { id, kind, status }: StudySession,
+  { position, answer }: Pick<StoredQuestion, "position" | "answer">,
+): Promise<boolean> {
+  if (status === "abandoned") return false;
+  if (kind === "exam" || answer !== null) return true;
+  return status === "open" && !(await hasUnansweredBefore(db, id, position));
+}
 
 async function hasUnansweredBefore(
   db: Database,
@@ -123,11 +140,51 @@ function readAnswer({ type, content, itemOrder }: StoredQuestion, input: unknown
   return result.data;
 }
 
-function forLearner({ itemOrder, content, answer, ...rest }: StoredQuestion): SessionQuestion {
-  const type = getQuestionType(rest.type);
+/** The score is saved at once, also in a mock exam, which may end with nobody connected. */
+function toSavedAnswer(
+  { type, solution, openedAt, secondsSpent }: StoredQuestion,
+  answer: unknown,
+  now: Date,
+) {
+  const time = openedAt && {
+    openedAt: now,
+    secondsSpent: (secondsSpent ?? 0) + Math.round((now.getTime() - openedAt.getTime()) / 1000),
+  };
+  if (answer === null) return { answer, answeredAt: null, grading: null, score: null, ...time };
+
+  const score = getQuestionType(type).grade(solution, answer);
+  const grading: Grading = score === null ? "pending" : "graded";
+  return { answer, answeredAt: now, grading, score, ...time };
+}
+
+function forLearner(session: StudySession, question: StoredQuestion): SessionQuestion {
+  const { position, type, domain, task, level, prompt, content, itemOrder, answer, flagged } =
+    question;
+  const { forLearner: contentForLearner, answerForLearner } = getQuestionType(type);
   return {
-    ...rest,
-    content: type.forLearner(content, itemOrder),
-    answer: answer === null ? null : type.answerForLearner(answer, itemOrder),
+    position,
+    type,
+    domain,
+    task,
+    level,
+    prompt,
+    content: contentForLearner(content, itemOrder),
+    answer: answer === null ? null : answerForLearner(answer, itemOrder),
+    flagged,
+    outcome: isRevealed(session, answer) ? toOutcome(question) : null,
+  };
+}
+
+const isRevealed = ({ kind, status }: StudySession, answer: unknown): boolean =>
+  kind === "exam" ? status === "completed" : answer !== null;
+
+function toOutcome(question: StoredQuestion): Outcome {
+  const { type, solution, itemOrder, grading, explanation, takeaway } = question;
+  return {
+    grading: grading ?? "graded",
+    score: finalScore(question),
+    solution: getQuestionType(type).solutionForLearner(solution, itemOrder),
+    explanation,
+    takeaway,
   };
 }

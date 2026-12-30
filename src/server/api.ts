@@ -70,6 +70,10 @@ export async function readJson<T>(request: Request, schema: ZodType<T>): Promise
   return parseInput(parseJson(await readBody(request)), schema);
 }
 
+/** Checks the query string of the request. */
+export const readQuery = <T>(request: Request, schema: ZodType<T>): T =>
+  parseInput(Object.fromEntries(new URL(request.url).searchParams), schema);
+
 export function parseInput<T>(input: unknown, schema: ZodType<T>): T {
   const result = schema.safeParse(input);
   if (result.success) return result.data;

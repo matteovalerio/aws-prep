@@ -1,12 +1,11 @@
 # Sessioni di studio
 
-Il server sceglie le domande e le manda una alla volta, senza soluzione né
-spiegazione. Tutte le richieste valgono solo per chi ha fatto l'accesso e solo per
+Il server sceglie le domande, le manda una alla volta senza soluzione né spiegazione,
+corregge le risposte e ne ricava risultati e progressi. Tutte le richieste valgono solo per chi ha fatto l'accesso e solo per
 le proprie sessioni. Formato degli errori: [regole di architettura](architettura.md#api).
 
-L'app attuale non le usa ancora: lo faranno le schermate nuove. Correzione,
-spiegazione e risultato arrivano con
-[#13](https://github.com/matteovalerio/aws-prep/issues/13), i limiti di richieste con
+L'app attuale non le usa ancora: lo faranno le schermate nuove. I limiti di richieste
+arrivano con
 [#14](https://github.com/matteovalerio/aws-prep/issues/14).
 
 ## Endpoint
@@ -14,14 +13,19 @@ spiegazione e risultato arrivano con
 | Richiesta | Cosa fa |
 | --- | --- |
 | `POST /api/study-sessions` | Inizia una sessione |
+| `GET /api/study-sessions?certificationId=saa-c03` | Tutte le sessioni concluse, dalla più recente |
 | `GET /api/study-sessions/current?certificationId=saa-c03` | La sessione da riprendere, o `null` |
 | `GET /api/study-sessions/{id}` | Stato della sessione |
 | `GET /api/study-sessions/{id}/questions/{position}` | Una domanda; la prima è la 1 |
 | `PATCH /api/study-sessions/{id}/questions/{position}` | Salva `answer`, `flagged` o entrambi |
 | `POST /api/study-sessions/{id}/end` | Conclude: `{ "action": "submit" }` o `"quit"` |
+| `GET /api/study-sessions/{id}/result` | Punteggio di una sessione conclusa, per settore e domanda per domanda |
+| `GET /api/progress?certificationId=saa-c03&timeZone=Europe/Rome` | Preparazione, temi, attività e piano |
+| `GET /api/admin/question-stats?certificationId=saa-c03&questionId=s1` | Solo admin: risposte a una domanda, opzione per opzione |
 
 Lo stato contiene `secondsLeft`, calcolato dal server, e per ogni domanda solo se ha
-una risposta e se è segnata come dubbia. I tipi sono in `src/lib/study/session.ts`.
+una risposta e se è segnata come dubbia. I tipi sono in `src/lib/study/`: `session.ts`,
+`results.ts`, `progress.ts` e `question-stats.ts`.
 
 ## Tipi di sessione
 
@@ -53,6 +57,45 @@ passa agli altri.
   risposta fino alla consegna. Uscire la scarta. Allo scadere del tempo vale come
   consegnata, anche a browser chiuso, e le domande senza risposta contano come
   sbagliate.
-- Una sessione conclusa non mostra più le domande: danno 409.
+- Le domande di una sessione conclusa si possono rivedere con la correzione, ma non si
+  cambiano più. Quelle mai raggiunte in un allenamento e quelle di una simulazione
+  abbandonata restano nascoste: danno 409.
 - Le risposte restano legate alla versione della domanda vista e agli `id` originali
   delle opzioni.
+
+## Correzione
+
+Ogni domanda ha un campo `outcome` con `grading`, `score`, `solution`, `explanation` e
+`takeaway`. È `null` finché lo studente non può conoscerlo:
+
+- in **allenamento** arriva insieme alla risposta salvata, e di nuovo se si riapre la
+  domanda;
+- in **simulazione** solo dopo la consegna. Il punteggio viene salvato subito, perché la
+  prova può scadere a browser chiuso, ma nessuna risposta lo contiene.
+
+`score` va da 0 a 1 ed è il tipo di domanda a deciderlo: la scelta singola e quella
+multipla danno 0 o 1. Una risposta da valutare ha `grading` `pending` e `score` `null`:
+non entra nelle percentuali, né conta come giusta o sbagliata finché non ha un
+punteggio. Un punteggio parziale conta nella percentuale della sessione, ma la domanda
+resta tra gli errori da ripassare.
+
+Di ogni risposta si salvano anche data e ora e i secondi passati da quando la domanda è
+stata aperta. Li misura il server: ricaricare la pagina fa ripartire il conto, e in una
+simulazione si sommano le volte in cui si cambia risposta.
+
+## Progressi
+
+Si ricalcolano a ogni richiesta dalle risposte delle sessioni concluse, comprese le
+domande lasciate in bianco in una simulazione. Le formule sono quelle dell'app attuale,
+e un test controlla che i due risultati coincidano.
+
+- Contano solo le domande pubblicate. Sessioni e attività giornaliera comprendono anche
+  quelle ritirate.
+- `timeZone` è il fuso del browser: decide che giorno è oggi, a quale giorno appartiene
+  una risposta e quanti giorni mancano all'esame.
+- Il piano c'è solo con una data d'esame e parte da quando è stata scelta. Risalvare la
+  stessa data non lo fa ripartire. `daysLeft` è negativo se la data è passata.
+- Settori, temi e argomenti sono indicati con la loro chiave: i nomi nella lingua giusta
+  li aggiunge la schermata.
+- Le flashcard in scadenza arrivano con
+  [#38](https://github.com/matteovalerio/aws-prep/issues/38).
