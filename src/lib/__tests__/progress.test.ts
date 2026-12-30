@@ -47,6 +47,20 @@ describe("recordSession", () => {
   });
 });
 
+describe("recordSession per-task breakdown", () => {
+  const outcome = { set: [q("a")], picked: { a: [0] }, flags: {} };
+
+  it("counts the answers of each task", () => {
+    const p = recordSession(EMPTY_PROGRESS, "practice", outcome, NOW, { a: "1.1" });
+    expect(p.logs[0].tasks).toEqual({ "1.1": { seen: 1, correct: 1 } });
+  });
+
+  it("logs no breakdown when no question has a task", () => {
+    const p = recordSession(EMPTY_PROGRESS, "practice", outcome, NOW, {});
+    expect(p.logs[0]).not.toHaveProperty("tasks");
+  });
+});
+
 describe("outcomeOnQuit", () => {
   const practice: Run = { set: [q("a"), q("b")], mode: "practice", secs: 0 };
   const picked = { a: [0], b: [1] };
@@ -177,6 +191,25 @@ describe("sync merge", () => {
     expect(canonical(mergeProgress(b, ab))).toBe(canonical(ab));
     expect(ab.srs.c0.due).toBe(950);
     expect(ab.exam).toEqual({ date: 0, setOn: 20 });
+  });
+
+  describe("when both sides hold the same session", () => {
+    const session = { t: 120000, mode: "practice", n: 2, pct: 50 } as const;
+    const withLogs = (...logs: Progress["logs"]): Progress => ({ ...EMPTY_PROGRESS, logs });
+    const plain = withLogs(session);
+    const detailed = withLogs({ ...session, tasks: { "1.1": { seen: 2, correct: 1 } } });
+
+    it("keeps the copy with the per-task breakdown, in either order", () => {
+      expect(mergeProgress(plain, detailed)).toEqual(detailed);
+      expect(mergeProgress(detailed, plain)).toEqual(detailed);
+    });
+
+    it("picks the same copy in either order when the breakdowns differ", () => {
+      const other = withLogs({ ...session, tasks: { "2.1": { seen: 2, correct: 1 } } });
+      const merged = mergeProgress(detailed, other);
+      expect(merged.logs).toHaveLength(1);
+      expect(canonical(mergeProgress(other, detailed))).toBe(canonical(merged));
+    });
   });
 
   it("lets a newer generation (reset or replace) win outright", () => {
