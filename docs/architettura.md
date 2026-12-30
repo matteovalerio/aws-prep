@@ -196,12 +196,15 @@ Ogni domanda dichiara il proprio tipo. Ogni tipo ha un file in
 `src/lib/question-types/` (scelta singola e multipla condividono `choice.ts`) che
 definisce:
 
-- lo schema [Zod](https://zod.dev) di contenuto e soluzione, e con
-  [#13](https://github.com/matteovalerio/aws-prep/issues/13) quello della risposta;
-- la **correzione**: da soluzione e risposta a un punteggio, anche parziale, o
-  allo stato «da valutare»;
+- lo schema [Zod](https://zod.dev) di contenuto e soluzione, e quello della risposta;
+- la **correzione**: per ora dice solo se la risposta è giusta. Con
+  [#13](https://github.com/matteovalerio/aws-prep/issues/13) darà un punteggio, anche
+  parziale, o lo stato «da valutare»;
 - la **versione per lo studente**, cioè la domanda senza soluzione né
-  spiegazione. Le API delle sessioni inviano solo questa.
+  spiegazione. Le API delle sessioni inviano solo questa. Gli `id` originali non
+  arrivano al browser, perché nelle domande scritte finora la risposta giusta è
+  sempre la prima, con `id` «a»: ogni sessione li sostituisce con la posizione in cui
+  mostra le opzioni.
 
 La soluzione indica opzioni o elementi tramite il loro `id`, mai la posizione: così
 vale anche con l'ordine mescolato e nelle traduzioni, che usano gli stessi `id`. Nel

@@ -10,7 +10,7 @@ const single = { content: { options }, solution: { correct: ["a"] } };
 const multiple = { content: { options, pick: 2 }, solution: { correct: ["a", "c"] } };
 
 const isValid = (type: string, question: unknown): boolean =>
-  questionTypes[type]!.safeParse(question).success;
+  questionTypes[type]!.schema.safeParse(question).success;
 
 describe("single-choice", () => {
   it("accepts one correct option", () => {
@@ -52,5 +52,47 @@ describe("multiple-choice", () => {
     ["fewer correct options than `pick`", { ...multiple, solution: { correct: ["a"] } }],
   ])("rejects %s", (_, question) => {
     expect(isValid("multiple-choice", question)).toBe(false);
+  });
+});
+
+describe("what the learner sees and answers", () => {
+  const { forLearner, answerSchema, answerForLearner, isCorrect } =
+    questionTypes["multiple-choice"]!;
+  const content = {
+    pick: 2,
+    options: [
+      { id: "a", text: "SSH" },
+      { id: "b", text: "HTTPS" },
+      { id: "c", text: "Telnet" },
+    ],
+  };
+  const order = ["c", "a", "b"];
+
+  it("numbers the options by position, hiding their original ids", () => {
+    expect(forLearner(content, order)).toEqual({
+      pick: 2,
+      options: [
+        { id: "1", text: "Telnet" },
+        { id: "2", text: "SSH" },
+        { id: "3", text: "HTTPS" },
+      ],
+    });
+  });
+
+  it("turns an answer into the original ids and back", () => {
+    const saved = answerSchema(content, order).parse(["3", "2"]);
+    expect(saved).toEqual(["a", "b"]);
+    expect(answerForLearner(saved, order)).toEqual(["2", "3"]);
+  });
+
+  it.each([[["a"]], [["4"]], [["1", "1"]], [["1", "2", "3"]], [[]], ["1"]])("rejects %j", input => {
+    expect(answerSchema(content, order).safeParse(input).success).toBe(false);
+  });
+
+  it("is correct only with all the right options", () => {
+    const solution = { correct: ["a", "b"] };
+    expect(isCorrect(solution, ["b", "a"])).toBe(true);
+    expect(isCorrect(solution, ["a"])).toBe(false);
+    expect(isCorrect(solution, ["a", "c"])).toBe(false);
   });
 });
