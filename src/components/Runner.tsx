@@ -80,14 +80,17 @@ export function Runner({
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       const n = parseInt(e.key, 10);
       if (n >= 1 && n <= q.o.length) {
         toggle(n - 1);
         return;
       }
-      if (e.key === "Enter") {
+      /* a clicked option keeps the focus: there Enter still checks, like on the main button */
+      const buttonHandlesEnter = tag === "BUTTON" && !target?.dataset.enterPrimary;
+      if (e.key === "Enter" && !nav && !buttonHandlesEnter) {
         e.preventDefault();
         primary();
       }
@@ -161,7 +164,13 @@ export function Runner({
               else if (on) cls += " ep-opt-wrong";
             }
             return (
-              <button key={idx} className={cls} onClick={() => toggle(idx)} disabled={isChecked}>
+              <button
+                key={idx}
+                className={cls}
+                onClick={() => toggle(idx)}
+                disabled={isChecked}
+                data-enter-primary
+              >
                 <span className="ep-opt-key ep-mono">{optionLetter(idx)}</span>
                 <span className="ep-opt-text">{opt}</span>
               </button>
@@ -203,6 +212,7 @@ export function Runner({
             className="ep-btn"
             onClick={primary}
             disabled={!timed && !isChecked && !sel.length}
+            data-enter-primary
           >
             {timed
               ? last
