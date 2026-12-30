@@ -79,7 +79,8 @@ traduce:
 { "error": "invalid_input", "issues": [{ "path": "length", "code": "too_big" }] }
 ```
 
-`issues` c'è solo per i dati non validi.
+`issues` c'è per i dati non validi e, negli altri casi, solo quando serve distinguere due
+errori con lo stesso codice.
 
 | Stato | `error` | Quando |
 | --- | --- | --- |
@@ -107,7 +108,7 @@ Lo schema è diviso per area, un file ciascuna:
 | --- | --- |
 | `content.ts` | Certificazioni, settori, temi, domande, flashcard, traduzioni |
 | `account.ts` | Utenti, sessioni di accesso, ruoli, preferenze |
-| `study.ts` | Sessioni di studio, risposte, progressi |
+| `study.ts` | Sessioni di studio, risposte, progressi, segnalazioni |
 
 - Le funzioni ricevono il database come parametro, così i test passano il loro.
   Il parametro ha il tipo generico `Database`, definito in
