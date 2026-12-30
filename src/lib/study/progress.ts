@@ -1,5 +1,6 @@
 import { COVERED_SHARE } from "./choose-questions";
 import { dayIn } from "./days";
+import { countDue, type DeckCard } from "./flashcards";
 import { isMistake, type StudyHistory, toHistory } from "./history";
 import { type ExamDay, planStudy, type StudyPlan } from "./plan";
 import { type StudyAnswer, summarizeSessions } from "./results";
@@ -24,6 +25,7 @@ export interface ProgressInput {
   /** From the oldest to the latest. */
   answers: StudyAnswer[];
   exam: ExamDay | null;
+  deck: DeckCard[];
   timeZone: string;
   now: Date;
 }
@@ -51,6 +53,8 @@ export interface StudyProgress extends GroupProgress {
   /** 0-100: right answers and questions seen, weighted by domain. */
   readiness: number;
   mistakes: number;
+  /** Flashcards to review now, new ones included. */
+  dueCards: number;
   domains: (GroupProgress & { key: string })[];
   weakestDomain: string | null;
   tasks: (GroupProgress & { code: string; covered: boolean })[];
@@ -87,6 +91,7 @@ export function computeProgress(input: ProgressInput): StudyProgress {
     ...overall,
     readiness: readiness(input.domains, domains),
     mistakes: questions.filter(q => isMistake(history.get(q.id))).length,
+    dueCards: countDue(input.deck, now),
     domains,
     weakestDomain: byAccuracy(domains)[0]?.key ?? null,
     tasks,

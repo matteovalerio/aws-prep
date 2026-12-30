@@ -21,11 +21,14 @@ arrivano con
 | `POST /api/study-sessions/{id}/end` | Conclude: `{ "action": "submit" }` o `"quit"` |
 | `GET /api/study-sessions/{id}/result` | Punteggio di una sessione conclusa, per settore e domanda per domanda |
 | `GET /api/progress?certificationId=saa-c03&timeZone=Europe/Rome` | Preparazione, temi, attività e piano |
+| `GET /api/flashcards?certificationId=saa-c03&ahead=true` | Le prossime flashcard da ripassare. `ahead` è facoltativo |
+| `POST /api/flashcards/ratings` | Salva la valutazione di una flashcard |
+| `GET /api/rules?certificationId=saa-c03&search=sqs&domain=secure` | Regole da ricordare. `search` e `domain` sono facoltativi |
 | `GET /api/admin/question-stats?certificationId=saa-c03&questionId=s1` | Solo admin: risposte a una domanda, opzione per opzione |
 
 Lo stato contiene `secondsLeft`, calcolato dal server, e per ogni domanda solo se ha
 una risposta e se è segnata come dubbia. I tipi sono in `src/lib/study/`: `session.ts`,
-`results.ts`, `progress.ts` e `question-stats.ts`.
+`results.ts`, `progress.ts`, `flashcards.ts`, `rules.ts` e `question-stats.ts`.
 
 ## Tipi di sessione
 
@@ -97,5 +100,39 @@ e un test controlla che i due risultati coincidano.
   stessa data non lo fa ripartire. `daysLeft` è negativo se la data è passata.
 - Settori, temi e argomenti sono indicati con la loro chiave: i nomi nella lingua giusta
   li aggiunge la schermata.
-- Le flashcard in scadenza arrivano con
-  [#38](https://github.com/matteovalerio/aws-prep/issues/38).
+- `dueCards` è il numero di flashcard da ripassare adesso, comprese quelle nuove. C'è
+  anche senza una data d'esame.
+
+## Flashcard
+
+Il mazzo contiene le flashcard della certificazione (`source: "flashcard"`) e una carta
+per ogni domanda pubblicata sbagliata almeno una volta (`source: "question"`). La carta
+di una domanda entra nel mazzo quando la sessione è conclusa e ci resta anche dopo
+averla indovinata.
+
+`GET /api/flashcards` restituisce al massimo 20 carte: prima quelle scadute, da quella
+che aspetta da più tempo, poi le nuove in ordine casuale. Finite quelle, si richiede
+il gruppo successivo, finché l'elenco è vuoto. `due` e `total` contano tutto il mazzo,
+`nextDueAt` dice quando scade la prossima. Con `ahead=true` seguono le carte non ancora
+scadute, a partire da quella vista da più tempo: l'elenco non si svuota mai.
+
+Per valutare una carta:
+
+```json
+{
+  "certificationId": "saa-c03",
+  "card": { "source": "question", "id": "s1" },
+  "rating": "good"
+}
+```
+
+`rating` è `again`, `hard`, `good` o `easy`. La risposta contiene il nuovo livello
+(`box`) e la scadenza (`dueAt`), calcolati con `src/lib/srs.ts` come nell'app attuale.
+Ogni richiesta è un ripasso in più: la schermata deve evitare i doppi invii. Una carta
+che non è nel mazzo dà 404.
+
+## Regole da ricordare
+
+Una riga per ogni regola diversa delle domande pubblicate, nell'ordine di settori e
+temi. `search` cerca nella regola e nel testo della sua domanda, che però non viene
+inviato.

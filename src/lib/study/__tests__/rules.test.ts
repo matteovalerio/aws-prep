@@ -1,0 +1,31 @@
+import { expect, it } from "vitest";
+import { findRules } from "../rules";
+
+const questions = [
+  { takeaway: "Decouple with SQS.", domain: "net", task: "1.1", prompt: "A queue" },
+  { takeaway: "Decouple with SQS.", domain: "sec", task: "2.1", prompt: "Another queue" },
+  { takeaway: "Encrypt with KMS.", domain: "sec", task: null, prompt: "Keys at rest" },
+];
+const find = (search: string, domain?: string) =>
+  findRules(questions, { search, domain }).map(r => [r.takeaway, r.domain]);
+
+it("shows a rule shared by several questions once", () => {
+  expect(find("")).toEqual([
+    ["Decouple with SQS.", "net"],
+    ["Encrypt with KMS.", "sec"],
+  ]);
+});
+
+it("searches rules and prompts, whatever the case", () => {
+  expect(find("kms")).toEqual([["Encrypt with KMS.", "sec"]]);
+  expect(find("KEYS AT")).toEqual([["Encrypt with KMS.", "sec"]]);
+  expect(find("dynamodb")).toEqual([]);
+});
+
+it("keeps to one domain, even for a shared rule", () => {
+  expect(find("sqs", "sec")).toEqual([["Decouple with SQS.", "sec"]]);
+});
+
+it("never returns the prompt", () => {
+  expect(JSON.stringify(findRules(questions, { search: "" }))).not.toContain("queue");
+});
