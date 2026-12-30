@@ -3,7 +3,7 @@ import { certificationId } from "./certification-id";
 
 export const THEMES = ["system", "light", "dark"] as const;
 
-function isLanguageTag(value: string): boolean {
+export function isLanguageTag(value: string): boolean {
   try {
     return Intl.getCanonicalLocales(value).length === 1;
   } catch {

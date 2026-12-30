@@ -29,6 +29,7 @@ Scelti da Matte il 30 dicembre 2026.
 | Formato JSON di una certificazione (#9) | `src/lib/certification-file/` | Test unitari |
 | Import dei contenuti (#9) | `src/server/content/` | Test su PGlite |
 | Componenti della nuova interfaccia (#20) | `src/ui/` | Nel browser, dalla pagina `/ui` |
+| Lingue e testi dell'interfaccia (#21) | `src/i18n/` | Test unitari, e nel browser |
 | Tipi di domanda (#8, #13) | `src/lib/question-types/` | Test unitari |
 
 I test stanno in una cartella `__tests__` accanto al codice che provano.
@@ -254,6 +255,38 @@ gruppi di route, ciascuno con il proprio layout principale:
 - La scelta del tema è salvata nel browser (`src/ui/theme.ts`), con gli stessi
   valori della preferenza dell'account. Va salvata anche lì, con
   `PATCH /api/preferences`, quando ci sarà la schermata di accesso.
+
+### Testi e lingue della nuova interfaccia
+
+I testi stanno in `src/i18n/messages/`, un file per lingua, letti con
+[next-intl](https://next-intl.dev). Nei componenti non se ne scrivono, nemmeno
+quelli per gli screen reader, i titoli delle pagine e gli errori.
+
+```tsx
+const t = useTranslations("UiPage"); // in una funzione async: await getTranslations(…)
+<h1>{t("title")}</h1>
+```
+
+- Ogni componente o pagina ha la propria sezione nel file, con il suo nome.
+- Date, numeri e plurali si formattano nel testo, così seguono la lingua:
+  `Data dell'esame: {date, date, long}`, `{count, plural, one {# domanda} other {# domande}}`.
+- La lingua è la prima disponibile tra: preferenza dell'account, scelta fatta in
+  questo browser (cookie `certprep_locale`), lingue del browser, inglese.
+  `LanguageSelect` la salva nel browser e, dopo l'accesso, anche nell'account.
+- Il fuso orario è UTC: va bene per i giorni senza ora, come la data d'esame. La
+  prima schermata che mostra un'ora deve usare il fuso dell'utente, che il server
+  non conosce.
+- Le pagine e i layout leggono l'utente con `getPageUser`, gli endpoint e le
+  Server Action con `requireUser` o `getCurrentUser`: una pagina non può
+  rinnovare il cookie di accesso.
+
+Per aggiungere una lingua:
+
+1. crea `src/i18n/messages/<lingua>.json` con gli stessi testi di `en.json`;
+2. aggiungi la lingua a `LOCALES` in `src/i18n/locales.ts`.
+
+I test controllano che ogni file abbia tutti i testi e gli stessi valori tra
+parentesi graffe.
 
 ## Test
 
