@@ -1,4 +1,4 @@
-import type { Progress, SessionLog } from "@/types";
+import type { Progress, QuestionHistory, SessionLog } from "@/types";
 import { MAX_LOGS, sanitizeProgress } from "./progress";
 
 /* Progress portability: export/import a transfer code. Merge is additive
@@ -112,6 +112,14 @@ const uniqueSessions = (logs: SessionLog[]): SessionLog[] => {
 
 const breakdownRank = (l: SessionLog): string => (l.tasks ? JSON.stringify(l.tasks) : "");
 
+/* Unlike the other counters the streak goes back to zero, on a miss, so the
+   higher one may be out of date. On a tie the lower one wins: better to ask a
+   question once more than to drop a missed one from the mastery queue. */
+const latestStreak = (a: QuestionHistory, b: QuestionHistory): number => {
+  if (a.seen !== b.seen) return a.seen > b.seen ? a.streak : b.streak;
+  return Math.min(a.streak, b.streak);
+};
+
 /* Merging must give the same result whichever side it runs on and
    however often it runs: the browser and the sync server both merge, and
    they have to converge. Hence max() and explicit tie-breaks throughout. */
@@ -133,7 +141,7 @@ export const mergeProgress = (a: Progress, b: Progress): Progress => {
     const seen = Math.max(p.seen || 0, h.seen || 0);
     const correct = Math.max(p.correct || 0, h.correct || 0);
     const lapses = Math.max(p.lapses || 0, h.lapses || 0);
-    const streak = Math.max(p.streak || 0, h.streak || 0);
+    const streak = latestStreak(p, h);
     hist[id] = { seen, correct, lapses, streak, wrong: lapses > 0 && streak < 2 };
   });
   const srs = { ...a.srs };
