@@ -27,7 +27,9 @@ npm run typecheck
 ```
 
 Per proporre modifiche, vedi il flusso dei branch in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md). Per sapere dove mettere il codice di
+database, account e API, vedi le
+[regole di architettura](docs/architettura.md).
 
 ## Struttura
 
