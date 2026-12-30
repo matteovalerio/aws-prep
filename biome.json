@@ -27,7 +27,6 @@
         "noImportantStyles": "off"
       },
       "correctness": {
-        "noSwitchDeclarations": "error",
         "noUnusedFunctionParameters": "error",
         "noUnusedImports": "error",
         "noUnusedVariables": {
