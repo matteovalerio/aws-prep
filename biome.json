@@ -1,0 +1,143 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "javascript": {
+    "formatter": { "quoteStyle": "double", "arrowParentheses": "asNeeded" }
+  },
+  "markdown": {
+    "formatter": { "enabled": false },
+    "linter": { "enabled": false }
+  },
+  "assist": { "enabled": false },
+  "linter": {
+    "domains": { "next": "recommended", "react": "recommended" },
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "noStaticElementInteractions": "off",
+        "useButtonType": "off",
+        "useKeyWithClickEvents": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "warn",
+          "options": { "maxAllowedComplexity": 25 }
+        },
+        "noImportantStyles": "off"
+      },
+      "correctness": {
+        "noSwitchDeclarations": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": {
+          "level": "error",
+          "options": { "ignoreRestSiblings": false }
+        },
+        "useExhaustiveDependencies": {
+          "level": "warn",
+          "options": { "reportUnnecessaryDependencies": false }
+        },
+        "useParseIntRadix": "warn"
+      },
+      "nursery": {
+        "noExcessiveNestedBlocks": "warn",
+        "noReactDirectStateMutation": "error",
+        "noTripleSlashReference": "error",
+        "noUnsafeMemberAccess": "warn",
+        "useCapitalizedConstructors": "warn",
+        "useExhaustiveSwitchCases": {
+          "level": "error",
+          "options": { "requireExplicitCase": true }
+        },
+        "useNextScriptForGoogleAnalytics": "warn",
+        "useReactCompiler": "error"
+      },
+      "style": {
+        "noCommonJs": "error",
+        "noDescendingSpecificity": "off",
+        "noIncrementDecrement": "error",
+        "noNamespace": "error",
+        "noNonNullAssertion": "off",
+        "noUselessElse": "error",
+        "useArrayLiterals": "error",
+        "useAsConstAssertion": "error",
+        "useConst": "warn",
+        "useNamingConvention": {
+          "level": "warn",
+          "options": {
+            "strictCase": false,
+            "requireAscii": false,
+            "conventions": [
+              {
+                "selector": { "kind": "const" },
+                "match": "GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|[A-Z][A-Za-z0-9]*Context|(.+)",
+                "formats": ["camelCase", "CONSTANT_CASE", "snake_case"]
+              },
+              {
+                "selector": { "kind": "variable" },
+                "match": "GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|(.+)",
+                "formats": ["camelCase", "snake_case"]
+              },
+              {
+                "selector": { "kind": "function" },
+                "match": "GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|_?(.+?)_?",
+                "formats": ["camelCase", "PascalCase", "snake_case"]
+              },
+              {
+                "selector": { "kind": "enum" },
+                "match": "E(.+)",
+                "formats": ["PascalCase", "CONSTANT_CASE"]
+              },
+              {
+                "selector": { "kind": "enumMember" },
+                "formats": ["CONSTANT_CASE"]
+              },
+              {
+                "selector": { "kind": "objectLiteralProperty" },
+                "match": "[A-Z][A-Z0-9_]*|_?(.+?)_?",
+                "formats": ["camelCase", "PascalCase", "snake_case"]
+              },
+              {
+                "selector": { "kind": "typeProperty" },
+                "match": "__.*|_?(.+?)_?",
+                "formats": ["camelCase", "PascalCase", "snake_case"]
+              },
+              {
+                "match": "_?(.+?)_?",
+                "formats": ["camelCase", "PascalCase", "snake_case"]
+              }
+            ]
+          }
+        },
+        "useSpreadOverApply": "warn",
+        "useTemplate": "warn"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noAssignInExpressions": "off",
+        "noDoubleEquals": {
+          "level": "warn",
+          "options": { "ignoreNull": false }
+        },
+        "noEqualsToNull": "error",
+        "noExplicitAny": "error",
+        "noTemplateCurlyInString": "off",
+        "noUnusedExpressions": "warn",
+        "noVar": "error",
+        "useIterableCallbackReturn": {
+          "level": "error",
+          "options": { "checkForEach": false }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/__tests__/**"],
+      "linter": {
+        "rules": { "nursery": { "useCapitalizedConstructors": "off" } }
+      }
+    }
+  ]
+}
