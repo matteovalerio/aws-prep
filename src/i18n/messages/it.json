@@ -621,7 +621,8 @@
       "exam": "Una simulazione completa: {count, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, come l'esame vero. In questa fase conta la resistenza: fanne una ogni due o tre giorni. Il timer parte subito e la correzione arriva alla fine.",
       "mistakes": "{count, plural, one {# domanda che hai sbagliato} other {# domande che hai sbagliato}}, da ripassare. Escono dalla lista dopo due risposte giuste di fila.",
       "flashcards": "Niente argomenti nuovi: {count, plural, one {ripassa la flashcard} other {ripassa le # flashcard}} di oggi e rileggi le regole da ricordare.",
-      "practice": "{count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per tenerti in allenamento. Dopo ogni risposta trovi la spiegazione."
+      "practice": "{count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per tenerti in allenamento. Dopo ogni risposta trovi la spiegazione.",
+      "rules": "Niente argomenti nuovi e niente errori da ripassare: rileggi le regole da ricordare."
     },
     "start": "Inizia · circa {time}",
     "startExam": "Inizia la simulazione · {time}",
@@ -660,7 +661,8 @@
       "removeDate": "Togli la data d'esame",
       "failed": "La data non è stata tolta. Controlla la connessione e riprova.",
       "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
-    }
+    },
+    "noDate": "Non ancora, e non ho una nuova data"
   },
   "StudyPath": {
     "title": "Il tuo percorso",
@@ -727,6 +729,7 @@
     "loading": "Carico i progressi…",
     "failed": "I progressi non si aprono. Controlla la connessione.",
     "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "outdated": "Quello che vedi qui sotto può non essere aggiornato. Controlla la connessione."
   }
 }

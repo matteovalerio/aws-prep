@@ -621,7 +621,8 @@
       "exam": "A full mock exam: {count, plural, one {# question} other {# questions}} in {minutes, plural, one {# minute} other {# minutes}}, like the real one. In this phase stamina matters: take one every two or three days. The timer starts at once and the corrections come at the end.",
       "mistakes": "{count, plural, one {# question you got wrong} other {# questions you got wrong}}, to review. They leave the list after two right answers in a row.",
       "flashcards": "No new topics: review {count, plural, one {today's flashcard} other {today's # flashcards}} and read the rules to remember again.",
-      "practice": "{count, plural, one {# question} other {# questions}} on every topic, to stay in shape. After each answer you find the explanation."
+      "practice": "{count, plural, one {# question} other {# questions}} on every topic, to stay in shape. After each answer you find the explanation.",
+      "rules": "No new topics and no mistakes to review: read the rules to remember again."
     },
     "start": "Start · about {time}",
     "startExam": "Start the mock exam · {time}",
@@ -660,7 +661,8 @@
       "removeDate": "Remove the exam date",
       "failed": "The date was not removed. Check your connection and try again.",
       "signedOut": "Your sign-in has expired. Sign in again, then retry."
-    }
+    },
+    "noDate": "Not yet, and I have no new date"
   },
   "StudyPath": {
     "title": "Your path",
@@ -727,6 +729,7 @@
     "loading": "Loading your progress…",
     "failed": "Your progress does not open. Check your connection.",
     "signedOut": "You are signed out. Sign in again, then retry.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "outdated": "What you see below may be out of date. Check your connection."
   }
 }

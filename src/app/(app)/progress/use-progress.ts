@@ -10,11 +10,9 @@ export interface ProgressData {
 }
 
 /** Reads from the browser, which knows the time zone that decides what day it is. */
-export function useProgress(certificationId: string) {
+export function useProgress(certificationId: string, version?: string) {
   const [data, setData] = useState<ProgressData | null>(null);
   const [problem, setProblem] = useState<"failed" | "signedOut" | null>(null);
-
-  const [hasReloaded, setHasReloaded] = useState(false);
 
   const load = useCallback(() => {
     Promise.all([readProgress(certificationId), readSessions(certificationId)]).then(
@@ -22,12 +20,11 @@ export function useProgress(certificationId: string) {
       error => setProblem(isSignedOut(error) ? "signedOut" : "failed"),
     );
   }, [certificationId]);
-  useEffect(load, [load]);
+  useEffect(load, [load, version]);
 
   const reload = () => {
-    setHasReloaded(true);
     setProblem(null);
     load();
   };
-  return { data, problem, reload, hasReloaded };
+  return { data, problem, reload };
 }

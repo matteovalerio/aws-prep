@@ -6,6 +6,9 @@ import { Dialog } from "@/ui/Dialog";
 import { TextField } from "@/ui/Field";
 import { useSaveExamDate } from "./use-save-exam-date";
 
+/** Further away than this it is a typing mistake. */
+const MAX_YEARS = 10;
+
 const browserToday = () => {
   const { timeZone } = new Intl.DateTimeFormat().resolvedOptions();
   return dayIn(timeZone)(new Date());
@@ -23,6 +26,7 @@ export function ExamDateDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("ExamDateDialog");
+  const today = browserToday();
   const [day, setDay] = useState(savedDay ?? "");
   const { save, saving, problem } = useSaveExamDate(certificationId, () => {
     onClose();
@@ -42,7 +46,8 @@ export function ExamDateDialog({
           label={t("day")}
           type="date"
           required
-          min={browserToday()}
+          min={today}
+          max={`${Number(today.slice(0, 4)) + MAX_YEARS}-12-31`}
           value={day}
           onChange={event => setDay(event.target.value)}
         />

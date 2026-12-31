@@ -20,17 +20,24 @@ export function ExamPassed(props: ExamPassedProps) {
   const t = useTranslations("ExamPassed");
   const [succeeded, setSucceeded] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const { save, saving, problem } = useSaveExamDate(certificationId, onDateSaved);
   if (succeeded) return <NextCertification {...props} />;
   return (
     <Card title={t("title")}>
       <p className="text-ink-soft">{t.rich("text", { date: () => <DayText day={examDay} /> })}</p>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" onClick={() => setSucceeded(true)}>
           {t("succeeded")}
         </Button>
         <Button variant="secondary" onClick={() => setIsEditing(true)}>
           {t("newDate")}
         </Button>
+        <Button variant="secondary" aria-disabled={saving} onClick={() => save(null)}>
+          {t("noDate")}
+        </Button>
+        <p role="alert" className="text-small text-on-warning-soft empty:hidden">
+          {problem && t(`next.${problem}`)}
+        </p>
       </div>
       {isEditing && (
         <ExamDateDialog

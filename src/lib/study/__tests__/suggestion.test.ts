@@ -93,6 +93,6 @@ describe("what to do today", () => {
     const last = { phase: "consolidation" } as const;
     expect(suggest({ tasks, mistakes: 2 }, last).kind).toBe("mistakes");
     expect(suggest({ tasks, dueCards: 4 }, last)).toEqual({ kind: "flashcards", length: 4 });
-    expect(suggest({ tasks }, last).kind).toBe("practice");
+    expect(suggest({ tasks }, last).kind).toBe("rules");
   });
 });

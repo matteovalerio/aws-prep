@@ -20,11 +20,13 @@ interface TodayViewProps {
   tasks: TaskInfo[];
   hasOpenSession: boolean;
   otherCertifications: { id: string; name: string }[];
+  /** Different every time the server renders the page. */
+  renderId: string;
 }
 
 export function TodayView(props: TodayViewProps) {
   return (
-    <ProgressLoader certificationId={props.certificationId}>
+    <ProgressLoader certificationId={props.certificationId} version={props.renderId}>
       {(data, reload) => <LoadedToday {...props} {...data} onDateSaved={reload} />}
     </ProgressLoader>
   );
@@ -63,9 +65,9 @@ function LoadedToday({
           {!isExamPast && (
             <ExamDate certificationId={certificationId} plan={plan} onSaved={onDateSaved} />
           )}
-          <h1 id="today" className="text-title-lg">
+          <h2 id="today" className="text-title-lg">
             {t("title")}
-          </h1>
+          </h2>
           {hasOpenSession ? (
             <p className="text-ink-soft">{t("openSession")}</p>
           ) : (
