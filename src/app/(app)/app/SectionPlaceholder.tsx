@@ -17,7 +17,7 @@ export function SectionPlaceholder({
   oldPath,
   children,
 }: {
-  section: Extract<Section, "today" | "profile">;
+  section: Extract<Section, "profile">;
   oldPath: string;
   children?: ReactNode;
 }) {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { StudyProgress } from "@/lib/study/progress";
 import type { SessionSummary } from "@/lib/study/results";
-import { isSignedOut, readProgress, readSessions } from "../../../study-api";
+import { isSignedOut, readProgress, readSessions } from "../study-api";
 
 export interface ProgressData {
   progress: StudyProgress;
@@ -14,6 +14,8 @@ export function useProgress(certificationId: string) {
   const [data, setData] = useState<ProgressData | null>(null);
   const [problem, setProblem] = useState<"failed" | "signedOut" | null>(null);
 
+  const [hasReloaded, setHasReloaded] = useState(false);
+
   const load = useCallback(() => {
     Promise.all([readProgress(certificationId), readSessions(certificationId)]).then(
       ([progress, sessions]) => setData({ progress, sessions }),
@@ -22,9 +24,10 @@ export function useProgress(certificationId: string) {
   }, [certificationId]);
   useEffect(load, [load]);
 
-  const retry = () => {
+  const reload = () => {
+    setHasReloaded(true);
     setProblem(null);
     load();
   };
-  return { data, problem, retry };
+  return { data, problem, reload, hasReloaded };
 }

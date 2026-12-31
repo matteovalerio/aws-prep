@@ -271,8 +271,10 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
   `study/<sessione>`. Lo si avvia con `useStartPractice`.
 - Le flashcard sono in `study/flashcards`, senza intestazione, e le regole da ricordare in
   `study/rules`. Senza accesso, o se la certificazione non è nel database, portano a Studia.
-- Progressi legge i dati dal browser e non dalla pagina: solo il browser conosce il fuso
-  orario, che decide a quale giorno appartiene una risposta.
+- Oggi e Progressi leggono i dati dal browser e non dalla pagina (`ProgressLoader`): solo il
+  browser conosce il fuso orario, che decide a quale giorno appartiene una risposta.
+- Cosa proporre in Oggi lo decide `suggestToday` in `src/lib/study/suggestion.ts`, dalla fase
+  del piano e dalle risposte. I componenti sono in `src/app/(app)/today/`.
 - L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
   vecchia interfaccia. Passerà al database quando le domande saranno importate in
   produzione.

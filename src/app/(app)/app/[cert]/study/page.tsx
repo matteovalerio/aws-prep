@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getConcepts } from "@/server/content/concepts";
 import type { ExamInfo } from "@/server/content/exam-info";
@@ -11,6 +12,7 @@ import { OpenSession } from "../../../session/OpenSession";
 import { RefreshIfStale } from "../../../session/RefreshIfStale";
 import { findStudyAccess } from "../../../study-access";
 import { sectionMetadata } from "../../SectionPlaceholder";
+import { sectionPath } from "../../sections";
 import { FreePractice } from "./FreePractice";
 import { FlashcardsCard, MistakesCard, RulesCard } from "./StudyCards";
 import { WeakConcepts } from "./WeakConcepts";
@@ -26,6 +28,13 @@ export default async function StudyPage({ params }: { params: Promise<{ cert: st
       <header>
         <h1 className="text-title">{t("title")}</h1>
         <p className="mt-1 text-ink-muted">{t("intro")}</p>
+        {access.status === "ready" && (
+          <p className="text-ink-muted">
+            {t.rich("whereToStart", {
+              today: chunks => <Link href={sectionPath(cert, "today")}>{chunks}</Link>,
+            })}
+          </p>
+        )}
       </header>
       {access.status === "ready" ? (
         <StudyModes certificationId={cert} userId={access.user.id} info={access.info} />

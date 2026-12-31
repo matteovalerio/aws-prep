@@ -33,7 +33,6 @@
   "SectionPlaceholder": {
     "title": "Questa sezione è in costruzione",
     "purpose": {
-      "today": "Qui troverai cosa fare oggi, in base alla data d'esame e alle tue risposte.",
       "profile": "Qui gestirai account, data d'esame e certificazioni."
     },
     "useOld": "Nel frattempo tutto funziona ancora nella versione attuale dell'app.",
@@ -361,7 +360,8 @@
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi allenarti nella versione attuale dell'app."
     },
-    "openOld": "Apri la versione attuale"
+    "openOld": "Apri la versione attuale",
+    "whereToStart": "Se non sai da dove partire, torna su <today>Oggi</today>: lo scegliamo noi."
   },
   "SessionRow": {
     "open": "Rivedi",
@@ -382,10 +382,6 @@
     "openOld": "Apri la versione attuale"
   },
   "ProgressView": {
-    "loading": "Carico i progressi…",
-    "failed": "I progressi non si aprono. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
-    "retry": "Riprova",
     "empty": {
       "title": "Ancora nessun dato",
       "text": "Dopo la prima sessione qui vedi quanto sei preparato, argomento per argomento. I progressi fatti nella versione attuale dell'app per ora restano lì.",
@@ -502,10 +498,10 @@
     "close": "Chiudi"
   },
   "StartPractice": {
-    "title": "L'allenamento non è partito",
+    "title": "La sessione non è partita",
     "openTitle": "Hai già una sessione aperta",
-    "openExam": "C'è una simulazione in corso. Per iniziare un allenamento devi prima consegnarla o uscirne.",
-    "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziane un altro.",
+    "openExam": "C'è una simulazione in corso. Per iniziare un'altra sessione devi prima consegnarla o uscirne.",
+    "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziare un'altra sessione.",
     "failed": "Controlla la connessione e riprova.",
     "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
     "noQuestions": "Queste domande non sono più disponibili.",
@@ -600,5 +596,137 @@
     "percent": "{share, number, percent} giuste",
     "practice": "Allenati su {count, plural, one {# domanda} other {# domande}}",
     "practiceLabel": "{concept}: allenati su {count, plural, one {# domanda} other {# domande}}"
+  },
+  "TodayPage": {
+    "title": "Oggi",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui trovi cosa fare oggi, in base alla data d'esame e alle tue risposte, ma l'accesso non è ancora aperto. Nel frattempo puoi studiare nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi studiare nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale"
+  },
+  "TodayView": {
+    "title": "Ecco cosa fare oggi",
+    "openSession": "Finisci prima la sessione aperta qui sopra: poi ti proponiamo la prossima."
+  },
+  "SuggestedActivity": {
+    "text": {
+      "intro": "Cominciamo con {count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per capire da dove partire. Dopo ogni risposta trovi la spiegazione.",
+      "taskToSee": "{count, plural, one {# domanda} other {# domande}} sul tema <strong>{name}</strong>, quello che hai visto meno: {seen, plural, one {# domanda} other {# domande}} su {questions}. Dopo ogni risposta trovi la spiegazione.",
+      "taskToImprove": "{count, plural, one {# domanda} other {# domande}} sul tema <strong>{name}</strong>: ne hai viste abbastanza, ma le risposte giuste sono solo il {share, number, percent}. Dopo ogni risposta trovi la spiegazione.",
+      "exam": "Una simulazione completa: {count, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, come l'esame vero. In questa fase conta la resistenza: fanne una ogni due o tre giorni. Il timer parte subito e la correzione arriva alla fine.",
+      "mistakes": "{count, plural, one {# domanda che hai sbagliato} other {# domande che hai sbagliato}}, da ripassare. Escono dalla lista dopo due risposte giuste di fila.",
+      "flashcards": "Niente argomenti nuovi: {count, plural, one {ripassa la flashcard} other {ripassa le # flashcard}} di oggi e rileggi le regole da ricordare.",
+      "practice": "{count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per tenerti in allenamento. Dopo ogni risposta trovi la spiegazione."
+    },
+    "start": "Inizia · circa {time}",
+    "startExam": "Inizia la simulazione · {time}",
+    "starting": "Preparo le domande…",
+    "openFlashcards": "Apri le flashcard",
+    "choose": "Preferisco scegliere io",
+    "rules": "Leggi le regole",
+    "cover": "Vuoi chiudere il tema in una volta? Con {count, plural, one {# domanda} other {# domande}} arrivi al {seen, number, percent} visto; per dirlo coperto serve anche il {correct, number, percent} di risposte giuste.",
+    "stay": "Resta sul tema {code} · {count, plural, one {# domanda} other {# domande}}"
+  },
+  "ExamDate": {
+    "daysLeft": "Esame: <date></date> · {days, plural, =0 {è oggi} one {manca # giorno} other {mancano # giorni}}",
+    "none": "Non hai ancora una data d'esame",
+    "change": "Cambia",
+    "set": "Imposta la data"
+  },
+  "ExamDateDialog": {
+    "title": "Quando hai l'esame?",
+    "text": "Con la data dividiamo lo studio in tre fasi e ti diciamo ogni giorno cosa fare. Puoi cambiarla quando vuoi.",
+    "day": "Giorno dell'esame",
+    "save": "Salva",
+    "remove": "Togli la data",
+    "cancel": "Annulla",
+    "failed": "La data non è stata salvata. Controlla la connessione e riprova.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+  },
+  "ExamPassed": {
+    "title": "Com'è andato l'esame?",
+    "text": "La data che avevi scelto, <date></date>, è passata.",
+    "succeeded": "L'ho superato",
+    "newDate": "Ho una nuova data",
+    "next": {
+      "title": "Complimenti!",
+      "others": "Bel lavoro. Se vuoi continuare, scegli la prossima certificazione.",
+      "noOthers": "Bel lavoro. Per ora qui non ci sono altre certificazioni: puoi continuare a ripassare questa quando vuoi.",
+      "removeDate": "Togli la data d'esame",
+      "failed": "La data non è stata tolta. Controlla la connessione e riprova.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    }
+  },
+  "StudyPath": {
+    "title": "Il tuo percorso",
+    "coverage": {
+      "name": "Copri tutti gli argomenti",
+      "now": "Ora: copri tutti gli argomenti",
+      "days": "fino a {from} giorni prima"
+    },
+    "mocks": {
+      "name": "Simulazioni complete",
+      "now": "Ora: simulazioni complete",
+      "days": "da {to} a {from} giorni prima"
+    },
+    "consolidation": {
+      "name": "Ripasso finale",
+      "now": "Ora: ripasso finale",
+      "days": "gli ultimi {to} giorni"
+    },
+    "noDate": "Con una data d'esame ti diciamo in che fase sei."
+  },
+  "InBrief": {
+    "title": "In breve",
+    "count": "{count, number}",
+    "readiness": {
+      "title": "Preparazione",
+      "explain": "Cos'è la preparazione",
+      "outOf100": "{readiness}<small>/100</small>",
+      "text": "Stima da risposte giuste e argomenti coperti. Punta a {goal} prima dell'esame.",
+      "none": "Dopo la prima sessione qui vedi, da 0 a 100, quanto sei vicino all'esame.",
+      "explanation": "È una stima da 0 a 100. Per ogni argomento conta quante risposte sono giuste e quante domande hai affrontato; gli argomenti che pesano di più all'esame contano di più. Punta a {goal} prima dell'esame. Non è il voto che prenderai.",
+      "close": "Ho capito"
+    },
+    "mistakes": {
+      "title": "Errori da ripassare",
+      "text": "Una domanda sparisce da qui dopo due risposte giuste di fila.",
+      "none": "Nessun errore da ripassare. Quando sbagli una domanda la ritrovi qui.",
+      "open": "Ripassa gli errori",
+      "starting": "Preparo le domande…"
+    },
+    "flashcards": {
+      "title": "Flashcard di oggi",
+      "text": "Pochi minuti al giorno: quelle che ricordi tornano tra qualche giorno, le altre subito.",
+      "none": "Per oggi non ce ne sono da ripassare.",
+      "open": "Apri le flashcard"
+    }
+  },
+  "DoneToday": {
+    "title": "Oggi hai fatto",
+    "none": "Ancora niente. Quando finisci una sessione, qui vedi com'è andata tema per tema.",
+    "sessions": "{count, plural, one {# sessione} other {# sessioni}}",
+    "questions": "{count, plural, one {# domanda} other {# domande}}",
+    "correct": "{share, number, percent} giuste",
+    "pending": "in valutazione",
+    "history": "Vedi l'attività dei giorni scorsi"
+  },
+  "MockExamInvite": {
+    "title": "Prova l'esame vero",
+    "text": "{questions, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, correzione solo alla fine.",
+    "last": "Ultima simulazione: {share, number, percent}, {days, plural, =0 {oggi} =1 {ieri} other {# giorni fa}}.",
+    "lastPending": "Ultima simulazione: in valutazione, {days, plural, =0 {oggi} =1 {ieri} other {# giorni fa}}.",
+    "open": "Vai alla simulazione"
+  },
+  "ProgressLoader": {
+    "loading": "Carico i progressi…",
+    "failed": "I progressi non si aprono. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "retry": "Riprova"
   }
 }
