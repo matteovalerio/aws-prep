@@ -62,7 +62,11 @@ async function StudyModes({
   const inTask = new Map(progress.tasks.map(t => [t.code, t.questions]));
   return (
     <>
-      <RefreshIfStale certificationId={certificationId} openSessionId={open?.id} />
+      <RefreshIfStale
+        certificationId={certificationId}
+        openSessionId={open?.id}
+        renderId={crypto.randomUUID()}
+      />
       {open && <OpenSession session={open} />}
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <FreePractice

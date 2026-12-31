@@ -564,7 +564,7 @@
     "text": "Scegli argomenti e quante domande. La spiegazione arriva subito dopo ogni risposta.",
     "domains": "Argomenti (nessuno scelto: tutti)",
     "domain": "{label} · {share, number, percent}",
-    "showTasks": "{count, plural, one {Scegli il tema ufficiale} other {Scegli argomenti più specifici (# temi ufficiali)}}",
+    "showTasks": "{chosen, plural, =0 {{count, plural, one {Scegli il tema ufficiale} other {Scegli argomenti più specifici (# temi ufficiali)}}} one {# tema ufficiale scelto: cambia} other {# temi ufficiali scelti: cambia}}",
     "hideTasks": "Nascondi i temi ufficiali",
     "questions": "{questions, plural, one {# domanda} other {# domande}}",
     "length": "Quante domande",
@@ -596,7 +596,7 @@
   "WeakConcepts": {
     "title": "Argomenti su cui sbagli di più",
     "text": "Calcolati dalle tue risposte. Un allenamento mirato è il modo più rapido per migliorare. Arancione: sotto il riferimento del {share, number, percent}.",
-    "empty": "Qui trovi gli argomenti in cui sbagli, quando ci sono abbastanza risposte per calcolarli.",
+    "empty": "Per ora nessuno: un argomento compare qui dopo almeno 3 risposte, se qualcuna è sbagliata.",
     "percent": "{share, number, percent} giuste",
     "practice": "Allenati su {count, plural, one {# domanda} other {# domande}}",
     "practiceLabel": "{concept}: allenati su {count, plural, one {# domanda} other {# domande}}"

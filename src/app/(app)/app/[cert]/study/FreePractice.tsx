@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import {
+  chosenTasks,
   countQuestions,
   offeredLengths,
   tasksToChoose,
@@ -34,6 +35,7 @@ export function FreePractice({
   const taskList = useId();
 
   const available = countQuestions(choice, domains, tasks);
+  const tasksChosen = chosenTasks(choice, tasks).length;
   const lengths = offeredLengths(available);
   // With too few questions for the length wanted, it takes them all.
   const length = lengths.find(offered => offered >= wantedLength) ?? available;
@@ -62,7 +64,9 @@ export function FreePractice({
             onClick={() => setShowsTasks(!showsTasks)}
             className="min-h-11 cursor-pointer self-start text-left text-small font-medium text-link hover:text-link-hover"
           >
-            {showsTasks ? t("hideTasks") : t("showTasks", { count: tasks.length })}
+            {showsTasks
+              ? t("hideTasks")
+              : t("showTasks", { count: tasks.length, chosen: tasksChosen })}
           </button>
         )}
         <div id={taskList} hidden={!showsTasks}>

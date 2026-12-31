@@ -564,7 +564,7 @@
     "text": "Choose the topics and how many questions. The explanation comes right after each answer.",
     "domains": "Topics (none chosen: all of them)",
     "domain": "{label} · {share, number, percent}",
-    "showTasks": "{count, plural, one {Choose the official task} other {Choose more specific topics (# official tasks)}}",
+    "showTasks": "{chosen, plural, =0 {{count, plural, one {Choose the official task} other {Choose more specific topics (# official tasks)}}} one {# official task chosen: change} other {# official tasks chosen: change}}",
     "hideTasks": "Hide the official tasks",
     "questions": "{questions, plural, one {# question} other {# questions}}",
     "length": "How many questions",
@@ -596,7 +596,7 @@
   "WeakConcepts": {
     "title": "Topics you get wrong the most",
     "text": "Worked out from your answers. Focused practice is the fastest way to improve. Orange: below the target of {share, number, percent}.",
-    "empty": "Here you find the topics you get wrong, once there are enough answers to work them out.",
+    "empty": "None for now: a topic appears here after at least 3 answers, if some are wrong.",
     "percent": "{share, number, percent} right",
     "practice": "Practice {count, plural, one {# question} other {# questions}}",
     "practiceLabel": "{concept}: practice {count, plural, one {# question} other {# questions}}"
