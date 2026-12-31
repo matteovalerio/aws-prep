@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { readNext, signInPath } from "@/lib/sign-in-paths";
 import { SignInCard } from "../SignInCard";
-import { ConfirmButton } from "./ConfirmButton";
+import { ConfirmForm } from "./ConfirmForm";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ConfirmSignInPage");
@@ -26,12 +26,7 @@ export default async function ConfirmSignInPage({
         <h1 className="text-title-sm">{t("title")}</h1>
         <p className="mt-1 text-ink-muted">{t("text")}</p>
       </div>
-      <form action="/api/auth/magic-link/verify" className="flex flex-col">
-        <input type="hidden" name="token" value={token} />
-        <input type="hidden" name="callbackURL" value={next} />
-        <input type="hidden" name="errorCallbackURL" value={signInPath(next)} />
-        <ConfirmButton>{t("enter")}</ConfirmButton>
-      </form>
+      <ConfirmForm token={token} next={next} />
     </SignInCard>
   );
 }

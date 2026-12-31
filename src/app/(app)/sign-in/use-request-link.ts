@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type LinkProblem, requestLink } from "./request-link";
+import { type LinkProblem, requestLink } from "./sign-in-link-api";
 
 /** Asks for a sign-in link, one request at a time. */
 export function useRequestLink(next: string, onSent: () => void) {

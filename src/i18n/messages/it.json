@@ -756,8 +756,13 @@
   },
   "ConfirmSignInPage": {
     "title": "Ci sei quasi",
-    "text": "Premi il pulsante per entrare con il tuo account.",
-    "enter": "Entra"
+    "text": "Premi il pulsante per entrare con il tuo account."
+  },
+  "ConfirmForm": {
+    "enter": "Entra",
+    "entering": "Entro…",
+    "tooMany": "Troppi tentativi di seguito. Aspetta un minuto e premi di nuovo: il link vale ancora.",
+    "failed": "Non è stato possibile entrare. Controlla la connessione e riprova."
   },
   "SignInEmail": {
     "subject": "Il tuo link per entrare in CertPrep",

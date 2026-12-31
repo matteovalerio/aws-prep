@@ -47,6 +47,8 @@ export function EmailForm({
             required
             // The "change email" button is gone, and the keyboard focus with it.
             autoFocus={takesFocus}
+            // What is sent must stay what is shown.
+            readOnly={sending}
             value={email}
             onChange={event => onEmail(event.target.value)}
           />

@@ -23,7 +23,8 @@ Finché il servizio email non è collegato, in produzione la richiesta del link 
   accetta solo pagine dell'app (`src/lib/sign-in-paths.ts`).
 - Se l'accesso scade mentre una pagina è aperta, l'errore contiene un link che apre
   `/sign-in` in un'altra scheda, così ciò che è sullo schermo non si perde. Il testo usa
-  `t.rich` con `signInAgain`.
+  `t.rich` con `signInAgain`. Manca ancora nella simulazione, dove l'errore parla solo di
+  connessione; le risposte restano nella pagina.
 - Si esce da Profilo.
 
 ## Provare in locale

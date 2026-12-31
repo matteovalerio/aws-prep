@@ -32,5 +32,6 @@ describe("signInPath", () => {
     const path = signInPath("/app/saa-c03/study");
     expect(new URL(path, "http://localhost").searchParams.get("next")).toBe("/app/saa-c03/study");
     expect(signInPath("/app")).toBe("/sign-in");
+    expect(signInPath("/app", { linkFailed: true })).toBe("/sign-in?error=link");
   });
 });

@@ -10,8 +10,14 @@ const LOCAL_PATH = /^(?!.*\/\/)\/[\w\-./]*(?:\?[\w\-.=&%]*)?$/;
 export const readNext = (parameter: unknown): string =>
   typeof parameter === "string" && LOCAL_PATH.test(parameter) ? parameter : HOME;
 
-export const signInPath = (next = HOME): string =>
-  next === HOME ? "/sign-in" : `/sign-in?${new URLSearchParams({ next })}`;
+/** `linkFailed` explains, to who is still not signed in, that the link no longer works. */
+export function signInPath(next = HOME, { linkFailed = false } = {}): string {
+  const query = new URLSearchParams({
+    ...(next !== HOME && { next }),
+    ...(linkFailed && { error: "link" }),
+  }).toString();
+  return query ? `/sign-in?${query}` : "/sign-in";
+}
 
 export const confirmPath = (token: string, next: string): string =>
   `/sign-in/confirm?${new URLSearchParams({ token, next })}`;

@@ -8,8 +8,8 @@ import { examPath, practicePath } from "./app/sections";
 import { requirePageUser } from "./page-user";
 
 /** The session in a page's address, with its owner: a mock exam under "exam", any practice
-    under "study". Its result page is the one to come back to after
-    signing in: from there an open session goes on. */
+    under "study". After signing in one comes back to its result page,
+    from which an open session goes on. */
 export async function findSession(params: { cert: string; id: string }, section: "exam" | "study") {
   const pathOf = section === "exam" ? examPath : practicePath;
   const user = await requirePageUser(pathOf(params.cert, params.id));

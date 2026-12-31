@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-/** Better Auth adds `error` when the link in the email no longer works. */
+/** `error` is there after using a link: who is still not signed in had one that no longer works. */
 export default async function SignInPage({
   searchParams,
 }: {
