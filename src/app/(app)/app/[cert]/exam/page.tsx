@@ -72,7 +72,11 @@ async function Exams({
   const { questions, minutes, mockLengths } = info;
   return (
     <>
-      <RefreshIfStale certificationId={certificationId} openSessionId={open?.id} />
+      <RefreshIfStale
+        certificationId={certificationId}
+        openSessionId={open?.id}
+        renderId={crypto.randomUUID()}
+      />
       {open ? (
         <OpenSession session={open} />
       ) : (

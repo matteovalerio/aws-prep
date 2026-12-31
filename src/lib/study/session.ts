@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { certificationId } from "@/lib/certification-id";
 
-const MAX_LENGTH = 1000;
+/** Questions of a session. */
+export const MAX_LENGTH = 1000;
 
 const key = z.string().min(1).max(100);
 const length = z.int().min(1).max(MAX_LENGTH);

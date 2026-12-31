@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  chosenTasks,
   countQuestions,
   offeredLengths,
   tasksToChoose,
@@ -41,6 +42,16 @@ describe("free practice", () => {
     });
   });
 
+  it("keeps whole the chosen domains where no task is chosen", () => {
+    const choice = { domains: ["net", "sec"], tasks: ["1.2"] };
+    expect(countQuestions(choice, domains, tasks)).toBe(15);
+    expect(toPracticeRequest("demo-01", choice, tasks, 10)).toMatchObject({
+      domains: [],
+      tasks: ["1.2", "2.1"],
+    });
+    expect(chosenTasks(choice, tasks)).toEqual(["1.2"]);
+  });
+
   it("forgets the tasks of a domain that is no longer chosen", () => {
     const choice = { domains: ["sec"], tasks: ["1.2"] };
     expect(countQuestions(choice, domains, tasks)).toBe(8);
@@ -54,6 +65,7 @@ describe("free practice", () => {
     expect(offeredLengths(253)).toEqual([10, 20, 40, 253]);
     expect(offeredLengths(20)).toEqual([10, 20]);
     expect(offeredLengths(6)).toEqual([6]);
+    expect(offeredLengths(1200)).toEqual([10, 20, 40, 1000]);
   });
 
   it("adds and removes a choice", () => {
