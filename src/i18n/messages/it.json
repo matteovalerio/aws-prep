@@ -39,6 +39,8 @@
     "openOld": "Apri la versione attuale"
   },
   "ProfilePage": {
+    "account": "Account",
+    "saved": "I progressi si salvano nel tuo account, su tutti i dispositivi.",
     "appearance": "Aspetto"
   },
   "ExamSize": {
@@ -49,10 +51,6 @@
   "ExamPage": {
     "title": "Simulazione d'esame",
     "intro": "Come l'esame vero: domande pesate per argomento, a tempo, e nessuna correzione fino alla consegna.",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui le simulazioni si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farle nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi fare le simulazioni nella versione attuale dell'app."
@@ -149,7 +147,7 @@
     "positionAndTask": "Domanda {position} · Tema {task}",
     "loading": "Carico la correzione…",
     "failed": "La correzione non si apre. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "retry": "Riprova",
     "practice": "Allenati su {concept} · {count, plural, one {# domanda} other {# domande}}"
   },
@@ -295,7 +293,7 @@
     "problems": {
       "load": "Le carte non si aprono. Controlla la connessione.",
       "save": "Valutazione non salvata. Controlla la connessione e scegli di nuovo.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
     }
   },
   "Flashcard": {
@@ -345,17 +343,13 @@
     "none": "Nessuna regola trovata. Prova con un'altra parola o con tutti gli argomenti.",
     "otherRules": "Altre regole",
     "failed": "La ricerca non è riuscita. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "retry": "Riprova",
     "searching": "Cerco…"
   },
   "StudyPage": {
     "title": "Studia",
     "intro": "Quattro modi di studiare: scegli tu gli argomenti, ripassa gli errori, usa le flashcard o rileggi le regole.",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui gli allenamenti si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farli nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi allenarti nella versione attuale dell'app."
@@ -371,10 +365,6 @@
   "ProgressPage": {
     "title": "Progressi",
     "intro": "Dove sei forte, dove no, e se sei in linea con la data dell'esame.",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui i progressi si salvano nel tuo account, ma l'accesso non è ancora aperto. Quelli fatti finora sono nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. I tuoi progressi sono nella versione attuale dell'app."
@@ -488,7 +478,7 @@
       "failed": "La segnalazione non è partita. Controlla la connessione e riprova.",
       "alreadyReported": "Hai già segnalato questo problema: la tua segnalazione è in attesa di essere valutata.",
       "tooMany": "Hai inviato molte segnalazioni in poco tempo. Riprova tra un'ora.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
     },
     "sent": {
       "title": "Segnalazione inviata",
@@ -503,7 +493,7 @@
     "openExam": "C'è una simulazione in corso. Per iniziare un'altra sessione devi prima consegnarla o uscirne.",
     "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziare un'altra sessione.",
     "failed": "Controlla la connessione e riprova.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "noQuestions": "Queste domande non sono più disponibili.",
     "resume": "Riprendi",
     "close": "Chiudi"
@@ -551,7 +541,7 @@
       "answer": "La risposta non è ancora salvata. Resta in questa pagina: non chiuderla e riprova.",
       "flag": "Il segno non è stato salvato. Controlla la connessione e riprova.",
       "end": "L'allenamento è ancora aperto. Controlla la connessione e riprova.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
       "earlierAnswer": "Avevi già risposto a questa domanda, forse da un'altra scheda o prima che cadesse la connessione: vale la prima risposta."
     }
   },
@@ -599,10 +589,6 @@
   },
   "TodayPage": {
     "title": "Oggi",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui trovi cosa fare oggi, in base alla data d'esame e alle tue risposte, ma l'accesso non è ancora aperto. Nel frattempo puoi studiare nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi studiare nella versione attuale dell'app."
@@ -647,7 +633,7 @@
     "remove": "Togli la data",
     "cancel": "Annulla",
     "failed": "La data non è stata salvata. Controlla la connessione e riprova.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
   },
   "ExamPassed": {
     "title": "Com'è andato l'esame?",
@@ -660,7 +646,7 @@
       "noOthers": "Bel lavoro. Per ora qui non ci sono altre certificazioni: puoi continuare a ripassare questa quando vuoi.",
       "removeDate": "Togli la data d'esame",
       "failed": "La data non è stata tolta. Controlla la connessione e riprova.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
     },
     "noDate": "Non ancora, e non ho una nuova data"
   },
@@ -728,8 +714,60 @@
   "ProgressLoader": {
     "loading": "Carico i progressi…",
     "failed": "I progressi non si aprono. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "retry": "Riprova",
     "outdated": "Quello che vedi qui sotto può non essere aggiornato. Controlla la connessione."
+  },
+  "SignInPage": {
+    "title": "Accedi"
+  },
+  "EmailForm": {
+    "start": {
+      "title": "Accedi o crea un account",
+      "text": "Ti mandiamo un link via email. Niente password da ricordare: se è la prima volta, l'account si crea da solo.",
+      "send": "Mandami il link"
+    },
+    "linkFailed": {
+      "title": "Questo link non vale più",
+      "text": "È scaduto oppure è già stato usato. Chiedine uno nuovo: i tuoi progressi sono al sicuro.",
+      "send": "Mandami un nuovo link"
+    },
+    "email": "La tua email",
+    "placeholder": "nome@esempio.it",
+    "sending": "Mando il link…",
+    "oldVersion": "Non vuoi un account? Usa la <old>versione attuale dell'app</old>."
+  },
+  "CheckMail": {
+    "title": "Controlla la posta",
+    "text": "Abbiamo mandato un link a <strong>{email}</strong>. Aprilo su questo dispositivo: vale 15 minuti e una volta sola.",
+    "notFound": "Non lo trovi? Guarda nello spam.",
+    "wait": "Puoi chiederne un altro tra {seconds, plural, one {# secondo} other {# secondi}}.",
+    "askAgain": "Se non arriva, chiedine un altro.",
+    "sendAgain": "Manda di nuovo",
+    "sending": "Mando il link…",
+    "sentAgain": "Ti abbiamo mandato un nuovo link.",
+    "changeEmail": "Cambia email"
+  },
+  "LinkProblem": {
+    "invalidEmail": "Controlla l'indirizzo: sembra incompleto o sbagliato.",
+    "tooMany": "Hai chiesto troppi link di seguito. Aspetta un minuto e riprova.",
+    "unavailable": "In questo momento non riusciamo a mandare email. Riprova più tardi.",
+    "failed": "Il link non è partito. Controlla la connessione e riprova."
+  },
+  "ConfirmSignInPage": {
+    "title": "Ci sei quasi",
+    "text": "Premi il pulsante per entrare con il tuo account.",
+    "enter": "Entra"
+  },
+  "SignInEmail": {
+    "subject": "Il tuo link per entrare in CertPrep",
+    "title": "Entra in CertPrep",
+    "text": "Apri questo link sul dispositivo con cui vuoi studiare. Vale 15 minuti e una volta sola.",
+    "button": "Entra",
+    "ignore": "Non hai chiesto tu di entrare? Ignora questa email: senza il link nessuno può usare il tuo account."
+  },
+  "SignOut": {
+    "signOut": "Esci",
+    "failed": "Non sei uscito dall'account. Controlla la connessione e riprova."
   }
 }

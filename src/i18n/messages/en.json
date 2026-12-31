@@ -39,6 +39,8 @@
     "openOld": "Open the current version"
   },
   "ProfilePage": {
+    "account": "Account",
+    "saved": "Your progress is saved in your account, on every device.",
     "appearance": "Appearance"
   },
   "ExamSize": {
@@ -49,10 +51,6 @@
   "ExamPage": {
     "title": "Mock exam",
     "intro": "Like the real exam: questions weighted by topic, against the clock, and no corrections until you submit.",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Mock exams here are saved in your account, but sign-in is not open yet. In the meantime you can take them in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on their way",
       "text": "The questions of this certification are not available here yet. In the meantime you can take mock exams in the current version of the app."
@@ -149,7 +147,7 @@
     "positionAndTask": "Question {position} · Task {task}",
     "loading": "Loading the correction…",
     "failed": "The correction does not open. Check your connection.",
-    "signedOut": "You are signed out. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "retry": "Try again",
     "practice": "Practice {concept} · {count, plural, one {# question} other {# questions}}"
   },
@@ -295,7 +293,7 @@
     "problems": {
       "load": "The cards do not open. Check your connection.",
       "save": "Rating not saved. Check your connection and choose again.",
-      "signedOut": "You are signed out. Sign in again, then retry."
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
     }
   },
   "Flashcard": {
@@ -345,17 +343,13 @@
     "none": "No rule found. Try another word or all topics.",
     "otherRules": "Other rules",
     "failed": "The search did not work. Check your connection.",
-    "signedOut": "You are signed out. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "retry": "Try again",
     "searching": "Searching…"
   },
   "StudyPage": {
     "title": "Study",
     "intro": "Four ways to study: choose the topics yourself, review your mistakes, use the flashcards or read the rules again.",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Here your practice is saved in your account, but sign-in is not open yet. In the meantime you can practice in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on the way",
       "text": "The questions of this certification are not available here yet. In the meantime you can practice in the current version of the app."
@@ -371,10 +365,6 @@
   "ProgressPage": {
     "title": "Progress",
     "intro": "Where you are strong, where you are not, and whether you are on track for the exam date.",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Here your progress is saved in your account, but sign-in is not open yet. What you have done so far is in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on the way",
       "text": "The questions of this certification are not available here yet. Your progress is in the current version of the app."
@@ -488,7 +478,7 @@
       "failed": "The report was not sent. Check your connection and try again.",
       "alreadyReported": "You have already reported this problem: your report is waiting to be reviewed.",
       "tooMany": "You have sent many reports in a short time. Try again in an hour.",
-      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
     },
     "sent": {
       "title": "Report sent",
@@ -503,7 +493,7 @@
     "openExam": "A mock exam is in progress. To start another session, submit it or quit it first.",
     "openPractice": "You have a practice session to finish. Resume it, or use “Save and exit” to end it and then start another.",
     "failed": "Check your connection and try again.",
-    "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "noQuestions": "These questions are no longer available.",
     "resume": "Resume",
     "close": "Close"
@@ -551,7 +541,7 @@
       "answer": "The answer is not saved yet. It stays on this page: do not close it, and try again.",
       "flag": "The flag was not saved. Check your connection and try again.",
       "end": "The practice session is still open. Check your connection and try again.",
-      "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
       "earlierAnswer": "You had already answered this question, perhaps in another tab or before the connection dropped: the first answer counts."
     }
   },
@@ -599,10 +589,6 @@
   },
   "TodayPage": {
     "title": "Today",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Here you find what to do today, from your exam date and your answers, but sign-in is not open yet. In the meantime you can study in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on the way",
       "text": "The questions of this certification are not available here yet. In the meantime you can study in the current version of the app."
@@ -647,7 +633,7 @@
     "remove": "Remove the date",
     "cancel": "Cancel",
     "failed": "The date was not saved. Check your connection and try again.",
-    "signedOut": "Your sign-in has expired. Sign in again, then retry."
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
   },
   "ExamPassed": {
     "title": "How did the exam go?",
@@ -660,7 +646,7 @@
       "noOthers": "Well done. There are no other certifications here for now: you can keep reviewing this one whenever you want.",
       "removeDate": "Remove the exam date",
       "failed": "The date was not removed. Check your connection and try again.",
-      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
     },
     "noDate": "Not yet, and I have no new date"
   },
@@ -728,8 +714,60 @@
   "ProgressLoader": {
     "loading": "Loading your progress…",
     "failed": "Your progress does not open. Check your connection.",
-    "signedOut": "You are signed out. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "retry": "Try again",
     "outdated": "What you see below may be out of date. Check your connection."
+  },
+  "SignInPage": {
+    "title": "Sign in"
+  },
+  "EmailForm": {
+    "start": {
+      "title": "Sign in or create an account",
+      "text": "We email you a link. No password to remember: if it is your first time, the account is created for you.",
+      "send": "Send me the link"
+    },
+    "linkFailed": {
+      "title": "This link no longer works",
+      "text": "It has expired or was already used. Ask for a new one: your progress is safe.",
+      "send": "Send me a new link"
+    },
+    "email": "Your email",
+    "placeholder": "name@example.com",
+    "sending": "Sending the link…",
+    "oldVersion": "Don't want an account? Use the <old>current version of the app</old>."
+  },
+  "CheckMail": {
+    "title": "Check your email",
+    "text": "We sent a link to <strong>{email}</strong>. Open it on this device: it works once, for 15 minutes.",
+    "notFound": "Can't find it? Look in your spam folder.",
+    "wait": "You can ask for another one in {seconds, plural, one {# second} other {# seconds}}.",
+    "askAgain": "If it does not arrive, ask for another one.",
+    "sendAgain": "Send again",
+    "sending": "Sending the link…",
+    "sentAgain": "We sent you a new link.",
+    "changeEmail": "Change email"
+  },
+  "LinkProblem": {
+    "invalidEmail": "Check the address: it looks incomplete or wrong.",
+    "tooMany": "You asked for too many links in a row. Wait a minute and try again.",
+    "unavailable": "We cannot send emails right now. Try again later.",
+    "failed": "The link was not sent. Check your connection and try again."
+  },
+  "ConfirmSignInPage": {
+    "title": "Almost there",
+    "text": "Press the button to enter with your account.",
+    "enter": "Enter"
+  },
+  "SignInEmail": {
+    "subject": "Your link to sign in to CertPrep",
+    "title": "Sign in to CertPrep",
+    "text": "Open this link on the device you want to study with. It works once, for 15 minutes.",
+    "button": "Sign in",
+    "ignore": "Didn't ask to sign in? Ignore this email: without the link nobody can use your account."
+  },
+  "SignOut": {
+    "signOut": "Sign out",
+    "failed": "You are still signed in. Check your connection and try again."
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { signInAgain } from "../../../../sign-in-again";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
@@ -69,7 +70,7 @@ export function RuleList({
       </p>
       {problem ? (
         <div role="alert" className="flex flex-wrap items-center gap-3">
-          <p>{t(problem)}</p>
+          <p>{t.rich(problem, signInAgain)}</p>
           <Button
             variant="secondary"
             onClick={() => {

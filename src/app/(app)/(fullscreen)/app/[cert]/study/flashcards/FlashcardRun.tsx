@@ -1,5 +1,6 @@
 "use client";
 
+import { signInAgain } from "../../../../../sign-in-again";
 import { useTranslations } from "next-intl";
 import { Button, ButtonLink } from "@/ui/Button";
 import { ProgressBar } from "@/ui/ProgressBar";
@@ -75,7 +76,7 @@ export function FlashcardRun({
         {!loaded && !problem && <p role="status">{t("loading")}</p>}
         {problem && (
           <div role="alert" className="flex flex-wrap items-center gap-3">
-            <p>{t(`problems.${problem}`)}</p>
+            <p>{t.rich(`problems.${problem}`, signInAgain)}</p>
             {!card && (
               <Button variant="secondary" onClick={reload}>
                 {t("retry")}

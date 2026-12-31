@@ -5,6 +5,7 @@ import { ButtonLink } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { findStudyAccess } from "../../../study-access";
 import { sectionMetadata } from "../../SectionPlaceholder";
+import { sectionPath } from "../../sections";
 import { ProgressView } from "./ProgressView";
 
 export const generateMetadata = () => sectionMetadata("progress");
@@ -12,7 +13,7 @@ export const generateMetadata = () => sectionMetadata("progress");
 export default async function ProgressPage({ params }: { params: Promise<{ cert: string }> }) {
   const { cert } = await params;
   const t = await getTranslations("ProgressPage");
-  const access = await findStudyAccess(cert);
+  const access = await findStudyAccess(cert, sectionPath(cert, "progress"));
   return (
     <>
       <header>
@@ -26,8 +27,8 @@ export default async function ProgressPage({ params }: { params: Promise<{ cert:
           tasks={await getTasks(getDatabase(), cert, await getLocale())}
         />
       ) : (
-        <Card title={t(`${access.status}.title`)}>
-          <p className="text-ink-soft">{t(`${access.status}.text`)}</p>
+        <Card title={t("notReady.title")}>
+          <p className="text-ink-soft">{t("notReady.text")}</p>
           <div>
             <ButtonLink href={`/${cert}`}>{t("openOld")}</ButtonLink>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { signInAgain } from "../sign-in-again";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef } from "react";
 import { Button } from "@/ui/Button";
@@ -35,7 +36,7 @@ export function ProgressLoader({
       {!data && !problem && <p role="status">{t("loading")}</p>}
       {problem && (
         <div role="alert" className="flex flex-wrap items-center gap-3">
-          <p>{t(data && problem === "failed" ? "outdated" : problem)}</p>
+          <p>{t.rich(data && problem === "failed" ? "outdated" : problem, signInAgain)}</p>
           <Button variant="secondary" onClick={reload}>
             {t("retry")}
           </Button>

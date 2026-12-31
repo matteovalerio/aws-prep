@@ -11,12 +11,13 @@ import { RefreshIfStale } from "../../session/RefreshIfStale";
 import { findStudyAccess } from "../../study-access";
 import { TodayView } from "../../today/TodayView";
 import { sectionMetadata } from "../SectionPlaceholder";
+import { sectionPath } from "../sections";
 
 export const generateMetadata = () => sectionMetadata("today");
 
 export default async function TodayPage({ params }: { params: Promise<{ cert: string }> }) {
   const { cert } = await params;
-  const access = await findStudyAccess(cert);
+  const access = await findStudyAccess(cert, sectionPath(cert, "today"));
   if (access.status === "ready") {
     return <Today certificationId={cert} userId={access.user.id} info={access.info} />;
   }
@@ -24,8 +25,8 @@ export default async function TodayPage({ params }: { params: Promise<{ cert: st
   return (
     <>
       <h1 className="text-title">{t("title")}</h1>
-      <Card title={t(`${access.status}.title`)}>
-        <p className="text-ink-soft">{t(`${access.status}.text`)}</p>
+      <Card title={t("notReady.title")}>
+        <p className="text-ink-soft">{t("notReady.text")}</p>
         <div>
           <ButtonLink href={`/${cert}`}>{t("openOld")}</ButtonLink>
         </div>

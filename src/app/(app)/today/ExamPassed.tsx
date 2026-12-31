@@ -1,3 +1,4 @@
+import { signInAgain } from "../sign-in-again";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink } from "@/ui/Button";
@@ -36,7 +37,7 @@ export function ExamPassed(props: ExamPassedProps) {
           {t("noDate")}
         </Button>
         <p role="alert" className="text-small text-on-warning-soft empty:hidden">
-          {problem && t(`next.${problem}`)}
+          {problem && t.rich(`next.${problem}`, signInAgain)}
         </p>
       </div>
       {isEditing && (
@@ -71,7 +72,7 @@ function NextCertification({ certificationId, otherCertifications, onDateSaved }
           {t("removeDate")}
         </Button>
         <p role="alert" className="text-small text-on-warning-soft empty:hidden">
-          {problem && t(problem)}
+          {problem && t.rich(problem, signInAgain)}
         </p>
       </div>
     </Card>

@@ -4,6 +4,7 @@ import { getTasks } from "@/server/content/tasks";
 import { getDatabase } from "@/server/db/client";
 import { listRules } from "@/server/study/rules";
 import { requireStudyAccess } from "../../../../study-access";
+import { rulesPath } from "../../../sections";
 import { RuleList } from "./RuleList";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RulesPage({ params }: { params: Promise<{ cert: string }> }) {
   const { cert } = await params;
-  const { user, info } = await requireStudyAccess(cert);
+  const { user, info } = await requireStudyAccess(cert, rulesPath(cert));
   const t = await getTranslations("RulesPage");
   const db = getDatabase();
   return (

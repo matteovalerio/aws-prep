@@ -1,3 +1,4 @@
+import { signInAgain } from "../sign-in-again";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { dayIn } from "@/lib/study/days";
@@ -52,7 +53,7 @@ export function ExamDateDialog({
           onChange={event => setDay(event.target.value)}
         />
         <p role="alert" className="text-small text-on-warning-soft empty:hidden">
-          {problem && t(problem)}
+          {problem && t.rich(problem, signInAgain)}
         </p>
         <div className="flex flex-wrap justify-end gap-2">
           {savedDay && (

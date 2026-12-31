@@ -22,7 +22,7 @@ export const generateMetadata = () => sectionMetadata("study");
 export default async function StudyPage({ params }: { params: Promise<{ cert: string }> }) {
   const { cert } = await params;
   const t = await getTranslations("StudyPage");
-  const access = await findStudyAccess(cert);
+  const access = await findStudyAccess(cert, sectionPath(cert, "study"));
   return (
     <>
       <header>
@@ -39,8 +39,8 @@ export default async function StudyPage({ params }: { params: Promise<{ cert: st
       {access.status === "ready" ? (
         <StudyModes certificationId={cert} userId={access.user.id} info={access.info} />
       ) : (
-        <Card title={t(`${access.status}.title`)}>
-          <p className="text-ink-soft">{t(`${access.status}.text`)}</p>
+        <Card title={t("notReady.title")}>
+          <p className="text-ink-soft">{t("notReady.text")}</p>
           <div>
             <ButtonLink href={`/${cert}/practice`}>{t("openOld")}</ButtonLink>
           </div>

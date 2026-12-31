@@ -1,7 +1,5 @@
-import { headers } from "next/headers";
-import { getLocale, getTranslations } from "next-intl/server";
-import { getPageUser } from "@/server/auth/current-user";
-import { type ExamInfo, getExamInfo } from "@/server/content/exam-info";
+import { getTranslations } from "next-intl/server";
+import type { ExamInfo } from "@/server/content/exam-info";
 import { getDatabase } from "@/server/db/client";
 import { listSessions } from "@/server/study/results";
 import { getOpenSession } from "@/server/study/sessions";
@@ -9,7 +7,9 @@ import { ButtonLink } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { OpenSession } from "../../../session/OpenSession";
 import { RefreshIfStale } from "../../../session/RefreshIfStale";
+import { findStudyAccess } from "../../../study-access";
 import { sectionMetadata } from "../../SectionPlaceholder";
+import { sectionPath } from "../../sections";
 import { ExamStart } from "./ExamStart";
 import { PastExams } from "./PastExams";
 
@@ -20,8 +20,7 @@ const RULES = ["timer", "flags", "blank", "quit", "result"] as const;
 export default async function ExamPage({ params }: { params: Promise<{ cert: string }> }) {
   const { cert } = await params;
   const t = await getTranslations("ExamPage");
-  const user = await getPageUser(await headers());
-  const info = user && (await getExamInfo(getDatabase(), cert, await getLocale()));
+  const access = await findStudyAccess(cert, sectionPath(cert, "exam"));
   return (
     <>
       <header>
@@ -30,11 +29,11 @@ export default async function ExamPage({ params }: { params: Promise<{ cert: str
       </header>
       <div className="flex flex-wrap items-start gap-6">
         <div className="flex min-w-0 flex-[999_1_20rem] flex-col gap-6 md:basis-130">
-          {info ? (
-            <Exams certificationId={cert} userId={user.id} info={info} />
+          {access.status === "ready" ? (
+            <Exams certificationId={cert} userId={access.user.id} info={access.info} />
           ) : (
-            <Card title={user ? t("notReady.title") : t("signedOut.title")}>
-              <p className="text-ink-soft">{user ? t("notReady.text") : t("signedOut.text")}</p>
+            <Card title={t("notReady.title")}>
+              <p className="text-ink-soft">{t("notReady.text")}</p>
               <div>
                 <ButtonLink href={`/${cert}/exam`}>{t("openOld")}</ButtonLink>
               </div>
