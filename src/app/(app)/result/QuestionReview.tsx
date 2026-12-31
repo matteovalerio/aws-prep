@@ -2,13 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { CONCEPT_LENGTH } from "@/lib/study/practice-choice";
 import type { SessionResult } from "@/lib/study/results";
 import { questionsToReview, REVIEW_FILTERS } from "@/lib/study/review";
 import type { ConceptInfo } from "@/server/content/concepts";
 import { Card } from "@/ui/Card";
 import { FilterButton } from "@/ui/FilterButton";
 import { useStartPractice } from "../session/use-start-practice";
-import { CONCEPT_LENGTH, ReviewedQuestion } from "./ReviewedQuestion";
+import { ReviewedQuestion } from "./ReviewedQuestion";
 
 /** The questions of a completed session, to open one by one. */
 export function QuestionReview({

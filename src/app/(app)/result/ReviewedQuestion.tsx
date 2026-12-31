@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
+import { CONCEPT_LENGTH } from "@/lib/study/practice-choice";
 import type { SessionResult } from "@/lib/study/results";
 import { type Verdict, verdictOf } from "@/lib/study/review";
 import type { SessionQuestion } from "@/lib/study/session";
@@ -9,9 +10,6 @@ import { Tag } from "@/ui/Tag";
 import { Correction } from "../question/Correction";
 import { ReportProblem } from "../question/ReportProblem";
 import { isSignedOut, readQuestion } from "../study-api";
-
-/** Questions to practice a topic. */
-export const CONCEPT_LENGTH = 12;
 
 const TONES = {
   right: "success",

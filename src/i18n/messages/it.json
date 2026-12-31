@@ -34,7 +34,6 @@
     "title": "Questa sezione è in costruzione",
     "purpose": {
       "today": "Qui troverai cosa fare oggi, in base alla data d'esame e alle tue risposte.",
-      "study": "Qui troverai tutti i modi per allenarti: domande per argomento, errori da ripassare e flashcard.",
       "profile": "Qui gestirai account, data d'esame e certificazioni."
     },
     "useOld": "Nel frattempo tutto funziona ancora nella versione attuale dell'app.",
@@ -352,11 +351,17 @@
     "searching": "Cerco…"
   },
   "StudyPage": {
-    "title": "Flashcard e regole da ricordare",
-    "flashcards": "Apri le flashcard",
-    "rules": "Apri le regole da ricordare",
-    "signedOut": "Qui si aprono con un account, ma l'accesso non è ancora aperto. Nel frattempo le trovi nella versione attuale dell'app.",
-    "notReady": "Per questa certificazione non sono ancora disponibili qui. Nel frattempo le trovi nella versione attuale dell'app."
+    "title": "Studia",
+    "intro": "Quattro modi di studiare: scegli tu gli argomenti, ripassa gli errori, usa le flashcard o rileggi le regole.",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui gli allenamenti si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farli nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi allenarti nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale"
   },
   "SessionRow": {
     "open": "Rivedi",
@@ -553,5 +558,47 @@
       "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
       "earlierAnswer": "Avevi già risposto a questa domanda, forse da un'altra scheda o prima che cadesse la connessione: vale la prima risposta."
     }
+  },
+  "FreePractice": {
+    "title": "Allenamento libero",
+    "text": "Scegli argomenti e quante domande. La spiegazione arriva subito dopo ogni risposta.",
+    "domains": "Argomenti (nessuno scelto: tutti)",
+    "domain": "{label} · {share, number, percent}",
+    "showTasks": "{count, plural, one {Scegli il tema ufficiale} other {Scegli argomenti più specifici (# temi ufficiali)}}",
+    "hideTasks": "Nascondi i temi ufficiali",
+    "questions": "{questions, plural, one {# domanda} other {# domande}}",
+    "length": "Quante domande",
+    "all": "Tutte ({count})",
+    "start": "Inizia l'allenamento",
+    "starting": "Preparo le domande…"
+  },
+  "StudyCards": {
+    "mistakes": {
+      "title": "Ripassa i tuoi errori",
+      "count": "{count, plural, one {# domanda} other {# domande}}",
+      "text": "Solo le domande che hai sbagliato. Escono dalla lista dopo due risposte giuste di fila.",
+      "none": "Quando sbagli una domanda la ritrovi qui, finché non rispondi giusto due volte di fila.",
+      "open": "Ripassa ora",
+      "starting": "Preparo le domande…"
+    },
+    "flashcards": {
+      "title": "Flashcard",
+      "count": "{count} per oggi",
+      "text": "Concetti chiave e le domande che hai sbagliato. Le carte che ricordi tornano tra qualche giorno, le altre subito.",
+      "open": "Apri le flashcard"
+    },
+    "rules": {
+      "title": "Regole da ricordare",
+      "text": "Tutte le regole pratiche in una pagina, con ricerca. Ideale da rileggere la sera prima dell'esame.",
+      "open": "Leggi le regole"
+    }
+  },
+  "WeakConcepts": {
+    "title": "Argomenti su cui sbagli di più",
+    "text": "Calcolati dalle tue risposte. Un allenamento mirato è il modo più rapido per migliorare. Arancione: sotto il riferimento del {share, number, percent}.",
+    "empty": "Qui trovi gli argomenti in cui sbagli, quando ci sono abbastanza risposte per calcolarli.",
+    "percent": "{share, number, percent} giuste",
+    "practice": "Allenati su {count, plural, one {# domanda} other {# domande}}",
+    "practiceLabel": "{concept}: allenati su {count, plural, one {# domanda} other {# domande}}"
   }
 }

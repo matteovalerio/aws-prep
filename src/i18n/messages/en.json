@@ -34,7 +34,6 @@
     "title": "This section is being built",
     "purpose": {
       "today": "Here you will find what to do today, based on your exam date and your answers.",
-      "study": "Here you will find every way to practice: questions by topic, mistakes to review and flashcards.",
       "profile": "Here you will manage your account, exam date and certifications."
     },
     "useOld": "In the meantime, everything still works in the current version of the app.",
@@ -352,11 +351,17 @@
     "searching": "Searching…"
   },
   "StudyPage": {
-    "title": "Flashcards and rules to remember",
-    "flashcards": "Open the flashcards",
-    "rules": "Open the rules to remember",
-    "signedOut": "Here they need an account, but sign-in is not open yet. In the meantime you find them in the current version of the app.",
-    "notReady": "They are not available here yet for this certification. In the meantime you find them in the current version of the app."
+    "title": "Study",
+    "intro": "Four ways to study: choose the topics yourself, review your mistakes, use the flashcards or read the rules again.",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Here your practice is saved in your account, but sign-in is not open yet. In the meantime you can practice in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on the way",
+      "text": "The questions of this certification are not available here yet. In the meantime you can practice in the current version of the app."
+    },
+    "openOld": "Open the current version"
   },
   "SessionRow": {
     "open": "Review",
@@ -553,5 +558,47 @@
       "signedOut": "Your sign-in has expired. Sign in again, then retry.",
       "earlierAnswer": "You had already answered this question, perhaps in another tab or before the connection dropped: the first answer counts."
     }
+  },
+  "FreePractice": {
+    "title": "Free practice",
+    "text": "Choose the topics and how many questions. The explanation comes right after each answer.",
+    "domains": "Topics (none chosen: all of them)",
+    "domain": "{label} · {share, number, percent}",
+    "showTasks": "{count, plural, one {Choose the official task} other {Choose more specific topics (# official tasks)}}",
+    "hideTasks": "Hide the official tasks",
+    "questions": "{questions, plural, one {# question} other {# questions}}",
+    "length": "How many questions",
+    "all": "All ({count})",
+    "start": "Start practice",
+    "starting": "Preparing the questions…"
+  },
+  "StudyCards": {
+    "mistakes": {
+      "title": "Review your mistakes",
+      "count": "{count, plural, one {# question} other {# questions}}",
+      "text": "Only the questions you got wrong. They leave the list after two right answers in a row.",
+      "none": "When you get a question wrong you find it here, until you answer it right twice in a row.",
+      "open": "Review now",
+      "starting": "Preparing the questions…"
+    },
+    "flashcards": {
+      "title": "Flashcards",
+      "count": "{count} for today",
+      "text": "Key concepts and the questions you got wrong. The cards you remember come back in a few days, the others at once.",
+      "open": "Open the flashcards"
+    },
+    "rules": {
+      "title": "Rules to remember",
+      "text": "All the rules of thumb on one page, with search. Ideal to read again the evening before the exam.",
+      "open": "Read the rules"
+    }
+  },
+  "WeakConcepts": {
+    "title": "Topics you get wrong the most",
+    "text": "Worked out from your answers. Focused practice is the fastest way to improve. Orange: below the target of {share, number, percent}.",
+    "empty": "Here you find the topics you get wrong, once there are enough answers to work them out.",
+    "percent": "{share, number, percent} right",
+    "practice": "Practice {count, plural, one {# question} other {# questions}}",
+    "practiceLabel": "{concept}: practice {count, plural, one {# question} other {# questions}}"
   }
 }
