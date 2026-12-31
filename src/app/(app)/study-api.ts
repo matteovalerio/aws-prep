@@ -1,3 +1,4 @@
+import type { Preferences } from "@/lib/preferences";
 import type { CardContent, CardRating, CardReview, CardsToStudy } from "@/lib/study/flashcards";
 import type { StudyProgress } from "@/lib/study/progress";
 import type { QuestionReport } from "@/lib/study/question-reports";
@@ -98,6 +99,10 @@ export const readRules = (certificationId: string, search: string, domain: strin
     "GET",
     `/api/rules?${new URLSearchParams({ certificationId, search, ...(domain && { domain }) })}`,
   );
+
+/** Null removes it. */
+export const saveExamDate = (certificationId: string, day: string | null) =>
+  call<Preferences>("PATCH", "/api/preferences", { examDates: { [certificationId]: day } });
 
 export const readProgress = (certificationId: string) => {
   const { timeZone } = new Intl.DateTimeFormat().resolvedOptions();

@@ -1,11 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
 import type { ExamInfo } from "@/server/content/exam-info";
 import type { TaskInfo } from "@/server/content/tasks";
-import { Button, ButtonLink } from "@/ui/Button";
+import { ButtonLink } from "@/ui/Button";
 import { Card } from "@/ui/Card";
+import { ProgressLoader } from "../../../progress/ProgressLoader";
+import type { ProgressData } from "../../../progress/use-progress";
 import { DomainResults } from "../../../result/DomainResults";
 import { sectionPath } from "../../sections";
 import { ActivityChart } from "./ActivityChart";
@@ -14,7 +15,6 @@ import { RecentSessions } from "./RecentSessions";
 import { Summary } from "./Summary";
 import { TaskChart } from "./TaskChart";
 import { TaskList } from "./TaskList";
-import { type ProgressData, useProgress } from "./use-progress";
 
 interface ProgressViewProps {
   certificationId: string;
@@ -23,30 +23,10 @@ interface ProgressViewProps {
 }
 
 export function ProgressView(props: ProgressViewProps) {
-  const t = useTranslations("ProgressView");
-  const { data, problem, retry } = useProgress(props.certificationId);
-  const view = useRef<HTMLDivElement>(null);
-
   return (
-    <div ref={view} tabIndex={-1} className="flex flex-col gap-6 outline-none">
-      {!data && !problem && <p role="status">{t("loading")}</p>}
-      {problem && (
-        <div role="alert" className="flex flex-wrap items-center gap-3">
-          <p>{t(problem)}</p>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              // This button is about to go.
-              view.current?.focus();
-              retry();
-            }}
-          >
-            {t("retry")}
-          </Button>
-        </div>
-      )}
-      {data && <LoadedProgress {...props} {...data} />}
-    </div>
+    <ProgressLoader certificationId={props.certificationId}>
+      {data => <LoadedProgress {...props} {...data} />}
+    </ProgressLoader>
   );
 }
 

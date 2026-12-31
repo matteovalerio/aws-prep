@@ -138,7 +138,7 @@ e un test controlla che i due risultati coincidano.
 - `timeZone` è il fuso del browser: decide che giorno è oggi, a quale giorno appartiene
   una risposta e quanti giorni mancano all'esame.
 - Il piano c'è solo con una data d'esame e parte da quando è stata scelta. Risalvare la
-  stessa data non lo fa ripartire. `daysLeft` è negativo se la data è passata.
+  stessa data non lo fa ripartire. `examDay` è la data, `daysLeft` è negativo se la data è passata.
 - Settori, temi e argomenti sono indicati con la loro chiave: i nomi nella lingua giusta
   li aggiunge la schermata.
 - `dueCards` è il numero di flashcard da ripassare adesso, comprese quelle nuove. C'è
