@@ -3,11 +3,12 @@ import { and, asc, eq, isNotNull, lte, sql } from "drizzle-orm";
 import { getQuestionType } from "@/lib/question-types";
 import { chooseQuestions } from "@/lib/study/choose-questions";
 import type { EndAction, SessionRequest, SessionState, SessionStatus } from "@/lib/study/session";
+import { isRight } from "@/lib/study/score";
 import { shuffle } from "@/lib/utils";
 import { ApiError } from "../api";
 import { certification, domain, studySession, studySessionQuestion } from "../db/schema";
 import type { Database } from "../db/types";
-import { readHistory } from "./history";
+import { finalScore, readHistory, readSessionHistory } from "./history";
 import { type PoolQuestion, readQuestionPool } from "./question-pool";
 
 type Certification = typeof certification.$inferSelect;
@@ -31,7 +32,9 @@ export async function createSession(
       request,
       await readQuestionPool(tx, cert.id),
       await readDomains(tx, cert.id),
-      await readHistory(tx, userId, cert.id),
+      request.kind === "mistakes" && request.session
+        ? await readSessionHistory(tx, userId, cert.id, request.session)
+        : await readHistory(tx, userId, cert.id),
     );
     if (chosen.length === 0) {
       throw new ApiError("invalid_input", [{ path: "", code: "no_questions" }]);
@@ -125,7 +128,7 @@ export async function lockSession(
 }
 
 /** Runs before every read or change, so an exam ends on time even if the browser is closed. */
-async function submitExpiredExams(db: Database, userId: string, now: Date): Promise<void> {
+export async function submitExpiredExams(db: Database, userId: string, now: Date): Promise<void> {
   await db
     .update(studySession)
     .set({ status: "completed", endedAt: sql`${studySession.expiresAt}` })
@@ -153,7 +156,7 @@ export async function findSession(
 const ownedBy = (userId: string, sessionId: string) =>
   and(eq(studySession.id, sessionId), eq(studySession.userId, userId));
 
-async function findCertification(db: Database, id: string): Promise<Certification> {
+export async function findCertification(db: Database, id: string): Promise<Certification> {
   const [found] = await db.select().from(certification).where(eq(certification.id, id));
   if (!found) {
     throw new ApiError("invalid_input", [
@@ -163,7 +166,7 @@ async function findCertification(db: Database, id: string): Promise<Certificatio
   return found;
 }
 
-const readDomains = (db: Database, certificationId: string) =>
+export const readDomains = (db: Database, certificationId: string) =>
   db
     .select({ key: domain.key, weight: domain.weight })
     .from(domain)
@@ -200,20 +203,50 @@ async function finalStatus(
 }
 
 async function readState(db: Database, session: StudySession, now: Date): Promise<SessionState> {
-  const questions = await db
+  const rows = await db
     .select({
       answered: sql<boolean>`${studySessionQuestion.answer} is not null`,
       flagged: studySessionQuestion.flagged,
+      grading: studySessionQuestion.grading,
+      score: studySessionQuestion.score,
     })
     .from(studySessionQuestion)
     .where(eq(studySessionQuestion.sessionId, session.id))
     .orderBy(asc(studySessionQuestion.position));
+  const questions = rows.map(({ answered, flagged, ...result }) => {
+    const score = isRevealed(session, answered) ? finalScore(result) : null;
+    return { answered, flagged, right: score === null ? null : isRight(score) };
+  });
   const { id, certificationId, kind, status } = session;
   return { id, certificationId, kind, status, secondsLeft: secondsLeft(session, now), questions };
 }
+
+/** Whether the learner may know how a question went. */
+export const isRevealed = ({ kind, status }: StudySession, answered: boolean): boolean =>
+  kind === "exam" ? status === "completed" : answered;
 
 function secondsLeft({ status, expiresAt }: StudySession, now: Date): number | null {
   if (!expiresAt) return null;
   if (status !== "open") return 0;
   return Math.ceil((expiresAt.getTime() - now.getTime()) / 1000);
+}
+
+/** Ids of the questions of the open session: elsewhere nothing may help to answer them. */
+export async function readQuestionsBeingAsked(
+  db: Database,
+  userId: string,
+  certificationId: string,
+): Promise<Set<string>> {
+  const rows = await db
+    .select({ id: studySessionQuestion.questionId })
+    .from(studySessionQuestion)
+    .innerJoin(studySession, eq(studySession.id, studySessionQuestion.sessionId))
+    .where(
+      and(
+        eq(studySession.userId, userId),
+        eq(studySession.certificationId, certificationId),
+        eq(studySession.status, "open"),
+      ),
+    );
+  return new Set(rows.map(({ id }) => id));
 }

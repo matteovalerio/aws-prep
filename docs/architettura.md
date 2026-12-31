@@ -29,6 +29,7 @@ Scelti da Matte il 30 dicembre 2026.
 | Formato JSON di una certificazione (#9) | `src/lib/certification-file/` | Test unitari |
 | Import dei contenuti (#9) | `src/server/content/` | Test su PGlite |
 | Componenti della nuova interfaccia (#20) | `src/ui/` | Nel browser, dalla pagina `/ui` |
+| Lingue e testi dell'interfaccia (#21) | `src/i18n/` | Test unitari, e nel browser |
 | Tipi di domanda (#8, #13) | `src/lib/question-types/` | Test unitari |
 
 I test stanno in una cartella `__tests__` accanto al codice che provano.
@@ -78,7 +79,8 @@ traduce:
 { "error": "invalid_input", "issues": [{ "path": "length", "code": "too_big" }] }
 ```
 
-`issues` c'è solo per i dati non validi.
+`issues` c'è per i dati non validi e, negli altri casi, solo quando serve distinguere due
+errori con lo stesso codice.
 
 | Stato | `error` | Quando |
 | --- | --- | --- |
@@ -106,7 +108,7 @@ Lo schema è diviso per area, un file ciascuna:
 | --- | --- |
 | `content.ts` | Certificazioni, settori, temi, domande, flashcard, traduzioni |
 | `account.ts` | Utenti, sessioni di accesso, ruoli, preferenze |
-| `study.ts` | Sessioni di studio, risposte, progressi |
+| `study.ts` | Sessioni di studio, risposte, progressi, segnalazioni |
 
 - Le funzioni ricevono il database come parametro, così i test passano il loro.
   Il parametro ha il tipo generico `Database`, definito in
@@ -196,9 +198,9 @@ Ogni domanda dichiara il proprio tipo. Ogni tipo ha un file in
 definisce:
 
 - lo schema [Zod](https://zod.dev) di contenuto e soluzione, e quello della risposta;
-- la **correzione**: per ora dice solo se la risposta è giusta. Con
-  [#13](https://github.com/matteovalerio/aws-prep/issues/13) darà un punteggio, anche
-  parziale, o lo stato «da valutare»;
+- la **correzione**: un punteggio da 0 a 1, anche parziale, o `null` se la risposta è da
+  valutare;
+- gli elementi scelti in una risposta, per le statistiche di ogni opzione;
 - la **versione per lo studente**, cioè la domanda senza soluzione né
   spiegazione. Le API delle sessioni inviano solo questa. Gli `id` originali non
   arrivano al browser, perché nelle domande scritte finora la risposta giusta è
@@ -213,8 +215,11 @@ che lo studente deve sapere prima di rispondere, come il numero di opzioni da
 scegliere, sta nel contenuto.
 
 Il resto del codice passa dall'elenco dei tipi e non controlla mai un tipo
-specifico. Aggiungerne uno richiede un file, una riga nell'elenco e il
-componente che lo mostra, senza modificare le tabelle.
+specifico. Aggiungerne uno richiede un file, una riga nell'elenco e
+tre componenti, senza modificare le tabelle: quello con cui si risponde, da elencare in
+`src/app/(app)/question/AnswerField.tsx`, quello che mostra la correzione, in
+`AnswerReview.tsx`, e quello con cui si propone la risposta giusta in una segnalazione,
+in `ProposedAnswer.tsx`.
 
 ## Vecchia e nuova interfaccia
 
@@ -235,8 +240,61 @@ gruppi di route, ciascuno con il proprio layout principale:
 - Gli indirizzi inesistenti mostrano `src/app/global-not-found.tsx`, che Next.js
   usa fuori da ogni layout. Finché c'è la vecchia interfaccia ne riprende
   l'aspetto. Dipende da `experimental.globalNotFound` in `next.config.ts`.
-- Gli indirizzi nuovi si scelgono in
-  [#22](https://github.com/matteovalerio/aws-prep/issues/22).
+
+### Indirizzi e navigazione
+
+Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
+
+| Sezione | Fino a #15 | Dopo #15 |
+| --- | --- | --- |
+| Oggi | `/app/<certificazione>` | `/<certificazione>` |
+| Studia | `/app/<certificazione>/study` | `/<certificazione>/study` |
+| Simulazione | `/app/<certificazione>/exam` | `/<certificazione>/exam` |
+| Progressi | `/app/<certificazione>/progress` | `/<certificazione>/progress` |
+| Profilo | `/app/<certificazione>/profile` | `/<certificazione>/profile` |
+
+- `/app` apre Oggi con la certificazione dell'account, poi quella scelta in questo
+  browser (cookie `certprep_certification`), poi la prima dell'elenco.
+- La certificazione sta nell'indirizzo: si può ricaricare, condividere o aprirne due
+  in schede diverse. Le parole dell'indirizzo sono in inglese in ogni lingua.
+- Le sezioni sono elencate in `src/app/(app)/app/sections.ts`. I link si creano con
+  `sectionPath`, mai scrivendo l'indirizzo a mano.
+- Una schermata interna, come le flashcard, va sotto la sua sezione
+  (`study/flashcards`), così la barra la evidenzia. Il layout ha già `<main>`.
+- Una schermata senza intestazione, come la simulazione in corso, sta in
+  `src/app/(app)/(fullscreen)/app/`: l'indirizzo è lo stesso, ma non passa dal layout
+  delle sezioni. Deve avere il proprio `<main>` e un modo per uscire.
+- La simulazione usa `exam` per la scelta, `exam/<sessione>/run` per la prova in corso e
+  `exam/<sessione>` per il risultato. Chi apre l'indirizzo sbagliato per lo stato della
+  prova viene portato a quello giusto.
+- Un allenamento, di qualunque tipo, è in `study/<sessione>/run` e il suo risultato in
+  `study/<sessione>`. Lo si avvia con `useStartPractice`.
+- Le flashcard sono in `study/flashcards`, senza intestazione, e le regole da ricordare in
+  `study/rules`. Senza accesso, o se la certificazione non è nel database, portano a Studia.
+- Oggi e Progressi leggono i dati dal browser e non dalla pagina (`ProgressLoader`): solo il
+  browser conosce il fuso orario, che decide a quale giorno appartiene una risposta.
+- Cosa proporre in Oggi lo decide `suggestToday` in `src/lib/study/suggestion.ts`, dalla fase
+  del piano e dalle risposte. I componenti sono in `src/app/(app)/today/`.
+- L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
+  vecchia interfaccia. Passerà al database quando le domande saranno importate in
+  produzione.
+
+Passaggio agli indirizzi definitivi, con #15:
+
+1. togliere `src/app/(legacy)/` e spostare il contenuto di `src/app/(app)/app/` in
+   `src/app/(app)/`, e quello di `src/app/(app)/(fullscreen)/app/` in
+   `src/app/(app)/(fullscreen)/`. Se due layout restano allo stesso livello, quello delle
+   sezioni va in un gruppo suo;
+2. svuotare `BASE_PATH` in `sections.ts` e correggere il link a `/app` in
+   `not-found.tsx`;
+3. in `next.config.ts` reindirizzare `/app` e `/app/...` agli stessi indirizzi senza
+   `/app`, e le vecchie pagine senza un equivalente: `practice`, `flashcards` e `cram`
+   a `study`, `results` a `progress`, `sync` a `profile`, `session` a Oggi;
+4. togliere `robots: { index: false }` da `layout.tsx`.
+
+All'indirizzo `/` andrà la pagina pubblica di
+[#39](https://github.com/matteovalerio/aws-prep/issues/39): la scelta della
+certificazione che oggi fa `/app` (`route.ts`) servirà lì, per chi è già entrato.
 
 ### Stili della nuova interfaccia
 
@@ -254,6 +312,38 @@ gruppi di route, ciascuno con il proprio layout principale:
 - La scelta del tema è salvata nel browser (`src/ui/theme.ts`), con gli stessi
   valori della preferenza dell'account. Va salvata anche lì, con
   `PATCH /api/preferences`, quando ci sarà la schermata di accesso.
+
+### Testi e lingue della nuova interfaccia
+
+I testi stanno in `src/i18n/messages/`, un file per lingua, letti con
+[next-intl](https://next-intl.dev). Nei componenti non se ne scrivono, nemmeno
+quelli per gli screen reader, i titoli delle pagine e gli errori.
+
+```tsx
+const t = useTranslations("UiPage"); // in una funzione async: await getTranslations(…)
+<h1>{t("title")}</h1>
+```
+
+- Ogni componente o pagina ha la propria sezione nel file, con il suo nome.
+- Date, numeri e plurali si formattano nel testo, così seguono la lingua:
+  `Data dell'esame: {date, date, long}`, `{count, plural, one {# domanda} other {# domande}}`.
+- La lingua è la prima disponibile tra: preferenza dell'account, scelta fatta in
+  questo browser (cookie `certprep_locale`), lingue del browser, inglese.
+  `LanguageSelect` la salva nel browser e, dopo l'accesso, anche nell'account.
+- Il fuso orario è UTC: va bene per i giorni senza ora, come la data d'esame. Il
+  momento in cui è successo qualcosa si mostra con `LocalDate`, che usa il fuso del
+  browser: il server non lo conosce.
+- Le pagine e i layout leggono l'utente con `getPageUser`, gli endpoint e le
+  Server Action con `requireUser` o `getCurrentUser`: una pagina non può
+  rinnovare il cookie di accesso.
+
+Per aggiungere una lingua:
+
+1. crea `src/i18n/messages/<lingua>.json` con gli stessi testi di `en.json`;
+2. aggiungi la lingua a `LOCALES` in `src/i18n/locales.ts`.
+
+I test controllano che ogni file abbia tutti i testi e gli stessi valori tra
+parentesi graffe.
 
 ## Test
 

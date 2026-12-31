@@ -17,6 +17,17 @@ interface Content {
   pick?: number;
 }
 
+/** The content the browser receives. `pick` is missing when only one option is right. */
+export interface LearnerChoice {
+  options: { id: string; text: string }[];
+  pick?: number;
+}
+
+/** Ids of `LearnerChoice` options. */
+export interface LearnerSolution {
+  correct: string[];
+}
+
 interface Solution {
   correct: string[];
 }
@@ -60,11 +71,11 @@ const learnerId = (order: string[], id: string): string => String(order.indexOf(
 const choice = {
   itemIds: ({ options }: Content) => options.map(o => o.id),
 
-  forLearner({ options, pick }: Content, order: string[]) {
+  forLearner({ options, pick }: Content, order: string[]): LearnerChoice {
     const textOf = new Map(options.map(o => [o.id, o.text]));
     return {
       pick,
-      options: order.map(id => ({ id: learnerId(order, id), text: textOf.get(id) })),
+      options: order.map(id => ({ id: learnerId(order, id), text: textOf.get(id)! })),
     };
   },
 
@@ -79,8 +90,20 @@ const choice = {
 
   answerForLearner: (answer: string[], order: string[]) => answer.map(id => learnerId(order, id)),
 
-  isCorrect: ({ correct: expected }: Solution, answer: string[]) =>
-    answer.length === expected.length && answer.every(id => expected.includes(id)),
+  solutionForLearner: ({ correct: expected }: Solution, order: string[]): LearnerSolution => ({
+    correct: expected.map(id => learnerId(order, id)),
+  }),
+
+  solutionTexts: ({ options }: Content, { correct: expected }: Solution) =>
+    options.filter(o => expected.includes(o.id)).map(o => o.text),
+
+  /** All or nothing, as in the real exams. */
+  grade({ correct: expected }: Solution, answer: string[]) {
+    const isRight = answer.length === expected.length && answer.every(id => expected.includes(id));
+    return isRight ? 1 : 0;
+  },
+
+  chosenItems: (answer: string[]) => answer,
 };
 
 export const singleChoice = { schema: singleChoiceSchema, ...choice };

@@ -1,0 +1,735 @@
+{
+  "NotFound": {
+    "title": "This page does not exist",
+    "explanation": "The address may be wrong, or the certification may no longer be available.",
+    "openApp": "Open the app"
+  },
+  "ThemeSelect": {
+    "label": "Theme",
+    "system": "Automatic (same as the device)",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "LanguageSelect": {
+    "label": "App language",
+    "saveFailed": "Language not saved. Try again in a moment."
+  },
+  "SectionsLayout": {
+    "skipToContent": "Skip to content"
+  },
+  "SectionNav": {
+    "label": "Sections"
+  },
+  "Sections": {
+    "today": "Today",
+    "study": "Study",
+    "exam": "Mock exam",
+    "progress": "Progress",
+    "profile": "Profile"
+  },
+  "CertificationSelect": {
+    "label": "Certification"
+  },
+  "SectionPlaceholder": {
+    "title": "This section is being built",
+    "purpose": {
+      "profile": "Here you will manage your account, exam date and certifications."
+    },
+    "useOld": "In the meantime, everything still works in the current version of the app.",
+    "openOld": "Open the current version"
+  },
+  "ProfilePage": {
+    "appearance": "Appearance"
+  },
+  "ExamSize": {
+    "short": "Short",
+    "medium": "Medium",
+    "full": "Full"
+  },
+  "ExamPage": {
+    "title": "Mock exam",
+    "intro": "Like the real exam: questions weighted by topic, against the clock, and no corrections until you submit.",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Mock exams here are saved in your account, but sign-in is not open yet. In the meantime you can take them in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on their way",
+      "text": "The questions of this certification are not available here yet. In the meantime you can take mock exams in the current version of the app."
+    },
+    "openOld": "Open the current version",
+    "rules": {
+      "title": "How it works",
+      "timer": "The timer starts right away, and the exam is submitted by itself when time runs out, even if you close the page.",
+      "flags": "You can flag the questions you doubt and go back to them from the question map.",
+      "blank": "Questions without an answer count as wrong.",
+      "quit": "If you quit before submitting, the mock exam is not recorded. In practice, instead, the answers you gave are kept.",
+      "result": "At the end you see your result by topic and every explanation.",
+      "tip": "In the last three weeks, a full mock exam every two or three days builds stamina."
+    }
+  },
+  "ExamStart": {
+    "choose": "Choose the length",
+    "recommended": "recommended",
+    "details": {
+      "short": "{questions, plural, one {# question} other {# questions}} · {minutes, plural, one {# minute} other {# minutes}} · to warm up",
+      "medium": "{questions, plural, one {# question} other {# questions}} · {minutes, plural, one {# minute} other {# minutes}}",
+      "full": "{questions, plural, one {# question} other {# questions}} · {minutes, plural, one {# minute} other {# minutes}} · like the real exam"
+    },
+    "start": "Start the mock exam",
+    "starting": "Preparing the questions…",
+    "failed": "The mock exam did not start. Check your connection and try again."
+  },
+  "OpenSession": {
+    "exam": {
+      "title": "You have a mock exam in progress",
+      "text": "You answered {answered} of {total} questions. Time left: {time}. The timer keeps running while you are here.",
+      "resume": "Resume the mock exam"
+    },
+    "practice": {
+      "title": "You have an open practice session",
+      "text": "You have answered {answered} of {total} questions. To start another one, or a mock exam, end it first: the answers you gave stay saved.",
+      "resume": "Resume practice",
+      "end": "End practice",
+      "failed": "The practice session is still open. Check your connection and try again."
+    }
+  },
+  "PastExams": {
+    "title": "Your mock exams",
+    "empty": "Here you will find the results of the mock exams you submit. Those taken in the current version of the app stay there for now.",
+    "reference": "Target: {share, number, percent} of right answers."
+  },
+  "SessionResultPage": {
+    "exam": "Mock exam result",
+    "practice": "Practice result",
+    "length": "{count, plural, one {# question} other {# questions}} in {time}"
+  },
+  "ScoreCard": {
+    "title": "Score",
+    "percent": "{share, number, percent}",
+    "pending": "Your answers are being evaluated.",
+    "reached": "Target reached",
+    "below": "Below the target",
+    "summary": "{correct, plural, one {# right} other {# right}} out of {total}. The target while practicing is {share, number, percent}.",
+    "previous": "The mock exam before: {share, number, percent}.",
+    "newExam": "New mock exam",
+    "newPractice": "New practice session"
+  },
+  "DomainResults": {
+    "title": "By topic",
+    "weight": "({share, number, percent})",
+    "percent": "{share, number, percent}",
+    "count": "{correct} of {total}",
+    "legend": "Orange: below the target of {share, number, percent}, marked by the vertical line. In brackets, the weight in the exam.",
+    "none": "no answers"
+  },
+  "QuestionReview": {
+    "title": "Review the questions",
+    "order": "Wrong ones first, then those you had flagged. Open a question to see its correction.",
+    "filters": {
+      "wrong": "Wrong · {count}",
+      "flagged": "Flagged · {count}",
+      "all": "All · {count}"
+    },
+    "empty": {
+      "wrong": "No wrong answers.",
+      "flagged": "You had not flagged any question.",
+      "all": "There are no questions to review."
+    }
+  },
+  "ReviewedQuestion": {
+    "verdicts": {
+      "right": "Right",
+      "wrong": "Wrong",
+      "blank": "Not answered",
+      "pending": "Being evaluated"
+    },
+    "flagged": "Flagged",
+    "position": "Question {position}",
+    "positionAndTask": "Question {position} · Task {task}",
+    "loading": "Loading the correction…",
+    "failed": "The correction does not open. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
+    "retry": "Try again",
+    "practice": "Practice {concept} · {count, plural, one {# question} other {# questions}}"
+  },
+  "ChoiceReview": {
+    "yours": "Your answer",
+    "correct": "Right answer",
+    "yoursAndCorrect": "Your answer, and it is right"
+  },
+  "ExamRunPage": {
+    "title": "Mock exam in progress"
+  },
+  "ExamRun": {
+    "loading": "Opening the mock exam…",
+    "failed": "The mock exam does not open. Check your connection: the timer keeps running and the answers already saved are safe.",
+    "retry": "Try again"
+  },
+  "ExamRunner": {
+    "timeIsUp": "Time is up",
+    "openingResult": "Your exam is submitted. Opening the result…",
+    "resultFailed": "Your exam is submitted with the answers that were saved, but the result does not open. Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "ExamHeader": {
+    "quit": "Quit",
+    "position": "Question {position} of {total}",
+    "exam": "Mock exam",
+    "progress": "Progress",
+    "timeLeft": "Time left",
+    "lastMinutes": "{minutes, plural, one {Last minute} other {Last # minutes}}",
+    "submit": "Submit"
+  },
+  "QuestionCard": {
+    "label": "Question {position} of {total}",
+    "loading": "Loading the question…",
+    "loadFailed": "The question does not open. Check your connection.",
+    "saveFailed": "Some answers are not saved yet. They are still on this page: do not close it, and try again.",
+    "retry": "Try again",
+    "flag": "Flag as doubtful",
+    "flagged": "Flagged: remove the flag",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit",
+    "canChange": "You can change your answer until you submit. Corrections come at the end.",
+    "keys": "With the keyboard: numbers to answer, ← → to move, F to flag, Enter to go on.",
+    "saving": "Saving your answer…"
+  },
+  "QuestionMap": {
+    "title": "Question map",
+    "counts": "{answered} answered · {flagged, plural, one {# flagged} other {# flagged}} · {left} to do",
+    "question": "Question {position}, {answered, select, true {answered} other {not answered}}{flagged, select, true {, flagged} other {}}",
+    "legend": "Blue background: answered. Orange border and “?”: flagged."
+  },
+  "SubmitDialog": {
+    "title": "Submit now?",
+    "blank": "{count, plural, one {You still have <strong># question without an answer</strong>, which counts as wrong.} other {You still have <strong># questions without an answer</strong>, which count as wrong.}}",
+    "complete": "You answered every question.",
+    "flagged": "{count, plural, one {<strong># question</strong> is flagged.} other {<strong># questions</strong> are flagged.}}",
+    "timeLeft": "Time left: {time}.",
+    "continue": "Continue the exam",
+    "submitAnyway": "Submit anyway",
+    "submit": "Submit",
+    "failed": "Your exam was not submitted. Check your connection and try again: your answers are still on this page."
+  },
+  "QuitDialog": {
+    "title": "Quit the mock exam?",
+    "text": "The exam is not recorded and your answers are lost. If you want a result, submit it.",
+    "continue": "Continue the exam",
+    "quit": "Quit without submitting",
+    "failed": "The mock exam is still open. Check your connection and try again."
+  },
+  "ChoiceAnswer": {
+    "chooseOne": "Choose one answer",
+    "chooseMany": "Choose {pick} answers{missing, plural, =0 {} one { · # to go} other { · # to go}}"
+  },
+  "UiPage": {
+    "title": "Interface elements",
+    "intro": "Colors, text styles and components of the new screens, for the people building them.",
+    "preferences": "Theme and language",
+    "buttons": {
+      "title": "Buttons",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "neutral": "Neutral",
+      "danger": "Irreversible action",
+      "disabled": "Unavailable",
+      "link": "Link as a button"
+    },
+    "tags": {
+      "title": "Tags",
+      "neutral": "Difficulty: easy",
+      "accent": "In progress",
+      "success": "Correct",
+      "warning": "Wrong"
+    },
+    "fields": {
+      "title": "Fields",
+      "email": "Your email",
+      "emailPlaceholder": "name@example.com"
+    },
+    "dialog": {
+      "title": "Dialog",
+      "open": "Open the dialog",
+      "question": "Something to confirm?",
+      "text": "It covers the page until a choice is made. Esc closes it.",
+      "close": "Close"
+    },
+    "texts": {
+      "title": "Text",
+      "body": "Normal text with a <link>link to the fields</link>.",
+      "small": "Small text, for details.",
+      "caption": "A note, for what can be skipped."
+    },
+    "formats": {
+      "title": "Dates and numbers",
+      "examDate": "Exam date: {date, date, long}",
+      "passMark": "Pass mark: {share, number, percent}",
+      "questions": "{count, plural, one {# question} other {# questions}}"
+    },
+    "colors": {
+      "title": "Colors",
+      "page": "Background",
+      "surface": "Surface",
+      "accent": "Accent",
+      "success": "Success",
+      "warning": "Warning",
+      "chart1": "Chart 1",
+      "chart2": "Chart 2",
+      "chart3": "Chart 3",
+      "chart4": "Chart 4",
+      "chartRest": "Chart, rest"
+    }
+  },
+  "FlashcardsPage": {
+    "title": "Flashcards"
+  },
+  "FlashcardRun": {
+    "loading": "Preparing the cards…",
+    "retry": "Try again",
+    "quit": "Exit",
+    "remaining": "{count, plural, one {# card left} other {# cards left}}",
+    "progress": "Progress",
+    "reviewed": "{count, plural, one {# reviewed} other {# reviewed}}",
+    "problems": {
+      "load": "The cards do not open. Check your connection.",
+      "save": "Rating not saved. Check your connection and choose again.",
+      "signedOut": "You are signed out. Sign in again, then retry."
+    }
+  },
+  "Flashcard": {
+    "label": "Card",
+    "fromMistake": "From a wrong answer",
+    "new": "New",
+    "seen": "{count, plural, one {Seen # time} other {Seen # times}} · level {level} of {levels}",
+    "think": "Try to answer in your head, then flip the card.",
+    "flip": "Flip the card",
+    "flipBack": "Show only the question",
+    "rule": "Rule to remember",
+    "why": "Why",
+    "rate": "How well did you know it?",
+    "ratings": {
+      "again": "I didn't know it",
+      "hard": "With effort",
+      "good": "I knew it",
+      "easy": "Easy"
+    },
+    "back": "{key} · {days, plural, =0 {back shortly} one {back in # day} other {back in # days}}",
+    "keys": "Keyboard: space to flip the card, 1-4 to rate it."
+  },
+  "FlashcardsDone": {
+    "finished": "Done for today",
+    "nothingDue": "Nothing to review now",
+    "empty": "No flashcards yet",
+    "emptyText": "This certification has no flashcards yet. One is added for each question you get wrong.",
+    "reviewed": "{count, plural, one {You reviewed # card.} other {You reviewed # cards.}}",
+    "next": "The next one is back {day}: spacing the reviews helps you remember for longer.",
+    "known": "You knew",
+    "hard": "With effort",
+    "again": "You didn't know",
+    "firstTry": "The first rating of each card counts.",
+    "today": "Back to Today",
+    "ahead": "Study ahead"
+  },
+  "RulesPage": {
+    "title": "Rules to remember",
+    "intro": "One line for each practical rule, grouped by official task. To read again the evening before the exam."
+  },
+  "RuleList": {
+    "search": "Search the rules",
+    "placeholder": "A service or a word",
+    "domains": "Topic",
+    "allDomains": "All",
+    "count": "{count, plural, one {# rule} other {# rules}}",
+    "none": "No rule found. Try another word or all topics.",
+    "otherRules": "Other rules",
+    "failed": "The search did not work. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
+    "retry": "Try again",
+    "searching": "Searching…"
+  },
+  "StudyPage": {
+    "title": "Study",
+    "intro": "Four ways to study: choose the topics yourself, review your mistakes, use the flashcards or read the rules again.",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Here your practice is saved in your account, but sign-in is not open yet. In the meantime you can practice in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on the way",
+      "text": "The questions of this certification are not available here yet. In the meantime you can practice in the current version of the app."
+    },
+    "openOld": "Open the current version",
+    "whereToStart": "If you don't know where to start, go back to <today>Today</today>: we choose for you."
+  },
+  "SessionRow": {
+    "open": "Review",
+    "pending": "Being evaluated",
+    "score": "{share, number, percent}"
+  },
+  "ProgressPage": {
+    "title": "Progress",
+    "intro": "Where you are strong, where you are not, and whether you are on track for the exam date.",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Here your progress is saved in your account, but sign-in is not open yet. What you have done so far is in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on the way",
+      "text": "The questions of this certification are not available here yet. Your progress is in the current version of the app."
+    },
+    "openOld": "Open the current version"
+  },
+  "ProgressView": {
+    "empty": {
+      "title": "No data yet",
+      "text": "After your first session you see here how ready you are, topic by topic. Progress made in the current version of the app stays there for now.",
+      "start": "Take a mock exam"
+    }
+  },
+  "Summary": {
+    "title": "Summary",
+    "readiness": "Readiness",
+    "outOf100": "{readiness}/100",
+    "goal": "goal {goal}",
+    "correct": "Right answers",
+    "percent": "{share, number, percent}",
+    "lastSessions": "mean of your latest sessions",
+    "pending": "being evaluated",
+    "seen": "Questions seen",
+    "ratio": "{seen} / {questions}",
+    "newPerDay": "{count, plural, one {# new} other {# new}} a day to finish in time",
+    "allSeen": "you have seen them all",
+    "atLeastOnce": "at least once",
+    "pace": "Pace",
+    "onTime": "On track",
+    "late": "Behind",
+    "tasks": "{covered, plural, one {# task covered} other {# tasks covered}} of {expected, plural, one {# expected} other {# expected}} by today",
+    "noExamDate": "needs the exam date",
+    "examPassed": "the exam date has passed",
+    "noTasks": "this certification has no official tasks"
+  },
+  "ExamForecast": {
+    "title": "Exam forecast",
+    "percent": "{share, number, percent}",
+    "basis": "{days, plural, =0 {The exam is today.} one {# day left.} other {# days left.}} Based on your latest sessions.",
+    "improving": "You are improving.",
+    "low": "It is below the reference of {share, number, percent}. This close to the exam, moving the date is usually better than hoping for a late jump.",
+    "caution": "It is an estimate from your session scores, not a promise: use it to decide what to change."
+  },
+  "TaskList": {
+    "title": "{count, plural, one {The official task} other {The # official tasks}}",
+    "explanation": "Next to each task: questions seen out of the total. A task is covered (✓) once you have seen {seen, number, percent} of its questions with at least {correct, number, percent} right answers. Choose a task to practice the questions you are missing.",
+    "covered": "Covered:",
+    "seen": "{seen}/{questions} · {share, number, percent}",
+    "showAll": "Show all {count} tasks",
+    "showFewer": "Show fewer tasks"
+  },
+  "TaskChart": {
+    "title": "Seen and right, task by task",
+    "explanation": "For each task: how many of its questions you have seen and how many answers were right. The dashed line is the {share, number, percent} of questions seen needed to cover it.",
+    "seen": "Questions seen",
+    "correct": "Right answers",
+    "percent": "{share, number, percent}",
+    "spoken": "{seen, number, percent} seen, {correct, number, percent} right.",
+    "notStarted": "No answers.",
+    "covered": "Covered.",
+    "pending": "Answers being evaluated."
+  },
+  "ActivityChart": {
+    "title": "Activity of the last days",
+    "explanation": "Questions faced each day, split by exam topic. They include those left blank in mock exams. Days without questions are left out.",
+    "rest": "Other topics",
+    "asTable": "See the numbers in a table",
+    "day": "Day",
+    "total": "Total"
+  },
+  "RecentSessions": {
+    "title": "Recent sessions",
+    "exam": "Mock exam · {size}",
+    "practice": "Practice",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "showMore": "Show more sessions",
+    "oldApp": "Sessions taken in the current version of the app stay there for now."
+  },
+  "Correction": {
+    "why": "Why",
+    "rule": "Rule to remember"
+  },
+  "ChoiceProposal": {
+    "one": "Which option do you think is correct?",
+    "many": "Which {pick} options do you think are correct?",
+    "unknown": "I don't know"
+  },
+  "ReportProblem": {
+    "open": "Report a problem"
+  },
+  "ReportDialog": {
+    "title": "Report a problem",
+    "position": "Question {position} · a reviewer will read it",
+    "positionAndTask": "Question {position} · Task {task} · a reviewer will read it",
+    "reason": "What is the problem?",
+    "reasons": {
+      "ambiguous_question": "The question is ambiguous or has more than one answer",
+      "wrong_solution": "The answer marked as correct is wrong",
+      "wrong_explanation": "The explanation is inaccurate or incomplete",
+      "outdated": "The information is out of date: it has changed since",
+      "typo_or_translation": "Typo or translation error"
+    },
+    "details": "Details",
+    "detailsHint": "(optional, a link to the documentation helps)",
+    "notify": "Let me know when the report has been reviewed",
+    "cancel": "Cancel",
+    "send": "Send report",
+    "sending": "Sending…",
+    "noEffect": "Your result does not change.",
+    "problems": {
+      "failed": "The report was not sent. Check your connection and try again.",
+      "alreadyReported": "You have already reported this problem: your report is waiting to be reviewed.",
+      "tooMany": "You have sent many reports in a short time. Try again in an hour.",
+      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+    },
+    "sent": {
+      "title": "Report sent",
+      "text": "Thank you: a reviewer will read your report.",
+      "notify": "Thank you: a reviewer will read your report, and you will hear from us once it has been reviewed."
+    },
+    "close": "Close"
+  },
+  "StartPractice": {
+    "title": "The session did not start",
+    "openTitle": "You already have an open session",
+    "openExam": "A mock exam is in progress. To start another session, submit it or quit it first.",
+    "openPractice": "You have a practice session to finish. Resume it, or use “Save and exit” to end it and then start another.",
+    "failed": "Check your connection and try again.",
+    "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+    "noQuestions": "These questions are no longer available.",
+    "resume": "Resume",
+    "close": "Close"
+  },
+  "PracticeMistakes": {
+    "start": "{count, plural, one {Practice the one you missed} other {Practice the # you missed}}",
+    "starting": "Preparing the questions…"
+  },
+  "PracticeRunPage": {
+    "title": "Practice in progress"
+  },
+  "PracticeRun": {
+    "loading": "Opening the practice session…",
+    "failed": "The practice session does not open. Check your connection: the answers already saved are safe.",
+    "retry": "Try again"
+  },
+  "PracticeHeader": {
+    "quit": "Save and exit",
+    "position": "Question {position} of {total} · Practice",
+    "progress": "Progress",
+    "right": "{right, plural, other {# right}} out of {total}"
+  },
+  "PracticeQuestion": {
+    "label": "Question {position} of {total}",
+    "loading": "Loading the question…",
+    "task": "Task {task} · {label}",
+    "level": "Difficulty: {level, select, easy {easy} medium {medium} other {hard}}",
+    "verdicts": {
+      "right": "Right answer",
+      "wrong": "Wrong answer",
+      "blank": "No answer",
+      "pending": "Answer being evaluated"
+    },
+    "confirm": "Confirm",
+    "retry": "Try again",
+    "saving": "Saving the answer…",
+    "next": "Next question",
+    "finish": "See the result",
+    "flag": "Flag as doubtful",
+    "flagged": "Flagged: remove the flag",
+    "keys": "Keyboard: numbers to answer, F to flag as doubtful, Enter to confirm and go on.",
+    "flashcards": "You will also find this question in your flashcards once you end the session.",
+    "problems": {
+      "load": "The question does not open. Check your connection.",
+      "answer": "The answer is not saved yet. It stays on this page: do not close it, and try again.",
+      "flag": "The flag was not saved. Check your connection and try again.",
+      "end": "The practice session is still open. Check your connection and try again.",
+      "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+      "earlierAnswer": "You had already answered this question, perhaps in another tab or before the connection dropped: the first answer counts."
+    }
+  },
+  "FreePractice": {
+    "title": "Free practice",
+    "text": "Choose the topics and how many questions. The explanation comes right after each answer.",
+    "domains": "Topics (none chosen: all of them)",
+    "domain": "{label} · {share, number, percent}",
+    "showTasks": "{chosen, plural, =0 {{count, plural, one {Choose the official task} other {Choose more specific topics (# official tasks)}}} one {# official task chosen: change} other {# official tasks chosen: change}}",
+    "hideTasks": "Hide the official tasks",
+    "questions": "{questions, plural, one {# question} other {# questions}}",
+    "length": "How many questions",
+    "all": "All ({count})",
+    "start": "Start practice",
+    "starting": "Preparing the questions…"
+  },
+  "StudyCards": {
+    "mistakes": {
+      "title": "Review your mistakes",
+      "count": "{count, plural, one {# question} other {# questions}}",
+      "text": "Only the questions you got wrong. They leave the list after two right answers in a row.",
+      "none": "When you get a question wrong you find it here, until you answer it right twice in a row.",
+      "open": "Review now",
+      "starting": "Preparing the questions…"
+    },
+    "flashcards": {
+      "title": "Flashcards",
+      "count": "{count} for today",
+      "text": "Key concepts and the questions you got wrong. The cards you remember come back in a few days, the others at once.",
+      "open": "Open the flashcards"
+    },
+    "rules": {
+      "title": "Rules to remember",
+      "text": "All the rules of thumb on one page, with search. Ideal to read again the evening before the exam.",
+      "open": "Read the rules"
+    }
+  },
+  "WeakConcepts": {
+    "title": "Topics you get wrong the most",
+    "text": "Worked out from your answers. Focused practice is the fastest way to improve. Orange: below the target of {share, number, percent}.",
+    "empty": "None for now: a topic appears here after at least 3 answers, if some are wrong.",
+    "percent": "{share, number, percent} right",
+    "practice": "Practice {count, plural, one {# question} other {# questions}}",
+    "practiceLabel": "{concept}: practice {count, plural, one {# question} other {# questions}}"
+  },
+  "TodayPage": {
+    "title": "Today",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Here you find what to do today, from your exam date and your answers, but sign-in is not open yet. In the meantime you can study in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on the way",
+      "text": "The questions of this certification are not available here yet. In the meantime you can study in the current version of the app."
+    },
+    "openOld": "Open the current version"
+  },
+  "TodayView": {
+    "title": "Here is what to do today",
+    "openSession": "Finish the open session above first: then we suggest the next one."
+  },
+  "SuggestedActivity": {
+    "text": {
+      "intro": "Let's begin with {count, plural, one {# question} other {# questions}} on every topic, to see where to start from. After each answer you find the explanation.",
+      "taskToSee": "{count, plural, one {# question} other {# questions}} on task <strong>{name}</strong>, the one you have seen the least: {seen, plural, one {# question} other {# questions}} out of {questions}. After each answer you find the explanation.",
+      "taskToImprove": "{count, plural, one {# question} other {# questions}} on task <strong>{name}</strong>: you have seen enough of them, but only {share, number, percent} of your answers are right. After each answer you find the explanation.",
+      "exam": "A full mock exam: {count, plural, one {# question} other {# questions}} in {minutes, plural, one {# minute} other {# minutes}}, like the real one. In this phase stamina matters: take one every two or three days. The timer starts at once and the corrections come at the end.",
+      "mistakes": "{count, plural, one {# question you got wrong} other {# questions you got wrong}}, to review. They leave the list after two right answers in a row.",
+      "flashcards": "No new topics: review {count, plural, one {today's flashcard} other {today's # flashcards}} and read the rules to remember again.",
+      "practice": "{count, plural, one {# question} other {# questions}} on every topic, to stay in shape. After each answer you find the explanation.",
+      "rules": "No new topics and no mistakes to review: read the rules to remember again."
+    },
+    "start": "Start · about {time}",
+    "startExam": "Start the mock exam · {time}",
+    "starting": "Preparing the questions…",
+    "openFlashcards": "Open the flashcards",
+    "choose": "I'd rather choose",
+    "rules": "Read the rules",
+    "cover": "Do you want to finish the task in one go? With {count, plural, one {# question} other {# questions}} you get to {seen, number, percent} seen; to call it covered you also need {correct, number, percent} right answers.",
+    "stay": "Stay on task {code} · {count, plural, one {# question} other {# questions}}"
+  },
+  "ExamDate": {
+    "daysLeft": "Exam: <date></date> · {days, plural, =0 {it is today} one {# day left} other {# days left}}",
+    "none": "You have no exam date yet",
+    "change": "Change",
+    "set": "Set the date"
+  },
+  "ExamDateDialog": {
+    "title": "When is your exam?",
+    "text": "With the date we split your study into three phases and tell you what to do each day. You can change it whenever you want.",
+    "day": "Day of the exam",
+    "save": "Save",
+    "remove": "Remove the date",
+    "cancel": "Cancel",
+    "failed": "The date was not saved. Check your connection and try again.",
+    "signedOut": "Your sign-in has expired. Sign in again, then retry."
+  },
+  "ExamPassed": {
+    "title": "How did the exam go?",
+    "text": "The date you had chosen, <date></date>, has passed.",
+    "succeeded": "I passed",
+    "newDate": "I have a new date",
+    "next": {
+      "title": "Congratulations!",
+      "others": "Well done. If you want to go on, choose your next certification.",
+      "noOthers": "Well done. There are no other certifications here for now: you can keep reviewing this one whenever you want.",
+      "removeDate": "Remove the exam date",
+      "failed": "The date was not removed. Check your connection and try again.",
+      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+    },
+    "noDate": "Not yet, and I have no new date"
+  },
+  "StudyPath": {
+    "title": "Your path",
+    "coverage": {
+      "name": "Cover every topic",
+      "now": "Now: cover every topic",
+      "days": "up to {from} days before"
+    },
+    "mocks": {
+      "name": "Full mock exams",
+      "now": "Now: full mock exams",
+      "days": "from {to} to {from} days before"
+    },
+    "consolidation": {
+      "name": "Final review",
+      "now": "Now: final review",
+      "days": "the last {to} days"
+    },
+    "noDate": "With an exam date we tell you which phase you are in."
+  },
+  "InBrief": {
+    "title": "In brief",
+    "count": "{count, number}",
+    "readiness": {
+      "title": "Readiness",
+      "explain": "What readiness is",
+      "outOf100": "{readiness}<small>/100</small>",
+      "text": "Estimated from right answers and topics covered. Aim for {goal} before the exam.",
+      "none": "After your first session you see here, from 0 to 100, how close you are to the exam.",
+      "explanation": "It is an estimate from 0 to 100. For each topic it counts how many answers are right and how many questions you have faced; topics that weigh more in the exam count more. Aim for {goal} before the exam. It is not the score you will get.",
+      "close": "Got it"
+    },
+    "mistakes": {
+      "title": "Mistakes to review",
+      "text": "A question leaves this list after two right answers in a row.",
+      "none": "No mistakes to review. When you get a question wrong you find it here.",
+      "open": "Review the mistakes",
+      "starting": "Preparing the questions…"
+    },
+    "flashcards": {
+      "title": "Today's flashcards",
+      "text": "A few minutes a day: the ones you remember come back in a few days, the others at once.",
+      "none": "There are none to review today.",
+      "open": "Open the flashcards"
+    }
+  },
+  "DoneToday": {
+    "title": "What you did today",
+    "none": "Nothing yet. When you finish a session you see here how it went, task by task.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "correct": "{share, number, percent} right",
+    "pending": "being evaluated",
+    "history": "See your activity of the past days"
+  },
+  "MockExamInvite": {
+    "title": "Try the real exam",
+    "text": "{questions, plural, one {# question} other {# questions}} in {minutes, plural, one {# minute} other {# minutes}}, corrections only at the end.",
+    "last": "Last mock exam: {share, number, percent}, {days, plural, =0 {today} =1 {yesterday} other {# days ago}}.",
+    "lastPending": "Last mock exam: being evaluated, {days, plural, =0 {today} =1 {yesterday} other {# days ago}}.",
+    "open": "Go to the mock exam"
+  },
+  "ProgressLoader": {
+    "loading": "Loading your progress…",
+    "failed": "Your progress does not open. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
+    "retry": "Try again",
+    "outdated": "What you see below may be out of date. Check your connection."
+  }
+}

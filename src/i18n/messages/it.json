@@ -1,0 +1,735 @@
+{
+  "NotFound": {
+    "title": "Questa pagina non esiste",
+    "explanation": "L'indirizzo potrebbe essere sbagliato, oppure la certificazione non è più disponibile.",
+    "openApp": "Apri l'app"
+  },
+  "ThemeSelect": {
+    "label": "Tema",
+    "system": "Automatico (come il dispositivo)",
+    "light": "Chiaro",
+    "dark": "Scuro"
+  },
+  "LanguageSelect": {
+    "label": "Lingua dell'app",
+    "saveFailed": "Lingua non salvata. Riprova tra poco."
+  },
+  "SectionsLayout": {
+    "skipToContent": "Vai al contenuto"
+  },
+  "SectionNav": {
+    "label": "Sezioni"
+  },
+  "Sections": {
+    "today": "Oggi",
+    "study": "Studia",
+    "exam": "Simulazione",
+    "progress": "Progressi",
+    "profile": "Profilo"
+  },
+  "CertificationSelect": {
+    "label": "Certificazione"
+  },
+  "SectionPlaceholder": {
+    "title": "Questa sezione è in costruzione",
+    "purpose": {
+      "profile": "Qui gestirai account, data d'esame e certificazioni."
+    },
+    "useOld": "Nel frattempo tutto funziona ancora nella versione attuale dell'app.",
+    "openOld": "Apri la versione attuale"
+  },
+  "ProfilePage": {
+    "appearance": "Aspetto"
+  },
+  "ExamSize": {
+    "short": "Breve",
+    "medium": "Media",
+    "full": "Completa"
+  },
+  "ExamPage": {
+    "title": "Simulazione d'esame",
+    "intro": "Come l'esame vero: domande pesate per argomento, a tempo, e nessuna correzione fino alla consegna.",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui le simulazioni si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farle nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi fare le simulazioni nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale",
+    "rules": {
+      "title": "Come funziona",
+      "timer": "Il timer parte subito e la prova si consegna da sola allo scadere, anche se chiudi la pagina.",
+      "flags": "Puoi segnare le domande dubbie e tornarci dalla mappa delle domande.",
+      "blank": "Le domande senza risposta contano come sbagliate.",
+      "quit": "Se esci prima di consegnare, la simulazione non viene registrata. Negli allenamenti invece le risposte date restano salvate.",
+      "result": "Alla fine vedi il risultato per argomento e ogni spiegazione.",
+      "tip": "Nelle ultime tre settimane, una simulazione completa ogni due o tre giorni allena la resistenza."
+    }
+  },
+  "ExamStart": {
+    "choose": "Scegli la durata",
+    "recommended": "consigliata",
+    "details": {
+      "short": "{questions, plural, one {# domanda} other {# domande}} · {minutes, plural, one {# minuto} other {# minuti}} · per scaldarti",
+      "medium": "{questions, plural, one {# domanda} other {# domande}} · {minutes, plural, one {# minuto} other {# minuti}}",
+      "full": "{questions, plural, one {# domanda} other {# domande}} · {minutes, plural, one {# minuto} other {# minuti}} · come l'esame vero"
+    },
+    "start": "Inizia la simulazione",
+    "starting": "Preparo le domande…",
+    "failed": "La simulazione non è partita. Controlla la connessione e riprova."
+  },
+  "OpenSession": {
+    "exam": {
+      "title": "Hai una simulazione in corso",
+      "text": "Hai risposto a {answered, plural, one {# domanda} other {# domande}} su {total}. Tempo rimasto: {time}. Il timer continua anche mentre sei qui.",
+      "resume": "Riprendi la simulazione"
+    },
+    "practice": {
+      "title": "Hai un allenamento aperto",
+      "text": "Hai risposto a {answered, plural, one {# domanda} other {# domande}} su {total}. Per iniziarne un altro, o una simulazione, devi prima concluderlo: le risposte già date restano salvate.",
+      "resume": "Riprendi l'allenamento",
+      "end": "Concludi l'allenamento",
+      "failed": "L'allenamento è ancora aperto. Controlla la connessione e riprova."
+    }
+  },
+  "PastExams": {
+    "title": "Le tue simulazioni",
+    "empty": "Qui troverai i risultati delle simulazioni che consegni. Quelle fatte nella versione attuale dell'app per ora restano lì.",
+    "reference": "Riferimento: {share, number, percent} di risposte giuste."
+  },
+  "SessionResultPage": {
+    "exam": "Risultato della simulazione",
+    "practice": "Risultato dell'allenamento",
+    "length": "{count, plural, one {# domanda} other {# domande}} in {time}"
+  },
+  "ScoreCard": {
+    "title": "Punteggio",
+    "percent": "{share, number, percent}",
+    "pending": "Le tue risposte sono in valutazione.",
+    "reached": "Riferimento raggiunto",
+    "below": "Sotto il riferimento",
+    "summary": "{correct, plural, one {# giusta} other {# giuste}} su {total}. Il riferimento per allenarsi è {share, number, percent}.",
+    "previous": "La simulazione precedente: {share, number, percent}.",
+    "newExam": "Nuova simulazione",
+    "newPractice": "Nuovo allenamento"
+  },
+  "DomainResults": {
+    "title": "Per argomento",
+    "weight": "({share, number, percent})",
+    "percent": "{share, number, percent}",
+    "count": "{correct} su {total}",
+    "legend": "Arancione: sotto il riferimento del {share, number, percent}, indicato dalla linea verticale. Tra parentesi, il peso nell'esame.",
+    "none": "nessuna risposta"
+  },
+  "QuestionReview": {
+    "title": "Rivedi le domande",
+    "order": "Prima le sbagliate, poi quelle che avevi segnato come dubbie. Apri una domanda per vedere la correzione.",
+    "filters": {
+      "wrong": "Sbagliate · {count}",
+      "flagged": "Dubbie · {count}",
+      "all": "Tutte · {count}"
+    },
+    "empty": {
+      "wrong": "Nessuna risposta sbagliata.",
+      "flagged": "Non avevi segnato domande come dubbie.",
+      "all": "Non ci sono domande da rivedere."
+    }
+  },
+  "ReviewedQuestion": {
+    "verdicts": {
+      "right": "Giusta",
+      "wrong": "Sbagliata",
+      "blank": "Senza risposta",
+      "pending": "In valutazione"
+    },
+    "flagged": "Dubbia",
+    "position": "Domanda {position}",
+    "positionAndTask": "Domanda {position} · Tema {task}",
+    "loading": "Carico la correzione…",
+    "failed": "La correzione non si apre. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "retry": "Riprova",
+    "practice": "Allenati su {concept} · {count, plural, one {# domanda} other {# domande}}"
+  },
+  "ChoiceReview": {
+    "yours": "La tua risposta",
+    "correct": "Risposta corretta",
+    "yoursAndCorrect": "La tua risposta, corretta"
+  },
+  "ExamRunPage": {
+    "title": "Simulazione in corso"
+  },
+  "ExamRun": {
+    "loading": "Apro la simulazione…",
+    "failed": "La simulazione non si apre. Controlla la connessione: il timer continua e le risposte già salvate restano.",
+    "retry": "Riprova"
+  },
+  "ExamRunner": {
+    "timeIsUp": "Tempo scaduto",
+    "openingResult": "La prova è consegnata. Apro il risultato…",
+    "resultFailed": "La prova è consegnata con le risposte salvate, ma il risultato non si apre. Controlla la connessione e riprova.",
+    "retry": "Riprova"
+  },
+  "ExamHeader": {
+    "quit": "Esci",
+    "position": "Domanda {position} di {total}",
+    "exam": "Simulazione",
+    "progress": "Avanzamento",
+    "timeLeft": "Tempo rimasto",
+    "lastMinutes": "{minutes, plural, one {Ultimo minuto} other {Ultimi # minuti}}",
+    "submit": "Consegna"
+  },
+  "QuestionCard": {
+    "label": "Domanda {position} di {total}",
+    "loading": "Carico la domanda…",
+    "loadFailed": "La domanda non si apre. Controlla la connessione.",
+    "saveFailed": "Alcune risposte non sono ancora salvate. Restano in questa pagina: non chiuderla e riprova.",
+    "retry": "Riprova",
+    "flag": "Segna come dubbia",
+    "flagged": "Dubbia: togli il segno",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "submit": "Consegna",
+    "canChange": "Puoi cambiare risposta fino alla consegna. La correzione arriva alla fine.",
+    "keys": "Da tastiera: numeri per rispondere, ← → per spostarti, F per segnare come dubbia, Invio per andare avanti.",
+    "saving": "Salvo la risposta…"
+  },
+  "QuestionMap": {
+    "title": "Mappa delle domande",
+    "counts": "{answered} con risposta · {flagged, plural, one {# dubbia} other {# dubbie}} · {left} da fare",
+    "question": "Domanda {position}, {answered, select, true {con risposta} other {senza risposta}}{flagged, select, true {, dubbia} other {}}",
+    "legend": "Sfondo azzurro: con risposta. Bordo arancione e “?”: dubbia."
+  },
+  "SubmitDialog": {
+    "title": "Consegnare adesso?",
+    "blank": "{count, plural, one {Hai ancora <strong># domanda senza risposta</strong>, che conta come sbagliata.} other {Hai ancora <strong># domande senza risposta</strong>, che contano come sbagliate.}}",
+    "complete": "Hai risposto a tutte le domande.",
+    "flagged": "{count, plural, one {<strong># domanda</strong> è segnata come dubbia.} other {<strong># domande</strong> sono segnate come dubbie.}}",
+    "timeLeft": "Tempo rimasto: {time}.",
+    "continue": "Continua la prova",
+    "submitAnyway": "Consegna lo stesso",
+    "submit": "Consegna",
+    "failed": "La prova non è stata consegnata. Controlla la connessione e riprova: le risposte restano in questa pagina."
+  },
+  "QuitDialog": {
+    "title": "Uscire dalla simulazione?",
+    "text": "La prova non viene registrata e le risposte date si perdono. Se vuoi un risultato, consegnala.",
+    "continue": "Continua la prova",
+    "quit": "Esci senza consegnare",
+    "failed": "La simulazione è ancora aperta. Controlla la connessione e riprova."
+  },
+  "ChoiceAnswer": {
+    "chooseOne": "Scegli una risposta",
+    "chooseMany": "Scegli {pick} risposte{missing, plural, =0 {} one { · ne manca #} other { · ne mancano #}}"
+  },
+  "UiPage": {
+    "title": "Elementi dell'interfaccia",
+    "intro": "Colori, testi e componenti delle schermate nuove, per chi le costruisce.",
+    "preferences": "Tema e lingua",
+    "buttons": {
+      "title": "Pulsanti",
+      "primary": "Principale",
+      "secondary": "Secondario",
+      "neutral": "Neutro",
+      "danger": "Azione irreversibile",
+      "disabled": "Non disponibile",
+      "link": "Link come pulsante"
+    },
+    "tags": {
+      "title": "Etichette",
+      "neutral": "Difficoltà: facile",
+      "accent": "In corso",
+      "success": "Giusta",
+      "warning": "Sbagliata"
+    },
+    "fields": {
+      "title": "Campi",
+      "email": "La tua email",
+      "emailPlaceholder": "nome@esempio.it"
+    },
+    "dialog": {
+      "title": "Finestra",
+      "open": "Apri la finestra",
+      "question": "Una domanda da confermare?",
+      "text": "Copre la pagina finché non si sceglie. Esc la chiude.",
+      "close": "Chiudi"
+    },
+    "texts": {
+      "title": "Testi",
+      "body": "Testo normale con un <link>link ai campi</link>.",
+      "small": "Testo piccolo, per i dettagli.",
+      "caption": "Nota, per ciò che si può saltare."
+    },
+    "formats": {
+      "title": "Date e numeri",
+      "examDate": "Data dell'esame: {date, date, long}",
+      "passMark": "Soglia: {share, number, percent}",
+      "questions": "{count, plural, one {# domanda} other {# domande}}"
+    },
+    "colors": {
+      "title": "Colori",
+      "page": "Sfondo",
+      "surface": "Superficie",
+      "accent": "Accento",
+      "success": "Successo",
+      "warning": "Avviso",
+      "chart1": "Grafico 1",
+      "chart2": "Grafico 2",
+      "chart3": "Grafico 3",
+      "chart4": "Grafico 4",
+      "chartRest": "Grafico, resto"
+    }
+  },
+  "FlashcardsPage": {
+    "title": "Flashcard"
+  },
+  "FlashcardRun": {
+    "loading": "Preparo le carte…",
+    "retry": "Riprova",
+    "quit": "Esci",
+    "remaining": "{count, plural, one {Resta # carta} other {Restano # carte}}",
+    "progress": "Avanzamento",
+    "reviewed": "{count, plural, one {# ripassata} other {# ripassate}}",
+    "problems": {
+      "load": "Le carte non si aprono. Controlla la connessione.",
+      "save": "Valutazione non salvata. Controlla la connessione e scegli di nuovo.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    }
+  },
+  "Flashcard": {
+    "label": "Carta",
+    "fromMistake": "Da una domanda sbagliata",
+    "new": "Nuova",
+    "seen": "{count, plural, one {Vista # volta} other {Vista # volte}} · livello {level} di {levels}",
+    "think": "Prova a rispondere a mente, poi gira la carta.",
+    "flip": "Gira la carta",
+    "flipBack": "Rivedi solo la domanda",
+    "rule": "Regola da ricordare",
+    "why": "Perché",
+    "rate": "Quanto la sapevi?",
+    "ratings": {
+      "again": "Non la sapevo",
+      "hard": "A fatica",
+      "good": "La sapevo",
+      "easy": "Facile"
+    },
+    "back": "{key} · {days, plural, =0 {torna tra poco} one {torna tra # giorno} other {torna tra # giorni}}",
+    "keys": "Da tastiera: spazio per girare la carta, 1-4 per rispondere."
+  },
+  "FlashcardsDone": {
+    "finished": "Finito per oggi",
+    "nothingDue": "Niente da ripassare adesso",
+    "empty": "Ancora nessuna flashcard",
+    "emptyText": "Questa certificazione non ha ancora flashcard. Se ne aggiunge una per ogni domanda che sbagli.",
+    "reviewed": "{count, plural, one {Hai ripassato # carta.} other {Hai ripassato # carte.}}",
+    "next": "La prossima torna {day}: distanziare i ripassi aiuta a ricordare più a lungo.",
+    "known": "Le sapevi",
+    "hard": "A fatica",
+    "again": "Non le sapevi",
+    "firstTry": "Conta la prima risposta data a ogni carta.",
+    "today": "Torna a Oggi",
+    "ahead": "Studia in anticipo"
+  },
+  "RulesPage": {
+    "title": "Regole da ricordare",
+    "intro": "Una riga per ogni regola pratica, divise per tema ufficiale. Da rileggere la sera prima dell'esame."
+  },
+  "RuleList": {
+    "search": "Cerca nelle regole",
+    "placeholder": "Un servizio o una parola",
+    "domains": "Argomento",
+    "allDomains": "Tutti",
+    "count": "{count, plural, one {# regola} other {# regole}}",
+    "none": "Nessuna regola trovata. Prova con un'altra parola o con tutti gli argomenti.",
+    "otherRules": "Altre regole",
+    "failed": "La ricerca non è riuscita. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "retry": "Riprova",
+    "searching": "Cerco…"
+  },
+  "StudyPage": {
+    "title": "Studia",
+    "intro": "Quattro modi di studiare: scegli tu gli argomenti, ripassa gli errori, usa le flashcard o rileggi le regole.",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui gli allenamenti si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farli nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi allenarti nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale",
+    "whereToStart": "Se non sai da dove partire, torna su <today>Oggi</today>: lo scegliamo noi."
+  },
+  "SessionRow": {
+    "open": "Rivedi",
+    "pending": "In valutazione",
+    "score": "{share, number, percent}"
+  },
+  "ProgressPage": {
+    "title": "Progressi",
+    "intro": "Dove sei forte, dove no, e se sei in linea con la data dell'esame.",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui i progressi si salvano nel tuo account, ma l'accesso non è ancora aperto. Quelli fatti finora sono nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. I tuoi progressi sono nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale"
+  },
+  "ProgressView": {
+    "empty": {
+      "title": "Ancora nessun dato",
+      "text": "Dopo la prima sessione qui vedi quanto sei preparato, argomento per argomento. I progressi fatti nella versione attuale dell'app per ora restano lì.",
+      "start": "Fai una simulazione"
+    }
+  },
+  "Summary": {
+    "title": "Sintesi",
+    "readiness": "Preparazione",
+    "outOf100": "{readiness}/100",
+    "goal": "obiettivo {goal}",
+    "correct": "Risposte giuste",
+    "percent": "{share, number, percent}",
+    "lastSessions": "media delle tue ultime sessioni",
+    "pending": "in valutazione",
+    "seen": "Domande viste",
+    "ratio": "{seen} / {questions}",
+    "newPerDay": "{count, plural, one {# nuova} other {# nuove}} al giorno per finire in tempo",
+    "allSeen": "le hai viste tutte",
+    "atLeastOnce": "almeno una volta",
+    "pace": "Ritmo",
+    "onTime": "In linea",
+    "late": "In ritardo",
+    "tasks": "{covered, plural, one {# tema coperto} other {# temi coperti}} su {expected, plural, one {# previsto} other {# previsti}} a oggi",
+    "noExamDate": "serve la data d'esame",
+    "examPassed": "la data d'esame è passata",
+    "noTasks": "questa certificazione non ha temi ufficiali"
+  },
+  "ExamForecast": {
+    "title": "Previsione all'esame",
+    "percent": "{share, number, percent}",
+    "basis": "{days, plural, =0 {L'esame è oggi.} one {Manca # giorno.} other {Mancano # giorni.}} Si basa sulle tue ultime sessioni.",
+    "improving": "Stai migliorando.",
+    "low": "È sotto il riferimento del {share, number, percent}. Così vicino all'esame, spostare la data di solito conviene più che sperare in un salto all'ultimo.",
+    "caution": "È una stima dai punteggi delle sessioni, non una promessa: usala per decidere cosa cambiare."
+  },
+  "TaskList": {
+    "title": "{count, plural, one {Il tema ufficiale} other {I # temi ufficiali}}",
+    "explanation": "Accanto a ogni tema: domande viste sul totale. Un tema è coperto (✓) quando hai visto il {seen, number, percent} delle sue domande con almeno il {correct, number, percent} di risposte giuste. Tocca un tema per allenarti sulle domande che ti mancano.",
+    "covered": "Coperto:",
+    "seen": "{seen}/{questions} · {share, number, percent}",
+    "showAll": "Mostra tutti i {count} temi",
+    "showFewer": "Mostra meno temi"
+  },
+  "TaskChart": {
+    "title": "Visto e giuste, tema per tema",
+    "explanation": "Per ogni tema: quante delle sue domande hai visto e quante risposte erano giuste. La linea tratteggiata è il {share, number, percent} di domande viste che serve per coprirlo.",
+    "seen": "Domande viste",
+    "correct": "Risposte giuste",
+    "percent": "{share, number, percent}",
+    "spoken": "{seen, number, percent} viste, {correct, number, percent} giuste.",
+    "notStarted": "Nessuna risposta.",
+    "covered": "Coperto.",
+    "pending": "Risposte in valutazione."
+  },
+  "ActivityChart": {
+    "title": "Attività degli ultimi giorni",
+    "explanation": "Domande affrontate ogni giorno, divise per argomento d'esame. Comprendono quelle lasciate in bianco nelle simulazioni. I giorni senza domande non compaiono.",
+    "rest": "Altri argomenti",
+    "asTable": "Vedi i numeri in una tabella",
+    "day": "Giorno",
+    "total": "Totale"
+  },
+  "RecentSessions": {
+    "title": "Sessioni recenti",
+    "exam": "Simulazione · {size}",
+    "practice": "Allenamento",
+    "questions": "{count, plural, one {# domanda} other {# domande}}",
+    "showMore": "Mostra altre sessioni",
+    "oldApp": "Le sessioni fatte nella versione attuale dell'app per ora restano lì."
+  },
+  "Correction": {
+    "why": "Perché",
+    "rule": "Regola da ricordare"
+  },
+  "ChoiceProposal": {
+    "one": "Secondo te quale opzione è corretta?",
+    "many": "Secondo te quali {pick} opzioni sono corrette?",
+    "unknown": "Non lo so"
+  },
+  "ReportProblem": {
+    "open": "Segnala un problema"
+  },
+  "ReportDialog": {
+    "title": "Segnala un problema",
+    "position": "Domanda {position} · la leggerà un revisore",
+    "positionAndTask": "Domanda {position} · Tema {task} · la leggerà un revisore",
+    "reason": "Qual è il problema?",
+    "reasons": {
+      "ambiguous_question": "La domanda è ambigua o si presta a più risposte",
+      "wrong_solution": "La risposta indicata come corretta è sbagliata",
+      "wrong_explanation": "La spiegazione è inesatta o incompleta",
+      "outdated": "L'informazione è superata: nel frattempo è cambiata",
+      "typo_or_translation": "Errore di battitura o traduzione"
+    },
+    "details": "Dettagli",
+    "detailsHint": "(facoltativo, utile con un link alla documentazione)",
+    "notify": "Avvisami quando la segnalazione è stata valutata",
+    "cancel": "Annulla",
+    "send": "Invia segnalazione",
+    "sending": "Invio…",
+    "noEffect": "Il tuo risultato non cambia.",
+    "problems": {
+      "failed": "La segnalazione non è partita. Controlla la connessione e riprova.",
+      "alreadyReported": "Hai già segnalato questo problema: la tua segnalazione è in attesa di essere valutata.",
+      "tooMany": "Hai inviato molte segnalazioni in poco tempo. Riprova tra un'ora.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    },
+    "sent": {
+      "title": "Segnalazione inviata",
+      "text": "Grazie: un revisore leggerà la tua segnalazione.",
+      "notify": "Grazie: un revisore leggerà la tua segnalazione e riceverai un avviso quando sarà valutata."
+    },
+    "close": "Chiudi"
+  },
+  "StartPractice": {
+    "title": "La sessione non è partita",
+    "openTitle": "Hai già una sessione aperta",
+    "openExam": "C'è una simulazione in corso. Per iniziare un'altra sessione devi prima consegnarla o uscirne.",
+    "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziare un'altra sessione.",
+    "failed": "Controlla la connessione e riprova.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "noQuestions": "Queste domande non sono più disponibili.",
+    "resume": "Riprendi",
+    "close": "Chiudi"
+  },
+  "PracticeMistakes": {
+    "start": "{count, plural, one {Allenati su quella sbagliata} other {Allenati sulle # sbagliate}}",
+    "starting": "Preparo le domande…"
+  },
+  "PracticeRunPage": {
+    "title": "Allenamento in corso"
+  },
+  "PracticeRun": {
+    "loading": "Apro l'allenamento…",
+    "failed": "L'allenamento non si apre. Controlla la connessione: le risposte già salvate restano.",
+    "retry": "Riprova"
+  },
+  "PracticeHeader": {
+    "quit": "Salva ed esci",
+    "position": "Domanda {position} di {total} · Allenamento",
+    "progress": "Avanzamento",
+    "right": "{right, plural, one {# giusta} other {# giuste}} su {total}"
+  },
+  "PracticeQuestion": {
+    "label": "Domanda {position} di {total}",
+    "loading": "Carico la domanda…",
+    "task": "Tema {task} · {label}",
+    "level": "Difficoltà: {level, select, easy {facile} medium {media} other {difficile}}",
+    "verdicts": {
+      "right": "Risposta giusta",
+      "wrong": "Risposta sbagliata",
+      "blank": "Senza risposta",
+      "pending": "Risposta in valutazione"
+    },
+    "confirm": "Conferma",
+    "retry": "Riprova",
+    "saving": "Salvo la risposta…",
+    "next": "Domanda successiva",
+    "finish": "Vedi il risultato",
+    "flag": "Segna come dubbia",
+    "flagged": "Dubbia: togli il segno",
+    "keys": "Da tastiera: numeri per rispondere, F per segnare come dubbia, Invio per confermare e andare avanti.",
+    "flashcards": "Troverai questa domanda anche nelle flashcard, quando concludi l'allenamento.",
+    "problems": {
+      "load": "La domanda non si apre. Controlla la connessione.",
+      "answer": "La risposta non è ancora salvata. Resta in questa pagina: non chiuderla e riprova.",
+      "flag": "Il segno non è stato salvato. Controlla la connessione e riprova.",
+      "end": "L'allenamento è ancora aperto. Controlla la connessione e riprova.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+      "earlierAnswer": "Avevi già risposto a questa domanda, forse da un'altra scheda o prima che cadesse la connessione: vale la prima risposta."
+    }
+  },
+  "FreePractice": {
+    "title": "Allenamento libero",
+    "text": "Scegli argomenti e quante domande. La spiegazione arriva subito dopo ogni risposta.",
+    "domains": "Argomenti (nessuno scelto: tutti)",
+    "domain": "{label} · {share, number, percent}",
+    "showTasks": "{chosen, plural, =0 {{count, plural, one {Scegli il tema ufficiale} other {Scegli argomenti più specifici (# temi ufficiali)}}} one {# tema ufficiale scelto: cambia} other {# temi ufficiali scelti: cambia}}",
+    "hideTasks": "Nascondi i temi ufficiali",
+    "questions": "{questions, plural, one {# domanda} other {# domande}}",
+    "length": "Quante domande",
+    "all": "Tutte ({count})",
+    "start": "Inizia l'allenamento",
+    "starting": "Preparo le domande…"
+  },
+  "StudyCards": {
+    "mistakes": {
+      "title": "Ripassa i tuoi errori",
+      "count": "{count, plural, one {# domanda} other {# domande}}",
+      "text": "Solo le domande che hai sbagliato. Escono dalla lista dopo due risposte giuste di fila.",
+      "none": "Quando sbagli una domanda la ritrovi qui, finché non rispondi giusto due volte di fila.",
+      "open": "Ripassa ora",
+      "starting": "Preparo le domande…"
+    },
+    "flashcards": {
+      "title": "Flashcard",
+      "count": "{count} per oggi",
+      "text": "Concetti chiave e le domande che hai sbagliato. Le carte che ricordi tornano tra qualche giorno, le altre subito.",
+      "open": "Apri le flashcard"
+    },
+    "rules": {
+      "title": "Regole da ricordare",
+      "text": "Tutte le regole pratiche in una pagina, con ricerca. Ideale da rileggere la sera prima dell'esame.",
+      "open": "Leggi le regole"
+    }
+  },
+  "WeakConcepts": {
+    "title": "Argomenti su cui sbagli di più",
+    "text": "Calcolati dalle tue risposte. Un allenamento mirato è il modo più rapido per migliorare. Arancione: sotto il riferimento del {share, number, percent}.",
+    "empty": "Per ora nessuno: un argomento compare qui dopo almeno 3 risposte, se qualcuna è sbagliata.",
+    "percent": "{share, number, percent} giuste",
+    "practice": "Allenati su {count, plural, one {# domanda} other {# domande}}",
+    "practiceLabel": "{concept}: allenati su {count, plural, one {# domanda} other {# domande}}"
+  },
+  "TodayPage": {
+    "title": "Oggi",
+    "signedOut": {
+      "title": "Serve un account",
+      "text": "Qui trovi cosa fare oggi, in base alla data d'esame e alle tue risposte, ma l'accesso non è ancora aperto. Nel frattempo puoi studiare nella versione attuale dell'app."
+    },
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi studiare nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale"
+  },
+  "TodayView": {
+    "title": "Ecco cosa fare oggi",
+    "openSession": "Finisci prima la sessione aperta qui sopra: poi ti proponiamo la prossima."
+  },
+  "SuggestedActivity": {
+    "text": {
+      "intro": "Cominciamo con {count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per capire da dove partire. Dopo ogni risposta trovi la spiegazione.",
+      "taskToSee": "{count, plural, one {# domanda} other {# domande}} sul tema <strong>{name}</strong>, quello che hai visto meno: {seen, plural, one {# domanda} other {# domande}} su {questions}. Dopo ogni risposta trovi la spiegazione.",
+      "taskToImprove": "{count, plural, one {# domanda} other {# domande}} sul tema <strong>{name}</strong>: ne hai viste abbastanza, ma le risposte giuste sono solo il {share, number, percent}. Dopo ogni risposta trovi la spiegazione.",
+      "exam": "Una simulazione completa: {count, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, come l'esame vero. In questa fase conta la resistenza: fanne una ogni due o tre giorni. Il timer parte subito e la correzione arriva alla fine.",
+      "mistakes": "{count, plural, one {# domanda che hai sbagliato} other {# domande che hai sbagliato}}, da ripassare. Escono dalla lista dopo due risposte giuste di fila.",
+      "flashcards": "Niente argomenti nuovi: {count, plural, one {ripassa la flashcard} other {ripassa le # flashcard}} di oggi e rileggi le regole da ricordare.",
+      "practice": "{count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per tenerti in allenamento. Dopo ogni risposta trovi la spiegazione.",
+      "rules": "Niente argomenti nuovi e niente errori da ripassare: rileggi le regole da ricordare."
+    },
+    "start": "Inizia · circa {time}",
+    "startExam": "Inizia la simulazione · {time}",
+    "starting": "Preparo le domande…",
+    "openFlashcards": "Apri le flashcard",
+    "choose": "Preferisco scegliere io",
+    "rules": "Leggi le regole",
+    "cover": "Vuoi chiudere il tema in una volta? Con {count, plural, one {# domanda} other {# domande}} arrivi al {seen, number, percent} visto; per dirlo coperto serve anche il {correct, number, percent} di risposte giuste.",
+    "stay": "Resta sul tema {code} · {count, plural, one {# domanda} other {# domande}}"
+  },
+  "ExamDate": {
+    "daysLeft": "Esame: <date></date> · {days, plural, =0 {è oggi} one {manca # giorno} other {mancano # giorni}}",
+    "none": "Non hai ancora una data d'esame",
+    "change": "Cambia",
+    "set": "Imposta la data"
+  },
+  "ExamDateDialog": {
+    "title": "Quando hai l'esame?",
+    "text": "Con la data dividiamo lo studio in tre fasi e ti diciamo ogni giorno cosa fare. Puoi cambiarla quando vuoi.",
+    "day": "Giorno dell'esame",
+    "save": "Salva",
+    "remove": "Togli la data",
+    "cancel": "Annulla",
+    "failed": "La data non è stata salvata. Controlla la connessione e riprova.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+  },
+  "ExamPassed": {
+    "title": "Com'è andato l'esame?",
+    "text": "La data che avevi scelto, <date></date>, è passata.",
+    "succeeded": "L'ho superato",
+    "newDate": "Ho una nuova data",
+    "next": {
+      "title": "Complimenti!",
+      "others": "Bel lavoro. Se vuoi continuare, scegli la prossima certificazione.",
+      "noOthers": "Bel lavoro. Per ora qui non ci sono altre certificazioni: puoi continuare a ripassare questa quando vuoi.",
+      "removeDate": "Togli la data d'esame",
+      "failed": "La data non è stata tolta. Controlla la connessione e riprova.",
+      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+    },
+    "noDate": "Non ancora, e non ho una nuova data"
+  },
+  "StudyPath": {
+    "title": "Il tuo percorso",
+    "coverage": {
+      "name": "Copri tutti gli argomenti",
+      "now": "Ora: copri tutti gli argomenti",
+      "days": "fino a {from} giorni prima"
+    },
+    "mocks": {
+      "name": "Simulazioni complete",
+      "now": "Ora: simulazioni complete",
+      "days": "da {to} a {from} giorni prima"
+    },
+    "consolidation": {
+      "name": "Ripasso finale",
+      "now": "Ora: ripasso finale",
+      "days": "gli ultimi {to} giorni"
+    },
+    "noDate": "Con una data d'esame ti diciamo in che fase sei."
+  },
+  "InBrief": {
+    "title": "In breve",
+    "count": "{count, number}",
+    "readiness": {
+      "title": "Preparazione",
+      "explain": "Cos'è la preparazione",
+      "outOf100": "{readiness}<small>/100</small>",
+      "text": "Stima da risposte giuste e argomenti coperti. Punta a {goal} prima dell'esame.",
+      "none": "Dopo la prima sessione qui vedi, da 0 a 100, quanto sei vicino all'esame.",
+      "explanation": "È una stima da 0 a 100. Per ogni argomento conta quante risposte sono giuste e quante domande hai affrontato; gli argomenti che pesano di più all'esame contano di più. Punta a {goal} prima dell'esame. Non è il voto che prenderai.",
+      "close": "Ho capito"
+    },
+    "mistakes": {
+      "title": "Errori da ripassare",
+      "text": "Una domanda sparisce da qui dopo due risposte giuste di fila.",
+      "none": "Nessun errore da ripassare. Quando sbagli una domanda la ritrovi qui.",
+      "open": "Ripassa gli errori",
+      "starting": "Preparo le domande…"
+    },
+    "flashcards": {
+      "title": "Flashcard di oggi",
+      "text": "Pochi minuti al giorno: quelle che ricordi tornano tra qualche giorno, le altre subito.",
+      "none": "Per oggi non ce ne sono da ripassare.",
+      "open": "Apri le flashcard"
+    }
+  },
+  "DoneToday": {
+    "title": "Oggi hai fatto",
+    "none": "Ancora niente. Quando finisci una sessione, qui vedi com'è andata tema per tema.",
+    "sessions": "{count, plural, one {# sessione} other {# sessioni}}",
+    "questions": "{count, plural, one {# domanda} other {# domande}}",
+    "correct": "{share, number, percent} giuste",
+    "pending": "in valutazione",
+    "history": "Vedi l'attività dei giorni scorsi"
+  },
+  "MockExamInvite": {
+    "title": "Prova l'esame vero",
+    "text": "{questions, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, correzione solo alla fine.",
+    "last": "Ultima simulazione: {share, number, percent}, {days, plural, =0 {oggi} =1 {ieri} other {# giorni fa}}.",
+    "lastPending": "Ultima simulazione: in valutazione, {days, plural, =0 {oggi} =1 {ieri} other {# giorni fa}}.",
+    "open": "Vai alla simulazione"
+  },
+  "ProgressLoader": {
+    "loading": "Carico i progressi…",
+    "failed": "I progressi non si aprono. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "retry": "Riprova",
+    "outdated": "Quello che vedi qui sotto può non essere aggiornato. Controlla la connessione."
+  }
+}

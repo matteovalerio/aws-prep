@@ -21,8 +21,8 @@ const candidate = (id: string, extra: Partial<Candidate> = {}): Candidate => ({
 const many = (count: number, prefix: string, extra?: Partial<Candidate>): Candidate[] =>
   Array.from({ length: count }, (_, i) => candidate(`${prefix}${i}`, extra));
 
-const missed = { seen: 1, lapses: 1, streak: 0 };
-const known = { seen: 1, lapses: 0, streak: 1 };
+const missed = { seen: 1, correct: 0, lapses: 1, streak: 0 };
+const known = { seen: 1, correct: 1, lapses: 0, streak: 1 };
 const noHistory: StudyHistory = new Map();
 
 const idsOf = (questions: Candidate[]): string[] => questions.map(q => q.id).sort();
@@ -131,8 +131,8 @@ it("a review of mistakes has every question not yet mastered", () => {
   const history: StudyHistory = new Map([
     ["n0", missed],
     ["n1", known],
-    ["n2", { seen: 2, lapses: 1, streak: 1 }],
-    ["n3", { seen: 3, lapses: 1, streak: 2 }],
+    ["n2", { seen: 2, correct: 1, lapses: 1, streak: 1 }],
+    ["n3", { seen: 3, correct: 2, lapses: 1, streak: 2 }],
   ]);
   const request = { kind: "mistakes", certificationId } as const;
   expect(idsOf(chooseQuestions(request, many(6, "n"), DOMAINS, history))).toEqual(["n0", "n2"]);

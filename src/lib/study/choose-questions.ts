@@ -16,9 +16,9 @@ interface DomainWeight {
   weight: number;
 }
 
-const INTRO_LENGTH = 10;
+export const INTRO_LENGTH = 10;
 /** Share of its questions to see before a task counts as covered. */
-const COVERED_SHARE = 0.7;
+export const COVERED_SHARE = 0.7;
 const MIN_COVERAGE_LENGTH = 5;
 
 /** The questions of a new session, in the order to show them. Empty if none fits. */
@@ -65,11 +65,14 @@ function byPriority<Q extends Candidate>(questions: Q[], history: StudyHistory):
   );
 }
 
+/** Questions it takes to call a task covered, if the answers are right. */
+export const coverageLength = (questions: number, seen: number): number =>
+  Math.max(MIN_COVERAGE_LENGTH, Math.ceil(questions * COVERED_SHARE) - seen);
+
 function chooseForCoverage<Q extends Candidate>(questions: Q[], history: StudyHistory): Q[] {
   const unseen = questions.filter(q => !history.has(q.id));
   const seen = questions.filter(q => history.has(q.id));
-  const missing = Math.ceil(questions.length * COVERED_SHARE) - seen.length;
-  const length = Math.max(MIN_COVERAGE_LENGTH, missing);
+  const length = coverageLength(questions.length, seen.length);
   return shuffle([...shuffle(unseen), ...byPriority(seen, history)].slice(0, length));
 }
 

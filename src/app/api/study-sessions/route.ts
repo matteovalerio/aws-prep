@@ -1,8 +1,19 @@
+import { z } from "zod";
+import { certificationId } from "@/lib/certification-id";
 import { sessionRequest } from "@/lib/study/session";
-import { apiRoute, readJson } from "@/server/api";
+import { apiRoute, readJson, readQuery } from "@/server/api";
 import { requireUser } from "@/server/auth/current-user";
 import { getDatabase } from "@/server/db/client";
+import { listSessions } from "@/server/study/results";
 import { createSession } from "@/server/study/sessions";
+
+const query = z.object({ certificationId });
+
+export const GET = apiRoute(async request => {
+  const user = await requireUser(request.headers);
+  const wanted = readQuery(request, query);
+  return listSessions(getDatabase(), user.id, wanted.certificationId);
+});
 
 export const POST = apiRoute(async request => {
   const user = await requireUser(request.headers);

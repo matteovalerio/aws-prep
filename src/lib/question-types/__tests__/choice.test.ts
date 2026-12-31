@@ -56,7 +56,7 @@ describe("multiple-choice", () => {
 });
 
 describe("what the learner sees and answers", () => {
-  const { forLearner, answerSchema, answerForLearner, isCorrect } =
+  const { forLearner, answerSchema, answerForLearner, solutionForLearner, grade } =
     questionTypes["multiple-choice"]!;
   const content = {
     pick: 2,
@@ -89,10 +89,19 @@ describe("what the learner sees and answers", () => {
     expect(answerSchema(content, order).safeParse(input).success).toBe(false);
   });
 
-  it("is correct only with all the right options", () => {
-    const solution = { correct: ["a", "b"] };
-    expect(isCorrect(solution, ["b", "a"])).toBe(true);
-    expect(isCorrect(solution, ["a"])).toBe(false);
-    expect(isCorrect(solution, ["a", "c"])).toBe(false);
+  it("gives the solution with the same ids as the options", () => {
+    expect(solutionForLearner({ correct: ["a", "b"] }, order)).toEqual({ correct: ["2", "3"] });
   });
+
+  it("gives the point only with all the right options", () => {
+    const solution = { correct: ["a", "b"] };
+    expect(grade(solution, ["b", "a"])).toBe(1);
+    expect(grade(solution, ["a"])).toBe(0);
+    expect(grade(solution, ["a", "c"])).toBe(0);
+  });
+});
+
+it("gives the text of the right options for a flashcard", () => {
+  const { solutionTexts } = questionTypes["multiple-choice"]!;
+  expect(solutionTexts(multiple.content, multiple.solution)).toEqual(["Amazon S3", "Amazon EBS"]);
 });
