@@ -4,7 +4,7 @@ import { dayIn, daysBetween } from "./days";
 import type { SessionSummary, StudyAnswer } from "./results";
 
 /** From the first to the last. Each applies while at least `from` days remain. */
-const PHASES = [
+export const PHASES = [
   { id: "coverage", from: 25 },
   { id: "mocks", from: 11 },
   { id: "consolidation", from: 0 },
@@ -30,6 +30,8 @@ export interface ExamDay {
 }
 
 export interface StudyPlan {
+  /** "2027-01-21" */
+  examDay: string;
   /** Negative once the exam day has passed. */
   daysLeft: number;
   phase: (typeof PHASES)[number]["id"];
@@ -70,6 +72,7 @@ export function planStudy(input: PlanInput): StudyPlan {
   const lastMock = sessions.find(s => s.kind === "exam");
 
   return {
+    examDay: exam.day,
     daysLeft,
     phase: (PHASES.find(p => daysLeft >= p.from) ?? PHASES[PHASES.length - 1]).id,
     tasksCovered: tasks.filter(t => t.covered).length,

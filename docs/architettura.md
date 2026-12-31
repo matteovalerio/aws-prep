@@ -270,9 +270,14 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
 - Un allenamento, di qualunque tipo, è in `study/<sessione>/run` e il suo risultato in
   `study/<sessione>`. Lo si avvia con `useStartPractice`.
 - Le flashcard sono in `study/flashcards`, senza intestazione, e le regole da ricordare in
-  `study/rules`. Senza accesso, o se la certificazione non è nel database, portano a Studia.
-- Progressi legge i dati dal browser e non dalla pagina: solo il browser conosce il fuso
-  orario, che decide a quale giorno appartiene una risposta.
+  `study/rules`. Se la certificazione non è nel database, portano a Studia.
+- Le schermate di accesso stanno fuori da `/app`, in `src/app/(app)/sign-in/`: il loro
+  indirizzo è già quello definitivo. Come richiedere l'accesso in una pagina è scritto in
+  [accesso.md](accesso.md#schermate).
+- Oggi e Progressi leggono i dati dal browser e non dalla pagina (`ProgressLoader`): solo il
+  browser conosce il fuso orario, che decide a quale giorno appartiene una risposta.
+- Cosa proporre in Oggi lo decide `suggestToday` in `src/lib/study/suggestion.ts`, dalla fase
+  del piano e dalle risposte. I componenti sono in `src/app/(app)/today/`.
 - L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
   vecchia interfaccia. Passerà al database quando le domande saranno importate in
   produzione.
@@ -309,7 +314,7 @@ certificazione che oggi fa `/app` (`route.ts`) servirà lì, per chi è già ent
   viene generata.
 - La scelta del tema è salvata nel browser (`src/ui/theme.ts`), con gli stessi
   valori della preferenza dell'account. Va salvata anche lì, con
-  `PATCH /api/preferences`, quando ci sarà la schermata di accesso.
+  `PATCH /api/preferences`, con la schermata Profilo.
 
 ### Testi e lingue della nuova interfaccia
 

@@ -1,3 +1,4 @@
+import { signInAgain } from "../sign-in-again";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
@@ -57,7 +58,7 @@ function ProblemDialog({ problem, onClose }: { problem: Problem; onClose: () => 
   if (typeof problem === "string") {
     return (
       <Dialog title={t("title")} onClose={onClose}>
-        <p className="text-ink-soft">{t(problem)}</p>
+        <p className="text-ink-soft">{t.rich(problem, signInAgain)}</p>
         <div className="flex justify-end">
           <Button onClick={onClose}>{t("close")}</Button>
         </div>

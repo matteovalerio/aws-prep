@@ -1,3 +1,4 @@
+import { signInAgain } from "../sign-in-again";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
@@ -111,7 +112,9 @@ export function ReportDialog({
           {t("notify")}
         </label>
         <p role="alert" className="text-small text-on-warning-soft empty:hidden">
-          {request !== "idle" && request !== "sending" && t(`problems.${request}`)}
+          {request !== "idle" &&
+            request !== "sending" &&
+            t.rich(`problems.${request}`, signInAgain)}
         </p>
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="neutral" onClick={onClose}>

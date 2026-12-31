@@ -33,13 +33,14 @@
   "SectionPlaceholder": {
     "title": "This section is being built",
     "purpose": {
-      "today": "Here you will find what to do today, based on your exam date and your answers.",
       "profile": "Here you will manage your account, exam date and certifications."
     },
     "useOld": "In the meantime, everything still works in the current version of the app.",
     "openOld": "Open the current version"
   },
   "ProfilePage": {
+    "account": "Account",
+    "saved": "Your progress is saved in your account, on every device.",
     "appearance": "Appearance"
   },
   "ExamSize": {
@@ -50,10 +51,6 @@
   "ExamPage": {
     "title": "Mock exam",
     "intro": "Like the real exam: questions weighted by topic, against the clock, and no corrections until you submit.",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Mock exams here are saved in your account, but sign-in is not open yet. In the meantime you can take them in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on their way",
       "text": "The questions of this certification are not available here yet. In the meantime you can take mock exams in the current version of the app."
@@ -150,7 +147,7 @@
     "positionAndTask": "Question {position} · Task {task}",
     "loading": "Loading the correction…",
     "failed": "The correction does not open. Check your connection.",
-    "signedOut": "You are signed out. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "retry": "Try again",
     "practice": "Practice {concept} · {count, plural, one {# question} other {# questions}}"
   },
@@ -296,7 +293,7 @@
     "problems": {
       "load": "The cards do not open. Check your connection.",
       "save": "Rating not saved. Check your connection and choose again.",
-      "signedOut": "You are signed out. Sign in again, then retry."
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
     }
   },
   "Flashcard": {
@@ -346,22 +343,19 @@
     "none": "No rule found. Try another word or all topics.",
     "otherRules": "Other rules",
     "failed": "The search did not work. Check your connection.",
-    "signedOut": "You are signed out. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "retry": "Try again",
     "searching": "Searching…"
   },
   "StudyPage": {
     "title": "Study",
     "intro": "Four ways to study: choose the topics yourself, review your mistakes, use the flashcards or read the rules again.",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Here your practice is saved in your account, but sign-in is not open yet. In the meantime you can practice in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on the way",
       "text": "The questions of this certification are not available here yet. In the meantime you can practice in the current version of the app."
     },
-    "openOld": "Open the current version"
+    "openOld": "Open the current version",
+    "whereToStart": "If you don't know where to start, go back to <today>Today</today>: we choose for you."
   },
   "SessionRow": {
     "open": "Review",
@@ -371,10 +365,6 @@
   "ProgressPage": {
     "title": "Progress",
     "intro": "Where you are strong, where you are not, and whether you are on track for the exam date.",
-    "signedOut": {
-      "title": "You need an account",
-      "text": "Here your progress is saved in your account, but sign-in is not open yet. What you have done so far is in the current version of the app."
-    },
     "notReady": {
       "title": "Questions on the way",
       "text": "The questions of this certification are not available here yet. Your progress is in the current version of the app."
@@ -382,10 +372,6 @@
     "openOld": "Open the current version"
   },
   "ProgressView": {
-    "loading": "Loading your progress…",
-    "failed": "Your progress does not open. Check your connection.",
-    "signedOut": "You are signed out. Sign in again, then retry.",
-    "retry": "Try again",
     "empty": {
       "title": "No data yet",
       "text": "After your first session you see here how ready you are, topic by topic. Progress made in the current version of the app stays there for now.",
@@ -492,7 +478,7 @@
       "failed": "The report was not sent. Check your connection and try again.",
       "alreadyReported": "You have already reported this problem: your report is waiting to be reviewed.",
       "tooMany": "You have sent many reports in a short time. Try again in an hour.",
-      "signedOut": "Your sign-in has expired. Sign in again, then retry."
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
     },
     "sent": {
       "title": "Report sent",
@@ -502,12 +488,12 @@
     "close": "Close"
   },
   "StartPractice": {
-    "title": "Practice did not start",
+    "title": "The session did not start",
     "openTitle": "You already have an open session",
-    "openExam": "A mock exam is in progress. To start practicing, submit it or quit it first.",
+    "openExam": "A mock exam is in progress. To start another session, submit it or quit it first.",
     "openPractice": "You have a practice session to finish. Resume it, or use “Save and exit” to end it and then start another.",
     "failed": "Check your connection and try again.",
-    "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
     "noQuestions": "These questions are no longer available.",
     "resume": "Resume",
     "close": "Close"
@@ -555,7 +541,7 @@
       "answer": "The answer is not saved yet. It stays on this page: do not close it, and try again.",
       "flag": "The flag was not saved. Check your connection and try again.",
       "end": "The practice session is still open. Check your connection and try again.",
-      "signedOut": "Your sign-in has expired. Sign in again, then retry.",
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
       "earlierAnswer": "You had already answered this question, perhaps in another tab or before the connection dropped: the first answer counts."
     }
   },
@@ -600,5 +586,193 @@
     "percent": "{share, number, percent} right",
     "practice": "Practice {count, plural, one {# question} other {# questions}}",
     "practiceLabel": "{concept}: practice {count, plural, one {# question} other {# questions}}"
+  },
+  "TodayPage": {
+    "title": "Today",
+    "notReady": {
+      "title": "Questions on the way",
+      "text": "The questions of this certification are not available here yet. In the meantime you can study in the current version of the app."
+    },
+    "openOld": "Open the current version"
+  },
+  "TodayView": {
+    "title": "Here is what to do today",
+    "openSession": "Finish the open session above first: then we suggest the next one."
+  },
+  "SuggestedActivity": {
+    "text": {
+      "intro": "Let's begin with {count, plural, one {# question} other {# questions}} on every topic, to see where to start from. After each answer you find the explanation.",
+      "taskToSee": "{count, plural, one {# question} other {# questions}} on task <strong>{name}</strong>, the one you have seen the least: {seen, plural, one {# question} other {# questions}} out of {questions}. After each answer you find the explanation.",
+      "taskToImprove": "{count, plural, one {# question} other {# questions}} on task <strong>{name}</strong>: you have seen enough of them, but only {share, number, percent} of your answers are right. After each answer you find the explanation.",
+      "exam": "A full mock exam: {count, plural, one {# question} other {# questions}} in {minutes, plural, one {# minute} other {# minutes}}, like the real one. In this phase stamina matters: take one every two or three days. The timer starts at once and the corrections come at the end.",
+      "mistakes": "{count, plural, one {# question you got wrong} other {# questions you got wrong}}, to review. They leave the list after two right answers in a row.",
+      "flashcards": "No new topics: review {count, plural, one {today's flashcard} other {today's # flashcards}} and read the rules to remember again.",
+      "practice": "{count, plural, one {# question} other {# questions}} on every topic, to stay in shape. After each answer you find the explanation.",
+      "rules": "No new topics and no mistakes to review: read the rules to remember again."
+    },
+    "start": "Start · about {time}",
+    "startExam": "Start the mock exam · {time}",
+    "starting": "Preparing the questions…",
+    "openFlashcards": "Open the flashcards",
+    "choose": "I'd rather choose",
+    "rules": "Read the rules",
+    "cover": "Do you want to finish the task in one go? With {count, plural, one {# question} other {# questions}} you get to {seen, number, percent} seen; to call it covered you also need {correct, number, percent} right answers.",
+    "stay": "Stay on task {code} · {count, plural, one {# question} other {# questions}}"
+  },
+  "ExamDate": {
+    "daysLeft": "Exam: <date></date> · {days, plural, =0 {it is today} one {# day left} other {# days left}}",
+    "none": "You have no exam date yet",
+    "change": "Change",
+    "set": "Set the date"
+  },
+  "ExamDateDialog": {
+    "title": "When is your exam?",
+    "text": "With the date we split your study into three phases and tell you what to do each day. You can change it whenever you want.",
+    "day": "Day of the exam",
+    "save": "Save",
+    "remove": "Remove the date",
+    "cancel": "Cancel",
+    "failed": "The date was not saved. Check your connection and try again.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
+  },
+  "ExamPassed": {
+    "title": "How did the exam go?",
+    "text": "The date you had chosen, <date></date>, has passed.",
+    "succeeded": "I passed",
+    "newDate": "I have a new date",
+    "next": {
+      "title": "Congratulations!",
+      "others": "Well done. If you want to go on, choose your next certification.",
+      "noOthers": "Well done. There are no other certifications here for now: you can keep reviewing this one whenever you want.",
+      "removeDate": "Remove the exam date",
+      "failed": "The date was not removed. Check your connection and try again.",
+      "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here."
+    },
+    "noDate": "Not yet, and I have no new date"
+  },
+  "StudyPath": {
+    "title": "Your path",
+    "coverage": {
+      "name": "Cover every topic",
+      "now": "Now: cover every topic",
+      "days": "up to {from} days before"
+    },
+    "mocks": {
+      "name": "Full mock exams",
+      "now": "Now: full mock exams",
+      "days": "from {to} to {from} days before"
+    },
+    "consolidation": {
+      "name": "Final review",
+      "now": "Now: final review",
+      "days": "the last {to} days"
+    },
+    "noDate": "With an exam date we tell you which phase you are in."
+  },
+  "InBrief": {
+    "title": "In brief",
+    "count": "{count, number}",
+    "readiness": {
+      "title": "Readiness",
+      "explain": "What readiness is",
+      "outOf100": "{readiness}<small>/100</small>",
+      "text": "Estimated from right answers and topics covered. Aim for {goal} before the exam.",
+      "none": "After your first session you see here, from 0 to 100, how close you are to the exam.",
+      "explanation": "It is an estimate from 0 to 100. For each topic it counts how many answers are right and how many questions you have faced; topics that weigh more in the exam count more. Aim for {goal} before the exam. It is not the score you will get.",
+      "close": "Got it"
+    },
+    "mistakes": {
+      "title": "Mistakes to review",
+      "text": "A question leaves this list after two right answers in a row.",
+      "none": "No mistakes to review. When you get a question wrong you find it here.",
+      "open": "Review the mistakes",
+      "starting": "Preparing the questions…"
+    },
+    "flashcards": {
+      "title": "Today's flashcards",
+      "text": "A few minutes a day: the ones you remember come back in a few days, the others at once.",
+      "none": "There are none to review today.",
+      "open": "Open the flashcards"
+    }
+  },
+  "DoneToday": {
+    "title": "What you did today",
+    "none": "Nothing yet. When you finish a session you see here how it went, task by task.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "correct": "{share, number, percent} right",
+    "pending": "being evaluated",
+    "history": "See your activity of the past days"
+  },
+  "MockExamInvite": {
+    "title": "Try the real exam",
+    "text": "{questions, plural, one {# question} other {# questions}} in {minutes, plural, one {# minute} other {# minutes}}, corrections only at the end.",
+    "last": "Last mock exam: {share, number, percent}, {days, plural, =0 {today} =1 {yesterday} other {# days ago}}.",
+    "lastPending": "Last mock exam: being evaluated, {days, plural, =0 {today} =1 {yesterday} other {# days ago}}.",
+    "open": "Go to the mock exam"
+  },
+  "ProgressLoader": {
+    "loading": "Loading your progress…",
+    "failed": "Your progress does not open. Check your connection.",
+    "signedOut": "Your sign-in has expired. <signIn>Sign in again</signIn> in another tab, then retry here.",
+    "retry": "Try again",
+    "outdated": "What you see below may be out of date. Check your connection."
+  },
+  "SignInPage": {
+    "title": "Sign in"
+  },
+  "EmailForm": {
+    "start": {
+      "title": "Sign in or create an account",
+      "text": "We email you a link. No password to remember: if it is your first time, the account is created for you.",
+      "send": "Send me the link"
+    },
+    "linkFailed": {
+      "title": "This link no longer works",
+      "text": "It has expired or was already used. Ask for a new one: your progress is safe.",
+      "send": "Send me a new link"
+    },
+    "email": "Your email",
+    "placeholder": "name@example.com",
+    "sending": "Sending the link…",
+    "oldVersion": "Don't want an account? Use the <old>current version of the app</old>."
+  },
+  "CheckMail": {
+    "title": "Check your email",
+    "text": "We sent a link to <strong>{email}</strong>. Open it on this device: it works once, for 15 minutes.",
+    "notFound": "Can't find it? Look in your spam folder.",
+    "wait": "You can ask for another one in {seconds, plural, one {# second} other {# seconds}}.",
+    "askAgain": "If it does not arrive, ask for another one.",
+    "sendAgain": "Send again",
+    "sending": "Sending the link…",
+    "sentAgain": "We sent you a new link.",
+    "changeEmail": "Change email"
+  },
+  "LinkProblem": {
+    "invalidEmail": "Check the address: it looks incomplete or wrong.",
+    "tooMany": "You asked for too many links in a row. Wait a minute and try again.",
+    "unavailable": "We cannot send emails right now. Try again later.",
+    "failed": "The link was not sent. Check your connection and try again."
+  },
+  "ConfirmSignInPage": {
+    "title": "Almost there",
+    "text": "Press the button to enter with your account."
+  },
+  "ConfirmForm": {
+    "enter": "Enter",
+    "entering": "Entering…",
+    "tooMany": "Too many attempts in a row. Wait a minute and press again: the link still works.",
+    "failed": "We could not sign you in. Check your connection and try again."
+  },
+  "SignInEmail": {
+    "subject": "Your link to sign in to CertPrep",
+    "title": "Sign in to CertPrep",
+    "text": "Open this link on the device you want to study with. It works once, for 15 minutes.",
+    "button": "Sign in",
+    "ignore": "Didn't ask to sign in? Ignore this email: without the link nobody can use your account."
+  },
+  "SignOut": {
+    "signOut": "Sign out",
+    "failed": "You are still signed in. Check your connection and try again."
   }
 }

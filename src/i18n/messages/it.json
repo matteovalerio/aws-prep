@@ -33,13 +33,14 @@
   "SectionPlaceholder": {
     "title": "Questa sezione è in costruzione",
     "purpose": {
-      "today": "Qui troverai cosa fare oggi, in base alla data d'esame e alle tue risposte.",
       "profile": "Qui gestirai account, data d'esame e certificazioni."
     },
     "useOld": "Nel frattempo tutto funziona ancora nella versione attuale dell'app.",
     "openOld": "Apri la versione attuale"
   },
   "ProfilePage": {
+    "account": "Account",
+    "saved": "I progressi si salvano nel tuo account, su tutti i dispositivi.",
     "appearance": "Aspetto"
   },
   "ExamSize": {
@@ -50,10 +51,6 @@
   "ExamPage": {
     "title": "Simulazione d'esame",
     "intro": "Come l'esame vero: domande pesate per argomento, a tempo, e nessuna correzione fino alla consegna.",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui le simulazioni si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farle nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi fare le simulazioni nella versione attuale dell'app."
@@ -150,7 +147,7 @@
     "positionAndTask": "Domanda {position} · Tema {task}",
     "loading": "Carico la correzione…",
     "failed": "La correzione non si apre. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "retry": "Riprova",
     "practice": "Allenati su {concept} · {count, plural, one {# domanda} other {# domande}}"
   },
@@ -296,7 +293,7 @@
     "problems": {
       "load": "Le carte non si aprono. Controlla la connessione.",
       "save": "Valutazione non salvata. Controlla la connessione e scegli di nuovo.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
     }
   },
   "Flashcard": {
@@ -346,22 +343,19 @@
     "none": "Nessuna regola trovata. Prova con un'altra parola o con tutti gli argomenti.",
     "otherRules": "Altre regole",
     "failed": "La ricerca non è riuscita. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "retry": "Riprova",
     "searching": "Cerco…"
   },
   "StudyPage": {
     "title": "Studia",
     "intro": "Quattro modi di studiare: scegli tu gli argomenti, ripassa gli errori, usa le flashcard o rileggi le regole.",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui gli allenamenti si salvano nel tuo account, ma l'accesso non è ancora aperto. Nel frattempo puoi farli nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi allenarti nella versione attuale dell'app."
     },
-    "openOld": "Apri la versione attuale"
+    "openOld": "Apri la versione attuale",
+    "whereToStart": "Se non sai da dove partire, torna su <today>Oggi</today>: lo scegliamo noi."
   },
   "SessionRow": {
     "open": "Rivedi",
@@ -371,10 +365,6 @@
   "ProgressPage": {
     "title": "Progressi",
     "intro": "Dove sei forte, dove no, e se sei in linea con la data dell'esame.",
-    "signedOut": {
-      "title": "Serve un account",
-      "text": "Qui i progressi si salvano nel tuo account, ma l'accesso non è ancora aperto. Quelli fatti finora sono nella versione attuale dell'app."
-    },
     "notReady": {
       "title": "Domande in arrivo",
       "text": "Le domande di questa certificazione non sono ancora disponibili qui. I tuoi progressi sono nella versione attuale dell'app."
@@ -382,10 +372,6 @@
     "openOld": "Apri la versione attuale"
   },
   "ProgressView": {
-    "loading": "Carico i progressi…",
-    "failed": "I progressi non si aprono. Controlla la connessione.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
-    "retry": "Riprova",
     "empty": {
       "title": "Ancora nessun dato",
       "text": "Dopo la prima sessione qui vedi quanto sei preparato, argomento per argomento. I progressi fatti nella versione attuale dell'app per ora restano lì.",
@@ -492,7 +478,7 @@
       "failed": "La segnalazione non è partita. Controlla la connessione e riprova.",
       "alreadyReported": "Hai già segnalato questo problema: la tua segnalazione è in attesa di essere valutata.",
       "tooMany": "Hai inviato molte segnalazioni in poco tempo. Riprova tra un'ora.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova."
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
     },
     "sent": {
       "title": "Segnalazione inviata",
@@ -502,12 +488,12 @@
     "close": "Chiudi"
   },
   "StartPractice": {
-    "title": "L'allenamento non è partito",
+    "title": "La sessione non è partita",
     "openTitle": "Hai già una sessione aperta",
-    "openExam": "C'è una simulazione in corso. Per iniziare un allenamento devi prima consegnarla o uscirne.",
-    "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziane un altro.",
+    "openExam": "C'è una simulazione in corso. Per iniziare un'altra sessione devi prima consegnarla o uscirne.",
+    "openPractice": "C'è un allenamento da finire. Riprendilo, oppure usa «Salva ed esci» per concluderlo e poi iniziare un'altra sessione.",
     "failed": "Controlla la connessione e riprova.",
-    "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
     "noQuestions": "Queste domande non sono più disponibili.",
     "resume": "Riprendi",
     "close": "Chiudi"
@@ -555,7 +541,7 @@
       "answer": "La risposta non è ancora salvata. Resta in questa pagina: non chiuderla e riprova.",
       "flag": "Il segno non è stato salvato. Controlla la connessione e riprova.",
       "end": "L'allenamento è ancora aperto. Controlla la connessione e riprova.",
-      "signedOut": "Il tuo accesso è scaduto. Accedi di nuovo, poi riprova.",
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
       "earlierAnswer": "Avevi già risposto a questa domanda, forse da un'altra scheda o prima che cadesse la connessione: vale la prima risposta."
     }
   },
@@ -600,5 +586,193 @@
     "percent": "{share, number, percent} giuste",
     "practice": "Allenati su {count, plural, one {# domanda} other {# domande}}",
     "practiceLabel": "{concept}: allenati su {count, plural, one {# domanda} other {# domande}}"
+  },
+  "TodayPage": {
+    "title": "Oggi",
+    "notReady": {
+      "title": "Domande in arrivo",
+      "text": "Le domande di questa certificazione non sono ancora disponibili qui. Nel frattempo puoi studiare nella versione attuale dell'app."
+    },
+    "openOld": "Apri la versione attuale"
+  },
+  "TodayView": {
+    "title": "Ecco cosa fare oggi",
+    "openSession": "Finisci prima la sessione aperta qui sopra: poi ti proponiamo la prossima."
+  },
+  "SuggestedActivity": {
+    "text": {
+      "intro": "Cominciamo con {count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per capire da dove partire. Dopo ogni risposta trovi la spiegazione.",
+      "taskToSee": "{count, plural, one {# domanda} other {# domande}} sul tema <strong>{name}</strong>, quello che hai visto meno: {seen, plural, one {# domanda} other {# domande}} su {questions}. Dopo ogni risposta trovi la spiegazione.",
+      "taskToImprove": "{count, plural, one {# domanda} other {# domande}} sul tema <strong>{name}</strong>: ne hai viste abbastanza, ma le risposte giuste sono solo il {share, number, percent}. Dopo ogni risposta trovi la spiegazione.",
+      "exam": "Una simulazione completa: {count, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, come l'esame vero. In questa fase conta la resistenza: fanne una ogni due o tre giorni. Il timer parte subito e la correzione arriva alla fine.",
+      "mistakes": "{count, plural, one {# domanda che hai sbagliato} other {# domande che hai sbagliato}}, da ripassare. Escono dalla lista dopo due risposte giuste di fila.",
+      "flashcards": "Niente argomenti nuovi: {count, plural, one {ripassa la flashcard} other {ripassa le # flashcard}} di oggi e rileggi le regole da ricordare.",
+      "practice": "{count, plural, one {# domanda} other {# domande}} su tutti gli argomenti, per tenerti in allenamento. Dopo ogni risposta trovi la spiegazione.",
+      "rules": "Niente argomenti nuovi e niente errori da ripassare: rileggi le regole da ricordare."
+    },
+    "start": "Inizia · circa {time}",
+    "startExam": "Inizia la simulazione · {time}",
+    "starting": "Preparo le domande…",
+    "openFlashcards": "Apri le flashcard",
+    "choose": "Preferisco scegliere io",
+    "rules": "Leggi le regole",
+    "cover": "Vuoi chiudere il tema in una volta? Con {count, plural, one {# domanda} other {# domande}} arrivi al {seen, number, percent} visto; per dirlo coperto serve anche il {correct, number, percent} di risposte giuste.",
+    "stay": "Resta sul tema {code} · {count, plural, one {# domanda} other {# domande}}"
+  },
+  "ExamDate": {
+    "daysLeft": "Esame: <date></date> · {days, plural, =0 {è oggi} one {manca # giorno} other {mancano # giorni}}",
+    "none": "Non hai ancora una data d'esame",
+    "change": "Cambia",
+    "set": "Imposta la data"
+  },
+  "ExamDateDialog": {
+    "title": "Quando hai l'esame?",
+    "text": "Con la data dividiamo lo studio in tre fasi e ti diciamo ogni giorno cosa fare. Puoi cambiarla quando vuoi.",
+    "day": "Giorno dell'esame",
+    "save": "Salva",
+    "remove": "Togli la data",
+    "cancel": "Annulla",
+    "failed": "La data non è stata salvata. Controlla la connessione e riprova.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
+  },
+  "ExamPassed": {
+    "title": "Com'è andato l'esame?",
+    "text": "La data che avevi scelto, <date></date>, è passata.",
+    "succeeded": "L'ho superato",
+    "newDate": "Ho una nuova data",
+    "next": {
+      "title": "Complimenti!",
+      "others": "Bel lavoro. Se vuoi continuare, scegli la prossima certificazione.",
+      "noOthers": "Bel lavoro. Per ora qui non ci sono altre certificazioni: puoi continuare a ripassare questa quando vuoi.",
+      "removeDate": "Togli la data d'esame",
+      "failed": "La data non è stata tolta. Controlla la connessione e riprova.",
+      "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui."
+    },
+    "noDate": "Non ancora, e non ho una nuova data"
+  },
+  "StudyPath": {
+    "title": "Il tuo percorso",
+    "coverage": {
+      "name": "Copri tutti gli argomenti",
+      "now": "Ora: copri tutti gli argomenti",
+      "days": "fino a {from} giorni prima"
+    },
+    "mocks": {
+      "name": "Simulazioni complete",
+      "now": "Ora: simulazioni complete",
+      "days": "da {to} a {from} giorni prima"
+    },
+    "consolidation": {
+      "name": "Ripasso finale",
+      "now": "Ora: ripasso finale",
+      "days": "gli ultimi {to} giorni"
+    },
+    "noDate": "Con una data d'esame ti diciamo in che fase sei."
+  },
+  "InBrief": {
+    "title": "In breve",
+    "count": "{count, number}",
+    "readiness": {
+      "title": "Preparazione",
+      "explain": "Cos'è la preparazione",
+      "outOf100": "{readiness}<small>/100</small>",
+      "text": "Stima da risposte giuste e argomenti coperti. Punta a {goal} prima dell'esame.",
+      "none": "Dopo la prima sessione qui vedi, da 0 a 100, quanto sei vicino all'esame.",
+      "explanation": "È una stima da 0 a 100. Per ogni argomento conta quante risposte sono giuste e quante domande hai affrontato; gli argomenti che pesano di più all'esame contano di più. Punta a {goal} prima dell'esame. Non è il voto che prenderai.",
+      "close": "Ho capito"
+    },
+    "mistakes": {
+      "title": "Errori da ripassare",
+      "text": "Una domanda sparisce da qui dopo due risposte giuste di fila.",
+      "none": "Nessun errore da ripassare. Quando sbagli una domanda la ritrovi qui.",
+      "open": "Ripassa gli errori",
+      "starting": "Preparo le domande…"
+    },
+    "flashcards": {
+      "title": "Flashcard di oggi",
+      "text": "Pochi minuti al giorno: quelle che ricordi tornano tra qualche giorno, le altre subito.",
+      "none": "Per oggi non ce ne sono da ripassare.",
+      "open": "Apri le flashcard"
+    }
+  },
+  "DoneToday": {
+    "title": "Oggi hai fatto",
+    "none": "Ancora niente. Quando finisci una sessione, qui vedi com'è andata tema per tema.",
+    "sessions": "{count, plural, one {# sessione} other {# sessioni}}",
+    "questions": "{count, plural, one {# domanda} other {# domande}}",
+    "correct": "{share, number, percent} giuste",
+    "pending": "in valutazione",
+    "history": "Vedi l'attività dei giorni scorsi"
+  },
+  "MockExamInvite": {
+    "title": "Prova l'esame vero",
+    "text": "{questions, plural, one {# domanda} other {# domande}} in {minutes, plural, one {# minuto} other {# minuti}}, correzione solo alla fine.",
+    "last": "Ultima simulazione: {share, number, percent}, {days, plural, =0 {oggi} =1 {ieri} other {# giorni fa}}.",
+    "lastPending": "Ultima simulazione: in valutazione, {days, plural, =0 {oggi} =1 {ieri} other {# giorni fa}}.",
+    "open": "Vai alla simulazione"
+  },
+  "ProgressLoader": {
+    "loading": "Carico i progressi…",
+    "failed": "I progressi non si aprono. Controlla la connessione.",
+    "signedOut": "Il tuo accesso è scaduto. <signIn>Accedi di nuovo</signIn> in un'altra scheda, poi riprova qui.",
+    "retry": "Riprova",
+    "outdated": "Quello che vedi qui sotto può non essere aggiornato. Controlla la connessione."
+  },
+  "SignInPage": {
+    "title": "Accedi"
+  },
+  "EmailForm": {
+    "start": {
+      "title": "Accedi o crea un account",
+      "text": "Ti mandiamo un link via email. Niente password da ricordare: se è la prima volta, l'account si crea da solo.",
+      "send": "Mandami il link"
+    },
+    "linkFailed": {
+      "title": "Questo link non vale più",
+      "text": "È scaduto oppure è già stato usato. Chiedine uno nuovo: i tuoi progressi sono al sicuro.",
+      "send": "Mandami un nuovo link"
+    },
+    "email": "La tua email",
+    "placeholder": "nome@esempio.it",
+    "sending": "Mando il link…",
+    "oldVersion": "Non vuoi un account? Usa la <old>versione attuale dell'app</old>."
+  },
+  "CheckMail": {
+    "title": "Controlla la posta",
+    "text": "Abbiamo mandato un link a <strong>{email}</strong>. Aprilo su questo dispositivo: vale 15 minuti e una volta sola.",
+    "notFound": "Non lo trovi? Guarda nello spam.",
+    "wait": "Puoi chiederne un altro tra {seconds, plural, one {# secondo} other {# secondi}}.",
+    "askAgain": "Se non arriva, chiedine un altro.",
+    "sendAgain": "Manda di nuovo",
+    "sending": "Mando il link…",
+    "sentAgain": "Ti abbiamo mandato un nuovo link.",
+    "changeEmail": "Cambia email"
+  },
+  "LinkProblem": {
+    "invalidEmail": "Controlla l'indirizzo: sembra incompleto o sbagliato.",
+    "tooMany": "Hai chiesto troppi link di seguito. Aspetta un minuto e riprova.",
+    "unavailable": "In questo momento non riusciamo a mandare email. Riprova più tardi.",
+    "failed": "Il link non è partito. Controlla la connessione e riprova."
+  },
+  "ConfirmSignInPage": {
+    "title": "Ci sei quasi",
+    "text": "Premi il pulsante per entrare con il tuo account."
+  },
+  "ConfirmForm": {
+    "enter": "Entra",
+    "entering": "Entro…",
+    "tooMany": "Troppi tentativi di seguito. Aspetta un minuto e premi di nuovo: il link vale ancora.",
+    "failed": "Non è stato possibile entrare. Controlla la connessione e riprova."
+  },
+  "SignInEmail": {
+    "subject": "Il tuo link per entrare in CertPrep",
+    "title": "Entra in CertPrep",
+    "text": "Apri questo link sul dispositivo con cui vuoi studiare. Vale 15 minuti e una volta sola.",
+    "button": "Entra",
+    "ignore": "Non hai chiesto tu di entrare? Ignora questa email: senza il link nessuno può usare il tuo account."
+  },
+  "SignOut": {
+    "signOut": "Esci",
+    "failed": "Non sei uscito dall'account. Controlla la connessione e riprova."
   }
 }

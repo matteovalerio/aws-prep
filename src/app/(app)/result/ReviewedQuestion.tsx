@@ -1,3 +1,4 @@
+import { signInAgain } from "../sign-in-again";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { CONCEPT_LENGTH } from "@/lib/study/practice-choice";
@@ -112,7 +113,7 @@ export function ReviewedQuestion({
         {request === "loading" && <p role="status">{t("loading")}</p>}
         {(request === "failed" || request === "signedOut") && (
           <div role="alert" className="flex flex-wrap items-center gap-3">
-            <p>{t(request)}</p>
+            <p>{t.rich(request, signInAgain)}</p>
             <Button variant="secondary" onClick={retry}>
               {t("retry")}
             </Button>

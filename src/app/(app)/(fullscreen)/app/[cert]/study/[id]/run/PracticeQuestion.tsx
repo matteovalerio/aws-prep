@@ -1,3 +1,4 @@
+import { signInAgain } from "../../../../../../sign-in-again";
 import { useTranslations } from "next-intl";
 import type { Ref } from "react";
 import { verdictOf } from "@/lib/study/review";
@@ -84,7 +85,7 @@ export function PracticeQuestion({
             role="alert"
             className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-warning-line-soft bg-warning-soft px-4 py-3 text-on-warning-soft"
           >
-            <p className="flex-[1_1_14rem]">{t(`problems.${problem}`)}</p>
+            <p className="flex-[1_1_14rem]">{t.rich(`problems.${problem}`, signInAgain)}</p>
             {!question && (
               <Button variant="neutral" onClick={practice.reload}>
                 {t("retry")}

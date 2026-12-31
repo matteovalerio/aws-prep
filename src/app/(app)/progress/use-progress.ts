@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { StudyProgress } from "@/lib/study/progress";
 import type { SessionSummary } from "@/lib/study/results";
-import { isSignedOut, readProgress, readSessions } from "../../../study-api";
+import { isSignedOut, readProgress, readSessions } from "../study-api";
 
 export interface ProgressData {
   progress: StudyProgress;
@@ -10,7 +10,7 @@ export interface ProgressData {
 }
 
 /** Reads from the browser, which knows the time zone that decides what day it is. */
-export function useProgress(certificationId: string) {
+export function useProgress(certificationId: string, version?: string) {
   const [data, setData] = useState<ProgressData | null>(null);
   const [problem, setProblem] = useState<"failed" | "signedOut" | null>(null);
 
@@ -20,11 +20,11 @@ export function useProgress(certificationId: string) {
       error => setProblem(isSignedOut(error) ? "signedOut" : "failed"),
     );
   }, [certificationId]);
-  useEffect(load, [load]);
+  useEffect(load, [load, version]);
 
-  const retry = () => {
+  const reload = () => {
     setProblem(null);
     load();
   };
-  return { data, problem, retry };
+  return { data, problem, reload };
 }
