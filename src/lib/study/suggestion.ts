@@ -21,6 +21,7 @@ export type Suggestion =
   | { kind: "exam"; length: number }
   | { kind: "mistakes"; length: number }
   | { kind: "flashcards"; length: number }
+  | { kind: "rules" }
   | { kind: "practice"; length: number };
 
 /** One thing to do, from the phase of the study plan. Without an exam date ahead, or far
@@ -72,7 +73,5 @@ function suggestMistakes({ mistakes }: StudyProgress): Suggestion | null {
 
 /** No new topics in the last days. */
 function suggestReview({ dueCards }: StudyProgress): Suggestion {
-  return dueCards > 0
-    ? { kind: "flashcards", length: dueCards }
-    : { kind: "practice", length: USUAL_LENGTH };
+  return dueCards > 0 ? { kind: "flashcards", length: dueCards } : { kind: "rules" };
 }

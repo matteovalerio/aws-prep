@@ -28,16 +28,20 @@ export function SuggestedActivity({
   const t = useTranslations("SuggestedActivity");
   const format = useFormatter();
   const { start, starting, dialog } = useStartPractice();
-  const minutes = examMinutes(suggestion.length, info);
+  const minutes = "length" in suggestion ? examMinutes(suggestion.length, info) : 0;
   return (
     <>
       <p className="max-w-reading text-ink-soft">
         <Description suggestion={suggestion} minutes={minutes} labels={labels} />
       </p>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        {suggestion.kind === "flashcards" ? (
+        {suggestion.kind === "flashcards" && (
           <ButtonLink href={flashcardsPath(certificationId)}>{t("openFlashcards")}</ButtonLink>
-        ) : (
+        )}
+        {suggestion.kind === "rules" && (
+          <ButtonLink href={rulesPath(certificationId)}>{t("rules")}</ButtonLink>
+        )}
+        {suggestion.kind !== "flashcards" && suggestion.kind !== "rules" && (
           <Button
             aria-disabled={starting}
             onClick={() => start(toRequest(certificationId, suggestion))}
@@ -79,7 +83,7 @@ export function SuggestedActivity({
 
 function toRequest(
   certificationId: string,
-  suggestion: Exclude<Suggestion, { kind: "flashcards" }>,
+  suggestion: Exclude<Suggestion, { kind: "flashcards" | "rules" }>,
 ): SessionRequest {
   switch (suggestion.kind) {
     case "intro":
@@ -106,6 +110,7 @@ function Description({
   labels: Map<string, string>;
 }) {
   const t = useTranslations("SuggestedActivity.text");
+  if (suggestion.kind === "rules") return t("rules");
   if (suggestion.kind !== "task") {
     return t(suggestion.kind, { count: suggestion.length, minutes });
   }
@@ -115,7 +120,8 @@ function Description({
     name: `${task.code} ${labels.get(task.code) ?? ""}`.trim(),
     seen: task.seen,
     questions: task.questions,
-    share: (task.percent ?? 0) / 100,
+    // Rounded down, or it could read as the share that is enough.
+    share: Math.floor((100 * task.correct) / Math.max(1, task.answers)) / 100,
     strong: chunks => <strong className="text-ink">{chunks}</strong>,
   });
 }

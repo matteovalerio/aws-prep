@@ -43,20 +43,22 @@ async function Today({
   userId: string;
   info: ExamInfo;
 }) {
+  const t = await getTranslations("TodayPage");
   const db = getDatabase();
   const open = await getOpenSession(db, userId, certificationId);
   const renderId = crypto.randomUUID();
   return (
     <>
+      <h1 className="sr-only">{t("title")}</h1>
       <RefreshIfStale
         certificationId={certificationId}
         openSessionId={open?.id}
         renderId={renderId}
       />
       {open && <OpenSession session={open} />}
-      {/* A new key makes the browser read the progress again along with the page. */}
       <TodayView
-        key={renderId}
+        key={certificationId}
+        renderId={renderId}
         certificationId={certificationId}
         info={info}
         tasks={await getTasks(db, certificationId, await getLocale())}
