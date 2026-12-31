@@ -8,7 +8,7 @@ export function DomainResults({
   results,
   info: { domains, passMark },
 }: {
-  results: SessionResult["domains"];
+  results: Pick<SessionResult["domains"][number], "key" | "percent" | "correct" | "total">[];
   info: ExamInfo;
 }) {
   const t = useTranslations("DomainResults");
@@ -31,7 +31,7 @@ export function DomainResults({
                 <span>
                   {percent !== null && <strong>{t("percent", { share: percent / 100 })}</strong>}{" "}
                   <span className="text-small text-ink-muted">
-                    {t("count", { correct, total })}
+                    {total === 0 ? t("none") : t("count", { correct, total })}
                   </span>
                 </span>
               </span>

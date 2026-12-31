@@ -1,18 +1,26 @@
 import "server-only";
-import { and, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { task, taskTranslation } from "../db/schema";
 import type { Database } from "../db/types";
 
-/** Names of the official tasks, by code, in the language asked for where they are translated,
+/** One of the official topics of an exam. */
+export interface TaskInfo {
+  code: string;
+  domain: string;
+  label: string;
+}
+
+/** In their official order. Names are in the language asked for where they are translated,
     otherwise in that of the exam. */
-export async function getTaskLabels(
+export async function getTasks(
   db: Database,
   certificationId: string,
   locale: string,
-): Promise<Record<string, string>> {
-  const rows = await db
+): Promise<TaskInfo[]> {
+  return db
     .select({
       code: task.code,
+      domain: task.domainKey,
       label: sql<string>`coalesce(${taskTranslation.label}, ${task.label})`,
     })
     .from(task)
@@ -24,6 +32,6 @@ export async function getTaskLabels(
         eq(taskTranslation.locale, locale),
       ),
     )
-    .where(eq(task.certificationId, certificationId));
-  return Object.fromEntries(rows.map(({ code, label }) => [code, label]));
+    .where(eq(task.certificationId, certificationId))
+    .orderBy(asc(task.position));
 }

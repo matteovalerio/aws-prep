@@ -269,6 +269,8 @@ Finché c'è la vecchia interfaccia, le schermate nuove stanno sotto `/app`:
 - Il risultato di un allenamento, di qualunque tipo, è in `study/<sessione>`.
 - Le flashcard sono in `study/flashcards`, senza intestazione, e le regole da ricordare in
   `study/rules`. Senza accesso, o se la certificazione non è nel database, portano a Studia.
+- Progressi legge i dati dal browser e non dalla pagina: solo il browser conosce il fuso
+  orario, che decide a quale giorno appartiene una risposta.
 - L'elenco delle certificazioni viene da `src/certifications/registry.ts`, come nella
   vecchia interfaccia. Passerà al database quando le domande saranno importate in
   produzione.

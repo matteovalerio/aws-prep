@@ -35,7 +35,6 @@
     "purpose": {
       "today": "Here you will find what to do today, based on your exam date and your answers.",
       "study": "Here you will find every way to practice: questions by topic, mistakes to review and flashcards.",
-      "progress": "Here you will see how prepared you are, topic by topic.",
       "profile": "Here you will manage your account, exam date and certifications."
     },
     "useOld": "In the meantime, everything still works in the current version of the app.",
@@ -99,9 +98,6 @@
   "PastExams": {
     "title": "Your mock exams",
     "empty": "Here you will find the results of the mock exams you submit. Those taken in the current version of the app stay there for now.",
-    "open": "Review",
-    "pending": "Being evaluated",
-    "score": "{share, number, percent}",
     "reference": "Target: {share, number, percent} of right answers."
   },
   "SessionResultPage": {
@@ -125,7 +121,8 @@
     "weight": "({share, number, percent})",
     "percent": "{share, number, percent}",
     "count": "{correct} of {total}",
-    "legend": "Orange: below the target of {share, number, percent}, marked by the vertical line. In brackets, the weight in the exam."
+    "legend": "Orange: below the target of {share, number, percent}, marked by the vertical line. In brackets, the weight in the exam.",
+    "none": "no answers"
   },
   "QuestionReview": {
     "title": "Review the questions",
@@ -360,5 +357,99 @@
     "rules": "Open the rules to remember",
     "signedOut": "Here they need an account, but sign-in is not open yet. In the meantime you find them in the current version of the app.",
     "notReady": "They are not available here yet for this certification. In the meantime you find them in the current version of the app."
+  },
+  "SessionRow": {
+    "open": "Review",
+    "pending": "Being evaluated",
+    "score": "{share, number, percent}"
+  },
+  "ProgressPage": {
+    "title": "Progress",
+    "intro": "Where you are strong, where you are not, and whether you are on track for the exam date.",
+    "signedOut": {
+      "title": "You need an account",
+      "text": "Here your progress is saved in your account, but sign-in is not open yet. What you have done so far is in the current version of the app."
+    },
+    "notReady": {
+      "title": "Questions on the way",
+      "text": "The questions of this certification are not available here yet. Your progress is in the current version of the app."
+    },
+    "openOld": "Open the current version"
+  },
+  "ProgressView": {
+    "loading": "Loading your progress…",
+    "failed": "Your progress does not open. Check your connection.",
+    "signedOut": "You are signed out. Sign in again, then retry.",
+    "retry": "Try again",
+    "empty": {
+      "title": "No data yet",
+      "text": "After your first session you see here how ready you are, topic by topic. Progress made in the current version of the app stays there for now.",
+      "start": "Take a mock exam"
+    }
+  },
+  "Summary": {
+    "title": "Summary",
+    "readiness": "Readiness",
+    "outOf100": "{readiness}/100",
+    "goal": "goal {goal}",
+    "correct": "Right answers",
+    "percent": "{share, number, percent}",
+    "lastSessions": "mean of your latest sessions",
+    "pending": "being evaluated",
+    "seen": "Questions seen",
+    "ratio": "{seen} / {questions}",
+    "newPerDay": "{count, plural, one {# new} other {# new}} a day to finish in time",
+    "allSeen": "you have seen them all",
+    "atLeastOnce": "at least once",
+    "pace": "Pace",
+    "onTime": "On track",
+    "late": "Behind",
+    "tasks": "{covered, plural, one {# task covered} other {# tasks covered}} of {expected, plural, one {# expected} other {# expected}} by today",
+    "noExamDate": "needs the exam date",
+    "examPassed": "the exam date has passed",
+    "noTasks": "this certification has no official tasks"
+  },
+  "ExamForecast": {
+    "title": "Exam forecast",
+    "percent": "{share, number, percent}",
+    "basis": "{days, plural, =0 {The exam is today.} one {# day left.} other {# days left.}} Based on your latest sessions.",
+    "improving": "You are improving.",
+    "low": "It is below the reference of {share, number, percent}. This close to the exam, moving the date is usually better than hoping for a late jump.",
+    "caution": "It is an estimate from your session scores, not a promise: use it to decide what to change."
+  },
+  "TaskList": {
+    "title": "{count, plural, one {The official task} other {The # official tasks}}",
+    "explanation": "Next to each task: questions seen out of the total. A task is covered (✓) once you have seen {seen, number, percent} of its questions with at least {correct, number, percent} right answers.",
+    "covered": "Covered:",
+    "seen": "{seen}/{questions} · {share, number, percent}",
+    "showAll": "Show all {count} tasks",
+    "showFewer": "Show fewer tasks"
+  },
+  "TaskChart": {
+    "title": "Seen and right, task by task",
+    "explanation": "For each task: how many of its questions you have seen and how many answers were right. The dashed line is the {share, number, percent} of questions seen needed to cover it.",
+    "seen": "Questions seen",
+    "correct": "Right answers",
+    "percent": "{share, number, percent}",
+    "spoken": "{seen, number, percent} seen, {correct, number, percent} right.",
+    "notStarted": "No answers.",
+    "covered": "Covered.",
+    "pending": "Answers being evaluated."
+  },
+  "ActivityChart": {
+    "title": "Activity of the last days",
+    "explanation": "Questions faced each day, split by exam topic. They include those left blank in mock exams. Days without questions are left out.",
+    "rest": "Other topics",
+    "asTable": "See the numbers in a table",
+    "day": "Day",
+    "total": "Total"
+  },
+  "RecentSessions": {
+    "title": "Recent sessions",
+    "exam": "Mock exam · {size}",
+    "practice": "Practice",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "showMore": "Show more sessions",
+    "oldApp": "Sessions taken in the current version of the app stay there for now."
   }
 }
